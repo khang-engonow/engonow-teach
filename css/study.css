@@ -1,0 +1,114 @@
+/* Engonow Teach — tự học (thẻ ghi nhớ, bài kiểm tra), giao bài, và các kiểu Thảo luận mới (đám mây từ, đoạn văn, trình chiếu).
+   Cùng ngôn ngữ thẻ dán với genz.css: viền mực, bóng cứng, chuyển động ngắn chạy một lần. */
+
+/* ── khung tự học ── */
+.study .stage-tools .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.study-prog { display: flex; flex-direction: column; gap: 4px; }
+.study-prog:empty { display: none; }
+.study-bar { height: 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); overflow: hidden; }
+.study-bar i { display: block; height: 100%; background: var(--ok); transition: width .35s cubic-bezier(.2, .9, .3, 1); }
+.exam .study-bar i { background: var(--garnet); }
+.study-count { display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; padding-right: 140px; }
+.study-count strong { color: var(--ink); }
+
+/* ── thẻ lật ── */
+.fc { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2vh, 18px); max-width: 860px; margin: 0 auto; padding-bottom: 56px; }
+.fcard { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 54vh; min-height: 210px; border: 0; padding: 0; background: none; cursor: pointer; perspective: 1400px; font: inherit; color: inherit; border-radius: 22px; filter: drop-shadow(7px 7px 0 var(--sh)); animation: pop .3s cubic-bezier(.2, 1.3, .4, 1) both; }
+.fcard-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, .8, .3, 1); }
+.fcard.up .fcard-in { transform: rotateX(180deg); }
+.fcard-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: clamp(16px, 4vw, 44px); border: 3px solid var(--ink); border-radius: 22px; -webkit-backface-visibility: hidden; backface-visibility: hidden; overflow: auto; overflow-wrap: anywhere; text-wrap: balance; font: 700 clamp(1.5rem, 4.4vw, 3.4rem)/1.2 var(--display); }
+.fcard-face.long { font-size: clamp(1.15rem, 2.8vw, 2.1rem); } .fcard-face.xlong { font-size: clamp(1rem, 1.9vw, 1.45rem); font-family: var(--body); font-weight: 600; line-height: 1.4; }
+.fcard-f { background: var(--paper); box-shadow: inset 0 0 0 7px var(--cream); }
+.fcard-b { background: var(--cream); color: var(--garnet-deep); transform: rotateX(180deg); box-shadow: inset 0 10px 0 var(--garnet); }
+.fcard-tag { position: absolute; right: 14px; top: -12px; z-index: 2; font: 700 .8rem/1 var(--body); background: var(--ok); color: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; transform: rotate(3deg); box-shadow: 2px 2px 0 var(--sh); }
+.fc-hint { text-align: center; }
+.fc-actions { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; width: 100%; max-width: 640px; }
+.fc-nav { font-size: 1.3rem; min-width: 52px; }
+.btn-ok { background: var(--ok); color: #fff; }
+
+/* ── câu hỏi một thẻ (Học, Gõ đáp án, Kiểm tra) ── */
+.lq { max-width: 980px; height: auto; padding-bottom: 60px; }
+.lq .aq-text { font-size: clamp(1.3rem, 3vw, 2.4rem); } .lq .aq-text.long { font-size: clamp(1.1rem, 2.1vw, 1.7rem); } .lq .aq-text.xlong { font: 600 clamp(1rem, 1.6vw, 1.3rem)/1.45 var(--body); }
+.lq .aq-opts { flex: 0 0 auto; } .lq .aopt { font-size: clamp(1rem, 1.9vw, 1.5rem); }
+/* khi đã chấm, thẻ không chạy lại hiệu ứng xuất hiện */
+.lq.settled .aq-text, .lq.settled .aopt, .lq.settled .aq-n { animation: none; }
+.lq-fb { min-height: 2.2em; } .lq-actions { justify-content: flex-start; min-height: 52px; }
+.wr-form { display: flex; flex-direction: column; }
+.wr-row { display: flex; gap: 12px; flex-wrap: wrap; } .wr-in { flex: 1 1 260px; min-height: 56px; font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 600; }
+.wr-in.is-ok { border-color: var(--ok); box-shadow: 3px 3px 0 var(--ok); } .wr-in.is-no { border-color: var(--garnet); box-shadow: 3px 3px 0 var(--garnet); text-decoration: line-through; }
+
+/* ── màn tổng kết ── */
+.big-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; font-family: var(--display); }
+.big-score strong { font-size: clamp(3rem, 9vw, 5.4rem); line-height: 1; color: var(--garnet); font-variant-numeric: tabular-nums; }
+.big-score span { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; color: var(--muted); } .big-score small { font: 600 1rem var(--body); color: var(--muted); margin-left: 8px; }
+.study-done .review-n { display: block; margin: 2px 0 0; }
+.exam-setup { position: relative; display: flex; flex-direction: column; gap: 18px; max-width: 760px; margin: 0 auto; padding: 10px 0 60px; }
+.exam-nova { width: 118px; }
+
+/* ── nút tự học trên thẻ bộ đề ── */
+.set-study { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; margin-top: 10px; border-top: 2px dashed #D9CBC6; }
+.set .set-actions { margin-top: auto; }
+.set .set-actions + .set-study { margin-top: 10px; }
+
+/* ── giao bài cho học sinh ── */
+.assign-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.assign-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 2px solid var(--ink); border-radius: var(--rr); box-shadow: 5px 5px 0 var(--sh); background: var(--paper); align-items: flex-start; }
+.assign-card:nth-child(2) { box-shadow: 5px 5px 0 var(--garnet); } .assign-card:nth-child(3) { box-shadow: 5px 5px 0 var(--blue); }
+.assign-card .qr { width: 100%; max-width: 230px; }
+.assign-link { width: 100%; font: 500 .85rem/1.4 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; background: var(--cream); border: 2px dashed var(--ink); border-radius: 10px; padding: 8px 10px; max-height: 6.2em; overflow: auto; }
+.assign-card .btn { margin-top: auto; }
+
+/* ── trang chủ: bốn thẻ cách dùng ── */
+.live-cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.live-cards.four .live-card { padding: 18px; } .live-cards.four .live-card h3 { font-size: 1.15rem; }
+.live-cards.four .live-card:nth-child(3) { box-shadow: 6px 6px 0 var(--gold); } .live-cards.four .live-card:nth-child(4) { box-shadow: 6px 6px 0 var(--ok); }
+.live-cards.four .live-card:nth-child(3) { animation-delay: .1s; } .live-cards.four .live-card:nth-child(4) { animation-delay: .15s; }
+
+/* ── đấu trường, nhịp mỗi em tự làm: bảng tiến độ ── */
+.arun { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 60px; }
+.arun-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.arun-top h2 { font-size: clamp(1.4rem, 2.8vw, 2.2rem); } .arun-top .aq-time { margin-left: auto; }
+.prog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.prog { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 9px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); box-shadow: 3px 3px 0 var(--sh); }
+.prog.done { background: var(--ok-tint); box-shadow: 3px 3px 0 var(--ok); } .prog.off { opacity: .5; }
+.prog-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .prog-n { font: 700 1rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.prog-bar { grid-column: 1 / -1; height: 9px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--paper); } .prog-bar i { display: block; height: 100%; background: var(--garnet); transition: width .3s ease; }
+.prog.done .prog-bar i { background: var(--ok); }
+.pq-prog { height: 10px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--paper); } .pq-prog i { display: block; height: 100%; background: var(--garnet); transition: width .3s ease; }
+.pl-review { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; } .pl-review li { padding-bottom: 8px; border-bottom: 2px dashed #D9CBC6; overflow-wrap: anywhere; }
+.pl-review small { display: block; color: var(--muted); }
+
+/* ── thảo luận: đám mây từ ── */
+.cloud { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(8px, 1.4vw, 18px) clamp(12px, 2vw, 28px); min-height: 260px; padding: clamp(16px, 3vw, 36px); border: 3px solid var(--ink); border-radius: 22px; background: var(--paper); box-shadow: 6px 6px 0 var(--sh); }
+.cw { border: 0; background: none; padding: 2px 6px; cursor: pointer; font-family: var(--display); font-weight: 700; line-height: 1.05; color: var(--ink); overflow-wrap: anywhere; transform: rotate(var(--r, 0deg)); animation: pop .4s cubic-bezier(.2, 1.5, .4, 1) both; transition: font-size .35s cubic-bezier(.2, 1.2, .3, 1); border-radius: 8px; }
+.cw:hover { background: var(--cream); text-decoration: line-through; }
+.cw sup { font: 700 .34em/1 var(--body); color: var(--muted); margin-left: 3px; vertical-align: super; }
+.cw.s1 { font-size: clamp(1rem, 1.8vw, 1.5rem); } .cw.s2 { font-size: clamp(1.4rem, 2.8vw, 2.4rem); } .cw.s3 { font-size: clamp(1.9rem, 4vw, 3.4rem); } .cw.s4 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); } .cw.s5 { font-size: clamp(3rem, 7vw, 6rem); }
+.cw.k0 { color: var(--garnet); } .cw.k1 { color: var(--ink); } .cw.k2 { color: var(--blue); } .cw.k3 { color: #8A6A1F; }
+.cw.s4, .cw.s5 { text-shadow: 3px 3px 0 var(--tint); }
+
+/* ── thảo luận: đoạn văn, chiếu từng bài ── */
+.psg { display: flex; flex-direction: column; gap: 14px; }
+.psg-card { padding: clamp(18px, 3vw, 36px); border: 3px solid var(--ink); border-radius: 22px; background: var(--cream); box-shadow: 6px 6px 0 var(--sh); font-size: clamp(1.15rem, 2.2vw, 1.9rem); line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; min-height: 180px; animation: pop .3s cubic-bezier(.2, 1.3, .4, 1) both; }
+.psg-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .psg-n { font: 700 1.1rem/1 var(--display); font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
+
+/* ── trình chiếu: chỉ còn câu hỏi và kết quả, mã phòng thu nhỏ ở góc ── */
+.stage.present .ds { grid-template-columns: minmax(0, 1fr); max-width: 1500px; }
+.stage.present .ds-side { position: absolute; right: clamp(14px, 2.4vw, 36px); top: 64px; flex-direction: row; align-items: center; gap: 10px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; padding: 6px 10px; box-shadow: 3px 3px 0 var(--sh); z-index: 3; }
+.stage.present .ds-side .qr { max-width: 74px; padding: 4px; box-shadow: none; border-width: 0; } .stage.present .ds-side .muted { display: none; }
+.stage.present .ds-main { padding-top: 6px; } .stage.present .ds-main > .aq-text { margin-right: 330px; font-size: clamp(1.6rem, 3.6vw, 3.4rem); }
+.stage.present .ds-hide { display: none; }
+.stage.present .cloud { min-height: 46vh; } .stage.present .psg-card { min-height: 40vh; font-size: clamp(1.4rem, 2.8vw, 2.6rem); }
+.stage.present .wall { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } .stage.present .note { font-size: clamp(1.15rem, 1.9vw, 1.6rem); }
+.btn[aria-pressed="true"].btn-quiet { background: var(--ink); color: #fff; }
+
+/* ── điện thoại ── */
+.pl-long { min-height: 9.5em; }
+@media (max-width: 1040px) { .live-cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .study [data-act="full"] { display: none; } .study .stage-tools { gap: 6px; } .study .stage-tools .btn-sm { padding: 5px 9px; }
+  .study-count { padding-right: 0; } .fc { padding-bottom: 8px; } .fcard { aspect-ratio: 4 / 3; max-height: 48vh; }
+  .fc-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .fc-nav { display: none; }
+  .lq { padding-bottom: 12px; } .live-cards.four { grid-template-columns: minmax(0, 1fr); }
+  .stage.present .ds-side { position: static; } .stage.present .ds-main > .aq-text { margin-right: 0; }
+}

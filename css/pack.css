@@ -1,0 +1,90 @@
+/* Engonow Teach — gói 4: NOVA phản hồi trong mọi hoạt động, thư viện có ô tìm và sắp xếp, trang Lộ trình, đoạn văn đi kèm câu hỏi. */
+
+/* ───────── NOVA phản hồi theo việc người học vừa làm ───────── */
+.nvx { position: fixed; left: 14px; bottom: 10px; z-index: 82; pointer-events: none; width: 128px; display: flex; flex-direction: column; align-items: flex-start; }
+.nvx-body { display: block; width: 116px; transform-origin: 50% 100%; filter: drop-shadow(4px 5px 0 rgba(31, 41, 55, .16)); animation: nvxUp 1.35s cubic-bezier(.2, 1.35, .4, 1) both; }
+.nvx-body svg { display: block; width: 100%; height: auto; }
+.nvx-say { background: #fff; color: var(--garnet-deep); border: 3px solid var(--ink); border-radius: 14px 14px 14px 4px; box-shadow: 3px 3px 0 var(--sh); padding: 3px 12px 5px; margin: 0 0 2px 46px; font: 700 1rem/1.2 var(--display); white-space: nowrap; transform-origin: 0 100%; animation: nvxSay 1.35s cubic-bezier(.2, 1.4, .4, 1) both; }
+.nvx.hot .nvx-say { background: var(--garnet); color: #fff; }
+.nvx-sp { position: absolute; left: 58px; bottom: 70px; font: 700 20px/1 var(--display); color: #C9A24B; text-shadow: 1.5px 1.5px 0 var(--ink); animation: nvxSp .95s cubic-bezier(.15, .7, .3, 1) .22s both; }
+.nvx-sp:nth-child(odd) { color: #2D6FE0; } .nvx-sp:nth-child(3n) { color: var(--garnet); }
+.nvx-no .nvx-body { animation-name: nvxPeek; }
+.nvx-no .nvx-say { background: var(--cream); color: var(--ink); }
+.nvx-start { animation: nvxSlide 1.9s cubic-bezier(.2, 1.1, .3, 1) both; }
+.nvx-start .nvx-body, .nvx-start .nvx-say { animation: none; }
+.nvx-start .nvx-body { animation: nvxWag .5s ease-in-out 3 .35s; }
+.nvx-win { left: 50%; bottom: 6px; width: 250px; margin-left: -125px; align-items: center; }
+.nvx-win .nvx-body { width: 210px; animation: nvxJump 2.6s cubic-bezier(.3, 1.3, .4, 1) both; }
+.nvx-win .nvx-say { margin: 0 0 4px; font-size: 1.5rem; border-radius: 16px; padding: 4px 18px 7px; animation-duration: 2.6s; }
+.nvx-win .nvx-sp { left: 118px; bottom: 120px; font-size: 30px; animation-duration: 1.5s; }
+.nvx-win::before { content: ""; position: absolute; left: 50%; bottom: 20px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(201, 162, 75, .34) 0 12deg, transparent 12deg 24deg); -webkit-mask: radial-gradient(circle, #000 0 38%, transparent 70%); mask: radial-gradient(circle, #000 0 38%, transparent 70%); animation: nvxRays 2.6s linear both; z-index: -1; }
+@keyframes nvxUp { 0% { transform: translateY(125%) rotate(-12deg); } 20% { transform: translateY(-9%) rotate(5deg); } 32% { transform: translateY(0) rotate(0); } 44% { transform: translateY(-13%) rotate(-3deg); } 56%, 80% { transform: translateY(0) rotate(0); } 100% { transform: translateY(130%) rotate(8deg); } }
+@keyframes nvxPeek { 0% { transform: translateY(125%); } 22% { transform: translateY(18%) rotate(-7deg); } 40% { transform: translateY(18%) rotate(6deg); } 58%, 80% { transform: translateY(18%) rotate(-3deg); } 100% { transform: translateY(130%); } }
+@keyframes nvxSay { 0%, 16% { transform: scale(0) rotate(-8deg); opacity: 0; } 30% { transform: scale(1.12) rotate(2deg); opacity: 1; } 38%, 80% { transform: scale(1) rotate(0); opacity: 1; } 100% { transform: scale(.6) translateY(30px); opacity: 0; } }
+@keyframes nvxSp { 0% { transform: translate(0, 0) scale(.2) rotate(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(var(--x, 40px), var(--y, -60px)) scale(1.15) rotate(200deg); opacity: 0; } }
+@keyframes nvxSlide { 0% { transform: translateX(-160%); } 22%, 78% { transform: translateX(0); } 100% { transform: translateX(-160%); } }
+@keyframes nvxWag { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
+@keyframes nvxJump { 0% { transform: translateY(130%) scale(.7); } 14% { transform: translateY(-16%) scale(1.06, .96); } 24% { transform: translateY(0) scale(.97, 1.04); } 38% { transform: translateY(-22%) rotate(-5deg); } 50% { transform: translateY(0) rotate(0); } 62% { transform: translateY(-12%) rotate(5deg); } 72%, 88% { transform: translateY(0) rotate(0); } 100% { transform: translateY(135%); } }
+@keyframes nvxRays { 0% { transform: rotate(0) scale(.3); opacity: 0; } 18% { opacity: 1; transform: rotate(30deg) scale(1); } 85% { opacity: 1; } 100% { transform: rotate(150deg) scale(1.05); opacity: 0; } }
+.nvx.still .nvx-body, .nvx.still .nvx-say, .nvx.still { animation: none !important; } .nvx.still .nvx-sp, .nvx.still::before { display: none; }
+@media (max-width: 640px) { .nvx { left: 6px; bottom: 6px; width: 84px; } .nvx-body { width: 72px; } .nvx-say { font-size: .82rem; margin-left: 26px; padding: 2px 9px 3px; border-width: 2px; } .nvx-sp { left: 36px; bottom: 44px; font-size: 15px; } .nvx-win { left: 50%; width: 180px; margin-left: -90px; } .nvx-win .nvx-body { width: 150px; } .nvx-win .nvx-say { font-size: 1.15rem; } .nvx-win::before { width: 220px; height: 220px; margin-left: -110px; } }
+@media (prefers-reduced-motion: reduce) { .nvx, .nvx-body, .nvx-say { animation: none !important; } .nvx-sp, .nvx-win::before { display: none; } }
+
+/* NOVA chạy trên đầu thanh tiến độ */
+.study-bar, .pq-prog { overflow: visible; }
+.study-bar i, .pq-prog i { position: relative; border-radius: 999px; min-width: 2px; }
+.study-bar i::after, .pq-prog i::after { content: ""; position: absolute; right: -15px; top: 50%; width: 34px; height: 31px; margin-top: -22px; background: var(--nova-head, none) center / contain no-repeat; filter: drop-shadow(2px 2px 0 rgba(31, 41, 55, .18)); transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); pointer-events: none; }
+.study-prog, .pq-prog { margin-top: 14px; }
+
+/* ───────── đoạn văn đi kèm câu hỏi, phần gạch chân ───────── */
+.ctx { display: block; text-align: left; font: 400 .98rem/1.6 var(--body, "Be Vietnam Pro", system-ui, sans-serif); color: var(--ink); background: var(--cream); border: 2px solid var(--ink); border-left: 8px solid var(--garnet); border-radius: 12px; padding: 12px 16px; margin: 0 0 14px; max-height: 42vh; overflow: auto; -webkit-overflow-scrolling: touch; letter-spacing: 0; text-transform: none; white-space: normal; }
+.ctx:focus-visible { outline: 3px solid #2D6FE0; outline-offset: 2px; }
+.stage:fullscreen .ctx, .stage.present .ctx { font-size: 1.15rem; max-height: 48vh; }
+.fcard .ctx, .set-title .ctx { display: none; }
+u.ul { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: var(--garnet); font-weight: 600; }
+@media (max-width: 640px) { .ctx { font-size: .92rem; padding: 10px 12px; max-height: 36vh; } }
+
+/* ───────── thư viện: ô tìm, sắp xếp, số bài ───────── */
+.lib-tools { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; margin: 18px 0 6px; }
+.lib-tools .field { margin: 0; }
+.lib-tools input[type="search"] { font-size: 1.05rem; padding: 12px 14px; }
+.lib-tools select { min-width: 210px; padding: 12px 10px; }
+.set-no { display: inline-block; font: 700 .72rem/1 var(--body, system-ui); letter-spacing: .04em; color: #fff; background: var(--ink); border-radius: 6px; padding: 4px 7px 3px; margin-right: 8px; vertical-align: 1px; }
+.set .set-game { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; }
+.lib-hit { background: #FFE9A8; border-radius: 3px; padding: 0 2px; }
+.newstrip { margin-top: 18px; }
+.newstrip-in { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--sh); background: var(--cream); padding: 12px 18px; }
+.newstrip-in p { margin: 0; flex: 1 1 320px; }
+.newstrip .tag { background: var(--garnet); color: #fff; }
+@media (max-width: 640px) { .lib-tools { grid-template-columns: 1fr; } .lib-tools select { width: 100%; } }
+
+/* ───────── trang Lộ trình ───────── */
+.path-head { display: flex; gap: 18px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+.path-meter { min-width: 220px; flex: 0 1 300px; }
+.path-meter .study-bar { margin-top: 20px; }
+.path-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+.unit { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: start; border: 3px solid var(--ink); border-radius: 16px; background: #fff; box-shadow: 4px 4px 0 var(--sh); padding: 12px 16px 12px 12px; position: relative; }
+.unit-no { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 14px; border: 3px solid var(--ink); background: var(--garnet); color: #fff; font: 700 1.45rem/1 var(--display); box-shadow: 3px 3px 0 var(--sh); }
+.unit.review .unit-no { background: var(--ink); font-size: 1.1rem; }
+.unit.done { background: #F6FBF4; } .unit.done .unit-no { background: var(--ok, #2E7D32); }
+.unit-title { margin: 2px 0 2px; font: 700 1.15rem/1.3 var(--display); }
+.unit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 7px 0; border-top: 1.5px dashed rgba(31, 41, 55, .18); }
+.unit-row:first-of-type { border-top: 0; }
+.unit-row .unit-set { flex: 1 1 230px; font-weight: 600; font-size: .95rem; }
+.unit-row .unit-set small { display: block; font-weight: 400; color: var(--muted, #6C757D); }
+.unit-foot { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 6px; }
+.unit-plan { margin: 0; font-size: .86rem; color: var(--muted, #6C757D); flex: 1 1 260px; }
+.unit-next { position: absolute; right: 10px; top: -30px; width: 62px; pointer-events: none; }
+.unit-next svg { display: block; width: 100%; height: auto; }
+.unit-next-tag { position: absolute; right: 70px; top: -14px; background: #fff; border: 2px solid var(--ink); border-radius: 10px 10px 2px 10px; padding: 1px 9px 2px; font: 700 .78rem/1.3 var(--display); color: var(--garnet-deep); white-space: nowrap; }
+.btn-done.on { background: var(--ok, #2E7D32); color: #fff; border-color: var(--ink); }
+@media (max-width: 640px) { .unit { grid-template-columns: 46px 1fr; gap: 10px; padding: 10px; } .unit-no { width: 44px; height: 44px; font-size: 1.1rem; border-radius: 10px; } .unit-next { width: 48px; top: -24px; } .unit-next-tag { right: 54px; } }
+
+/* điện thoại: NOVA hiện ở góc trên bên phải để không che phương án trả lời */
+@media (max-width: 640px) {
+  .nvx:not(.nvx-win) { left: auto; right: 6px; bottom: auto; top: 56px; align-items: flex-end; }
+  .nvx:not(.nvx-win) .nvx-body, .nvx-no:not(.nvx-win) .nvx-body { animation-name: nvxPop; }
+  .nvx-start { animation: none; } .nvx-start .nvx-body { animation: nvxPop 1.9s cubic-bezier(.2, 1.35, .4, 1) both; } .nvx-start .nvx-say { animation: nvxSay 1.9s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .nvx:not(.nvx-win) .nvx-say { margin: 0 22px 2px 0; border-radius: 14px 14px 4px 14px; transform-origin: 100% 100%; }
+}
+@keyframes nvxPop { 0% { transform: scale(0) rotate(-14deg); opacity: 0; } 22% { transform: scale(1.14) rotate(5deg); opacity: 1; } 34%, 80% { transform: scale(1) rotate(0); opacity: 1; } 100% { transform: scale(0) rotate(10deg); opacity: 0; } }

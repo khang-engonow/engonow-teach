@@ -1,0 +1,5 @@
+.codegraph/
+.codegraph-vm/
+.vercel/
+node_modules/
+.DS_Store
