@@ -2,4 +2,6 @@
    relay: máy chủ chuyển tin cho Đấu trường và Thảo luận. Chưa nối thì để null (hai mục này chỉ chạy thử trên cùng máy).
    Khi có dự án Supabase: relay: { type: 'supabase', url: 'https://<mã dự án>.supabase.co', key: '<khoá công khai sb_publishable_...>' }
    Chỉ dùng khoá công khai (publishable / anon). Không bao giờ đặt khoá secret hay service_role vào file này. */
-window.EOT_CONFIG = { env: 'web', mode: 'review', siteUrl: 'https://teach.engonow.com/', joinBase: 'https://teach.engonow.com/', relay: null, logEndpoint: '', leadEndpoint: '' };
+/* Link giao bài và mã QR dùng đúng tên miền trang đang chạy (teach.engonow.com hoặc tên miền thử của Vercel). */
+var EOT_ORIGIN = location.origin + '/';
+window.EOT_CONFIG = { env: 'web', mode: 'review', siteUrl: EOT_ORIGIN, joinBase: EOT_ORIGIN, relay: null, logEndpoint: '', leadEndpoint: '' };
