@@ -50,10 +50,10 @@
   /* ── nhãn ── */
   var SUBJECTS = { en: 'Tiếng Anh', math: 'Toán', sci: 'Khoa học tự nhiên' };
   var GAMES = {
-    quiz: { vi: 'Trắc nghiệm', en: 'Multiple choice', hint: 'Mỗi dòng một câu: câu hỏi, các lựa chọn A, B, C, D, rồi chữ cái của đáp án đúng.', cols: ['Câu hỏi', 'A', 'B', 'C', 'D', 'Đáp án đúng'],
+    quiz: { vi: 'Trắc nghiệm', en: 'Multiple choice', hint: 'Mỗi dòng một câu: câu hỏi, các lựa chọn A, B, C, D, rồi chữ cái của đáp án đúng. Thêm một cột Giải thích ở cuối nếu muốn học sinh đọc sau khi nộp bài.', cols: ['Câu hỏi', 'A', 'B', 'C', 'D', 'Đáp án đúng', 'Giải thích (không bắt buộc)'],
       sample: 'Thủ đô của Việt Nam là thành phố nào?\tHà Nội\tHuế\tĐà Nẵng\tCần Thơ\tA\n$2^3 = ?$\t6\t8\t9\t5\tB\nChất nào là acid?\t$\\ce{NaOH}$\t$\\ce{NaCl}$\t$\\ce{HCl}$\t$\\ce{CaO}$\tC' },
-    pairs: { vi: 'Lật thẻ ghép cặp', en: 'Matching pairs', hint: 'Mỗi dòng một cặp: vế A, rồi vế B.', cols: ['Vế A', 'Vế B'],
-      sample: 'recycle\ttái chế\nhabitat\tmôi trường sống\necosystem\thệ sinh thái\nwaste\trác thải' },
+    pairs: { vi: 'Lật thẻ ghép cặp', en: 'Matching pairs', hint: 'Mỗi dòng một thẻ: thuật ngữ, rồi nghĩa. Hai cột sau không bắt buộc: định nghĩa tiếng Anh và câu ví dụ tiếng Anh, hiện ở mặt sau thẻ ghi nhớ.', cols: ['Thuật ngữ', 'Nghĩa', 'Định nghĩa tiếng Anh (không bắt buộc)', 'Ví dụ tiếng Anh (không bắt buộc)'],
+      sample: 'recycle\ttái chế\tto process used materials so that they can be used again\tWe recycle paper and glass at school.\nhabitat\tmôi trường sống\tthe natural home of a plant or an animal\tThe forest is the natural habitat of many birds.\necosystem\thệ sinh thái\nwaste\trác thải' },
     board: { vi: 'Bảng câu hỏi theo đội', en: 'Team quiz board', hint: 'Mỗi dòng một câu: chủ đề, điểm, câu hỏi, đáp án.', cols: ['Chủ đề', 'Điểm', 'Câu hỏi', 'Đáp án'],
       sample: 'Căn bậc hai\t100\t$\\sqrt{81} = ?$\t$9$\nCăn bậc hai\t200\tRút gọn $\\sqrt{50}$\t$5\\sqrt{2}$\nTam giác\t100\tTổng ba góc của một tam giác?\t$180^\\circ$\nTam giác\t200\tTam giác có hai góc $50^\\circ$ và $60^\\circ$. Góc còn lại?\t$70^\\circ$' },
     sort: { vi: 'Phân loại vào nhóm', en: 'Sort into groups', hint: 'Mỗi dòng một mục: tên nhóm, rồi mục thuộc nhóm đó.', cols: ['Nhóm', 'Mục'],
@@ -63,14 +63,17 @@
   };
 
   /* ── kiểm tra và làm sạch một bộ đề ── */
-  var LIM = { title: 120, text: 400, opt: 160, quiz: [3, 40], pairs: [3, 40], cats: [2, 6], perCat: [1, 6], groups: [2, 4], sortItems: [4, 60], rounds: [1, 12], steps: [2, 8] };
+  var LIM = { title: 120, text: 400, opt: 160, explain: 500, quiz: [3, 40], pairs: [3, 40], cats: [2, 6], perCat: [1, 6], groups: [2, 4], sortItems: [4, 60], rounds: [1, 12], steps: [2, 8] };
   function str(v, max) { v = String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim(); return v.length > max ? v.slice(0, max) : v; }
   function between(n, r, what) { if (n < r[0]) throw new Error(what + ': cần ít nhất ' + r[0] + '.'); if (n > r[1]) throw new Error(what + ': tối đa ' + r[1] + '.'); }
   function cleanData(game, d) {
     d = d || {};
     if (game === 'pairs') {
-      var pairs = (Array.isArray(d.pairs) ? d.pairs : []).map(function (p) { return [str(p && p[0], LIM.text), str(p && p[1], LIM.text)]; })
-        .filter(function (p) { return p[0] && p[1]; });
+      var pairs = (Array.isArray(d.pairs) ? d.pairs : []).map(function (p) {
+        var row = [str(p && p[0], LIM.text), str(p && p[1], LIM.text), str(p && p[2], LIM.text), str(p && p[3], LIM.text)];
+        while (row.length > 2 && !row[row.length - 1]) row.pop();   /* thẻ không có định nghĩa, ví dụ thì vẫn là cặp hai vế như trước */
+        return row;
+      }).filter(function (p) { return p[0] && p[1]; });
       between(pairs.length, LIM.pairs, 'Số cặp');
       return { pairs: pairs };
     }
@@ -105,7 +108,8 @@
       var qs = (Array.isArray(d.questions) ? d.questions : []).map(function (q) {
         var raw = Array.isArray(q && q.options) ? q.options : [], ans = parseInt(q && q.answer, 10), opts = [], at = -1;
         raw.slice(0, 4).forEach(function (o, i) { var t = str(o, LIM.opt); if (!t) return; if (i === ans) at = opts.length; opts.push(t); });
-        return { q: str(q && q.q, /^\[\[/.test(String(q && q.q)) ? 4000 : LIM.text), options: opts, answer: at };
+        var out = { q: str(q && q.q, /^\[\[/.test(String(q && q.q)) ? 4000 : LIM.text), options: opts, answer: at }, ex = str(q && q.explain, LIM.explain);
+        if (ex) out.explain = ex; return out;
       }).filter(function (q) { return q.q && q.options.length >= 2 && q.answer >= 0; });
       between(qs.length, LIM.quiz, 'Số câu trắc nghiệm');
       return { questions: qs };
@@ -123,6 +127,7 @@
   }
 
   /* ── đọc danh sách dán vào (tab từ Excel/Sheets, hoặc dấu | khi gõ tay) ── */
+  function isKey(v) { return typeof v === 'string' && v.length === 1 && 'ABCDabcd1234'.indexOf(v) >= 0; }
   function cells(line) { return (line.indexOf('\t') >= 0 ? line.split('\t') : line.split('|')).map(function (c) { return c.trim(); }); }
   function parseText(game, text) {
     var lines = String(text || '').replace(/\r/g, '').split('\n').map(function (l) { return l.trim() ? l : ''; }).filter(Boolean);
@@ -133,15 +138,18 @@
       lines.forEach(function (l, i) {
         var c = cells(l); while (c.length && !c[c.length - 1]) c.pop();
         if (c.length < 4) return skip(i, 'cần câu hỏi, ít nhất hai lựa chọn và đáp án đúng');
+        /* cột cuối là đáp án; nếu sau đáp án còn một cột chữ thì đó là lời giải thích */
+        var explain = '';
+        if (c.length >= 5 && !isKey(c[c.length - 1]) && isKey(c[c.length - 2]) && c.slice(1, c.length - 2).indexOf(c[c.length - 1]) < 0) explain = c.pop();
         var key = c[c.length - 1], opts = c.slice(1, c.length - 1).slice(0, 4), ans = 'ABCD'.indexOf(key.toUpperCase());
         if (key.length !== 1 || ans < 0) { ans = '1234'.indexOf(key); if (key.length !== 1) ans = opts.indexOf(key); }
         if (!c[0]) return skip(i, 'thiếu câu hỏi');
         if (ans < 0 || ans >= opts.length || !opts[ans]) return skip(i, 'cột cuối phải là A, B, C hoặc D của một lựa chọn có nội dung');
-        d.questions.push({ q: c[0], options: opts, answer: ans });
+        d.questions.push({ q: c[0], options: opts, answer: ans, explain: explain });
       });
     } else if (game === 'pairs') {
       d = { pairs: [] };
-      lines.forEach(function (l, i) { var c = cells(l); if (c.length >= 2 && c[0] && c[1]) d.pairs.push([c[0], c[1]]); else skip(i, 'cần hai cột'); });
+      lines.forEach(function (l, i) { var c = cells(l); if (c.length >= 2 && c[0] && c[1]) d.pairs.push([c[0], c[1], c[2] || '', c[3] || '']); else skip(i, 'cần ít nhất hai cột: thuật ngữ, nghĩa'); });
     } else if (game === 'board') {
       var map = {}, order = [];
       lines.forEach(function (l, i) {
@@ -166,8 +174,8 @@
     catch (e) { return { data: null, error: e.message, skipped: skipped }; }
   }
   function toText(game, d) {
-    if (game === 'quiz') return d.questions.map(function (q) { var o = q.options.slice(); while (o.length < 4) o.push(''); return [q.q].concat(o, ['ABCD'.charAt(q.answer)]).join('\t'); }).join('\n');
-    if (game === 'pairs') return d.pairs.map(function (p) { return p[0] + '\t' + p[1]; }).join('\n');
+    if (game === 'quiz') return d.questions.map(function (q) { var o = q.options.slice(); while (o.length < 4) o.push(''); return [q.q].concat(o, ['ABCD'.charAt(q.answer)], q.explain ? [q.explain] : []).join('\t'); }).join('\n');
+    if (game === 'pairs') return d.pairs.map(function (p) { return p.join('\t'); }).join('\n');
     if (game === 'board') return d.categories.map(function (c) { return c.questions.map(function (q) { return [c.name, q.points, q.q, q.a].join('\t'); }).join('\n'); }).join('\n');
     if (game === 'sort') return d.groups.map(function (g) { return g.items.map(function (x) { return g.name + '\t' + x; }).join('\n'); }).join('\n');
     if (game === 'order') return d.rounds.map(function (r) { return [r.prompt].concat(r.steps).join('\t'); }).join('\n');
@@ -187,12 +195,13 @@
   function canArena(set) { return !!set && (set.game === 'quiz' || (set.game === 'pairs' && set.data.pairs.length >= 3) || set.game === 'sort'); }
   function toQuiz(set) {
     var out = [], d = set.data;
-    if (set.game === 'quiz') d.questions.forEach(function (q) { out.push({ q: q.q, options: q.options.slice(), answer: q.answer }); });
+    if (set.game === 'quiz') d.questions.forEach(function (q) { var o = { q: q.q, options: q.options.slice(), answer: q.answer }; if (q.explain) o.explain = q.explain; out.push(o); });
     else if (set.game === 'pairs') d.pairs.forEach(function (p, i) {
       var others = [], seen = {}; seen[p[1]] = 1;
       shuffle(d.pairs.filter(function (_, k) { return k !== i; })).forEach(function (o) { if (!seen[o[1]] && others.length < 3) { seen[o[1]] = 1; others.push(o[1]); } });
       if (others.length < 1) return;
-      var opts = shuffle([p[1]].concat(others)); out.push({ q: p[0], options: opts, answer: opts.indexOf(p[1]) });
+      var opts = shuffle([p[1]].concat(others)), o = { q: p[0], options: opts, answer: opts.indexOf(p[1]) }, more = [p[2], p[3]].filter(Boolean).join(' · ');
+      if (more) o.explain = more; out.push(o);
     });
     else if (set.game === 'sort') d.groups.forEach(function (g, gi) { g.items.forEach(function (x) { out.push({ q: x, options: d.groups.map(function (y) { return y.name; }), answer: gi }); }); });
     return out;
@@ -201,8 +210,8 @@
   /* ── chuyển một bộ đề thành thẻ ghi nhớ: mặt trước (f) và mặt sau (b) ── */
   function toCards(set) {
     var out = [], d = set.data;
-    if (set.game === 'pairs') d.pairs.forEach(function (p) { out.push({ f: p[0], b: p[1] }); });
-    else if (set.game === 'quiz') d.questions.forEach(function (q) { out.push({ f: noCtx(q.q), b: q.options[q.answer] }); });
+    if (set.game === 'pairs') d.pairs.forEach(function (p) { out.push({ f: p[0], b: p[1], d: p[2] || '', x: p[3] || '' }); });
+    else if (set.game === 'quiz') d.questions.forEach(function (q) { out.push({ f: noCtx(q.q), b: q.options[q.answer], d: '', x: '', n: q.explain || '' }); });
     else if (set.game === 'board') d.categories.forEach(function (c) { c.questions.forEach(function (q) { out.push({ f: q.q, b: q.a }); }); });
     else if (set.game === 'sort') d.groups.forEach(function (g) { g.items.forEach(function (x) { out.push({ f: x, b: g.name }); }); });
     else if (set.game === 'order') d.rounds.forEach(function (r) { out.push({ f: r.prompt, b: r.steps.join(' → ') }); });

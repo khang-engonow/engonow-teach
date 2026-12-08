@@ -61,7 +61,7 @@
   function unitKey(t, u) { return t.id + ':' + u.no; }
   function newStrip() {
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return '<section class="wrap newstrip"><div class="newstrip-in"><video class="nova-clip" src="assets/nova/nova-hello.mp4" poster="assets/nova/nova-hello.jpg" width="112" height="112" muted loop playsinline preload="metadata" ' + (still ? 'controls' : 'autoplay') + ' aria-label="NOVA vẫy chào rồi nhảy mừng"></video><span class="tag">Mới</span><p><strong>Lộ trình đánh số.</strong> 20 bài collocation B2 dùng cho IELTS, bộ luyện theo định dạng đề tốt nghiệp THPT và phần Tiếng Anh của V-ACT. Chọn số bài, bấm Chơi là dạy được.</p><a class="btn btn-primary btn-sm" href="#path">Mở Lộ trình</a></div></section>';
+    return '<section class="wrap newstrip"><div class="newstrip-in"><video class="nova-clip" src="assets/nova/nova-hello.mp4" poster="assets/nova/nova-hello.jpg" width="112" height="112" muted loop playsinline preload="metadata" ' + (still ? 'controls' : 'autoplay') + ' aria-label="NOVA vẫy chào rồi nhảy mừng"></video><span class="tag">Mới</span><p><strong>Từ vựng và Ngữ pháp THPT.</strong> 24 chuyên đề mới, mỗi câu có giải thích; thẻ ghi nhớ có thêm định nghĩa và ví dụ tiếng Anh; bài kiểm tra có chế độ làm như thi thật rồi xem lại đáp án. Chọn số bài, bấm Chơi là dạy được.</p><a class="btn btn-primary btn-sm" href="#path">Mở Lộ trình</a></div></section>';
   }
   function viewPath() {
     var f = state.filter, t = TRACKS.filter(function (x) { return x.id === f.ptrack; })[0] || TRACKS[0];
@@ -75,7 +75,8 @@
         return '<div class="unit-row"><span class="unit-set"><span class="set-no">' + esc(codeOf(s)) + '</span>' + rich(s.title) + '<small>' + esc(GAMES[s.game].vi) + ' · ' + esc(EOT.countLabel(s)) + '</small></span>' + actBtns(s) + '</div>';
       }).join('');
       var plan = u.plan ? 'Gợi ý 15 phút: Thẻ ghi nhớ 3 phút, Chơi lật thẻ 5 phút, rồi Đấu trường hoặc Kiểm tra 7 phút.'
-        : (u.review ? 'Câu hỏi trộn nhiều chủ đề nên khó hơn lúc học từng bài. Điểm thấp hơn một chút là bình thường.' : '');
+        : (u.review ? 'Câu hỏi trộn nhiều chủ đề nên khó hơn lúc học từng bài. Điểm thấp hơn một chút là bình thường.'
+        : (u.drill ? 'Gợi ý 10 phút: bấm Kiểm tra, chọn Luyện tập để đọc giải thích sau từng câu; rồi mở Đấu trường cho cả lớp thi lại.' : ''));
       return '<li class="unit' + (isDone ? ' done' : '') + (u.review ? ' review' : '') + '">' +
         (i === next ? '<span class="unit-next" aria-hidden="true">' + EOT.nova('point') + '</span><span class="unit-next-tag" aria-hidden="true">Bài tiếp theo</span>' : '') +
         '<span class="unit-no">' + esc(u.no) + '</span><div class="unit-main"><h3 class="unit-title">' + esc(u.title) + '</h3>' + rows +
@@ -161,7 +162,10 @@
   function viewHome() {
     if (!state.demo) demoNew(false);
     var n = { en: 0, math: 0, sci: 0 }; LIB.forEach(function (s) { n[s.subject]++; });
-    return newStrip() + '<section class="hero wrap">' +
+    return '<section class="wrap joinbar"><form class="joinbar-in" id="home-join" novalidate><label for="hj-pin"><strong>Học sinh:</strong> nhập mã phòng thầy cô đang chiếu</label>' +
+        '<div class="joinbar-row"><input class="input pin-input" id="hj-pin" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" placeholder="6 chữ số" aria-describedby="hj-msg"><button type="submit" class="btn btn-primary">Vào phòng</button></div>' +
+        '<p class="form-msg no" id="hj-msg" aria-live="polite"></p></form></section>' +
+      newStrip() + '<section class="hero wrap">' +
         '<div class="hero-copy"><p class="eyebrow">Dành cho giáo viên Tiếng Anh, Toán và Khoa học tự nhiên lớp 6 đến 9</p>' +
           '<h1>Mở lên là <mark>cả lớp</mark> cùng ôn.</h1>' +
           '<p class="lead">Engonow Teach là bộ trò chơi cho lớp học. Thầy cô tải bài của mình lên bằng file Excel, chiếu lên màn hình, cho cả lớp quét mã QR để trả lời bằng điện thoại, hoặc giao link để học sinh tự ôn bằng thẻ ghi nhớ và bài kiểm tra. Không cần tài khoản.</p>' +
@@ -208,6 +212,11 @@
       else if (t.dataset.play) { var s = findSet(t.dataset.play); if (s) playSet(s); }
       else if (t.dataset.subject) { state.filter = { subject: t.dataset.subject, grade: 'all', game: 'all' }; }
       else if (t.dataset.new) { state.edit = null; }
+    };
+    var hj = $('#home-join'); if (hj) hj.onsubmit = function (e) {
+      e.preventDefault(); var v = ($('#hj-pin').value || '').replace(/\D/g, '');
+      if (v.length !== 6) { $('#hj-msg').textContent = 'Mã phòng gồm 6 chữ số, hiện trên màn chiếu của thầy cô.'; $('#hj-pin').focus(); return; }
+      location.hash = 'join-' + v;
     };
     var f = $('#signup'); if (f) f.onsubmit = function (e) {
       e.preventDefault();
@@ -338,8 +347,9 @@
       '</div><aside class="editor-preview" aria-label="Xem trước"><h2>Xem trước</h2><div id="ed-preview"></div></aside></div></section>';
   }
   function previewHTML(game, data) {
-    if (game === 'quiz') return '<table class="ptable"><tbody>' + data.questions.map(function (q) { return '<tr><td>' + rich(q.q) + '</td><td>' + q.options.map(function (o, i) { return (i === q.answer ? '<strong class="ok-t">' : '<span>') + 'ABCD'.charAt(i) + '. ' + rich(o) + (i === q.answer ? '</strong>' : '</span>'); }).join('<br>') + '</td></tr>'; }).join('') + '</tbody></table>';
-    if (game === 'pairs') return '<table class="ptable"><tbody>' + data.pairs.map(function (p) { return '<tr><td>' + rich(p[0]) + '</td><td>' + rich(p[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+    if (game === 'quiz') return '<table class="ptable"><tbody>' + data.questions.map(function (q) { return '<tr><td>' + rich(q.q) + '</td><td>' + q.options.map(function (o, i) { return (i === q.answer ? '<strong class="ok-t">' : '<span>') + 'ABCD'.charAt(i) + '. ' + rich(o) + (i === q.answer ? '</strong>' : '</span>'); }).join('<br>') + (q.explain ? '<span class="pt-ex">' + rich(q.explain) + '</span>' : '') + '</td></tr>'; }).join('') + '</tbody></table>';
+    if (game === 'pairs') { var more = data.pairs.some(function (p) { return p[2] || p[3]; });
+      return '<table class="ptable"><tbody>' + data.pairs.map(function (p) { return '<tr><td>' + rich(p[0]) + '</td><td>' + rich(p[1]) + '</td>' + (more ? '<td class="pt-more">' + (p[2] ? rich(p[2]) : '') + (p[3] ? '<em>' + rich(p[3]) + '</em>' : '') + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table>'; }
     if (game === 'board') return data.categories.map(function (c) { return '<h3 class="pv-h">' + rich(c.name) + '</h3><table class="ptable"><tbody>' + c.questions.map(function (q) { return '<tr><td class="num">' + q.points + '</td><td>' + rich(q.q) + '</td><td>' + rich(q.a) + '</td></tr>'; }).join('') + '</tbody></table>'; }).join('');
     if (game === 'sort') return data.groups.map(function (g) { return '<h3 class="pv-h">' + rich(g.name) + '</h3><p class="pills">' + g.items.map(function (x) { return '<span class="pill">' + rich(x) + '</span>'; }).join('') + '</p>'; }).join('');
     return data.rounds.map(function (r) { return '<h3 class="pv-h">' + rich(r.prompt) + '</h3><ol class="pv-steps">' + r.steps.map(function (s) { return '<li>' + rich(s) + '</li>'; }).join('') + '</ol>'; }).join('');

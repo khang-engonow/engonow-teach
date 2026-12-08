@@ -4,4 +4,4 @@
    Chỉ dùng khoá công khai (publishable / anon). Không bao giờ đặt khoá secret hay service_role vào file này. */
 /* Link giao bài và mã QR dùng đúng tên miền trang đang chạy (teach.engonow.com hoặc tên miền thử của Vercel). */
 var EOT_ORIGIN = location.origin + '/';
-window.EOT_CONFIG = { env: 'web', mode: 'review', siteUrl: EOT_ORIGIN, joinBase: EOT_ORIGIN, relay: null, logEndpoint: '', leadEndpoint: '' };
+window.EOT_CONFIG = { env: 'web', mode: 'review', siteUrl: EOT_ORIGIN, joinBase: EOT_ORIGIN, relay: { type: 'supabase', url: 'https://qbulieqnopiivfccqwyq.supabase.co', key: 'sb_publishable_vBlIhaOm1JXXGvPStlPO9A_4aBHDaIW' }, logEndpoint: '', leadEndpoint: '' };
