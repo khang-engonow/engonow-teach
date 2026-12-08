@@ -115,8 +115,8 @@
   }
 
   /* ── từ các trang tính thành bộ đề ── */
-  var SHEET_GAME = { 'trac nghiem': 'quiz', 'quiz': 'quiz', 'lat the': 'pairs', 'ghep cap': 'pairs', 'pairs': 'pairs', 'bang cau hoi': 'board', 'board': 'board', 'phan loai': 'sort', 'sort': 'sort', 'sap xep': 'order', 'order': 'order' };
-  var HEADS = { 've a': 1, 'chu de': 1, 'nhom': 1, 'cau lenh': 1, 'cau hoi': 1, 'term': 1, 'question': 1, 'tu': 1, 'thuat ngu': 1 };
+  var SHEET_GAME = { 'trac nghiem': 'quiz', 'quiz': 'quiz', 'dien tu': 'fill', 'dien tu vao cho trong': 'fill', 'fill': 'fill', 'fill in the blanks': 'fill', 'lat the': 'pairs', 'ghep cap': 'pairs', 'pairs': 'pairs', 'bang cau hoi': 'board', 'board': 'board', 'phan loai': 'sort', 'sort': 'sort', 'sap xep': 'order', 'order': 'order' };
+  var HEADS = { 'cau': 1, 'cau dap an trong ngoac vuong': 1, 've a': 1, 'chu de': 1, 'nhom': 1, 'cau lenh': 1, 'cau hoi': 1, 'term': 1, 'question': 1, 'tu': 1, 'thuat ngu': 1 };
   function bodyRows(rows) { return rows.length && HEADS[norm(rows[0][0])] ? rows.slice(1) : rows; }
   function rowsToText(rows) { return bodyRows(rows).map(function (r) { return r.join('\t'); }).join('\n'); }
   /* Trả về { sets: [...], loose: {rows} | null, notes: [...] }.

@@ -151,6 +151,7 @@
   }
   var GAME_ROWS = [
     ['quiz', 'Trắc nghiệm', 'Bốn lựa chọn cho mỗi câu. Chơi theo đội trên màn chiếu, hoặc mở Đấu trường cho cả lớp.', 'sc8-3'],
+    ['fill', 'Điền từ', 'Gõ từ, số hoặc cả câu vào chỗ trống. Dùng cho màn chiếu, Kiểm tra và Đấu trường.', 'en8-4'],
     ['pairs', 'Lật thẻ ghép cặp', 'Ghép từ với nghĩa, công thức với tên gọi, đại lượng với đơn vị.', 'ma8-1'],
     ['board', 'Bảng câu hỏi theo đội', 'Ôn cuối chương theo chủ đề và mức điểm. Đội chọn ô, trả lời, nhận điểm.', 'sc9-2'],
     ['sort', 'Phân loại vào nhóm', 'Kim loại hay phi kim, số hữu tỉ hay số vô tỉ, to V hay V-ing.', 'sc8-1'],
@@ -263,6 +264,7 @@
   }
 
   /* ───────── Thư viện ───────── */
+  var GAME_ORDER = ['quiz', 'fill', 'pairs', 'board', 'sort', 'order'];   /* thứ tự trong các nút thả xuống */
   function segHTML(name, label, opts, cur) {
     return '<div class="field"><span class="label" id="lb-f-' + name + '">' + label + '</span><div class="seg" role="group" aria-labelledby="lb-f-' + name + '">' + opts.map(function (o) {
       return '<button type="button" class="seg-b' + (String(cur) === String(o[0]) ? ' on' : '') + '" data-filter="' + name + '" data-val="' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
@@ -290,7 +292,7 @@
       '<div class="filters">' + segHTML('track', 'Lộ trình', [['all', 'Tất cả']].concat(TRACKS.map(function (x) { return [x.id, x.short]; })), f.track) +
         segHTML('subject', 'Môn', [['all', 'Tất cả'], ['en', 'Tiếng Anh'], ['math', 'Toán'], ['sci', 'KHTN']], f.subject) +
         (f.track === 'all' || f.track === 'gdpt' ? segHTML('grade', 'Lớp', [['all', 'Tất cả'], [6, '6'], [7, '7'], [8, '8'], [9, '9']], f.grade) : '') +
-        segHTML('game', 'Trò chơi', [['all', 'Tất cả'], ['quiz', 'Trắc nghiệm'], ['pairs', 'Lật thẻ'], ['board', 'Bảng câu hỏi'], ['sort', 'Phân loại'], ['order', 'Sắp xếp']], f.game) + '</div>' +
+        EOT.ddHTML('f-game', 'Trò chơi', [['all', 'Tất cả', 'Mọi loại bộ đề']].concat(GAME_ORDER.map(function (k) { return [k, GAMES[k].vi, GAMES[k].short]; })), f.game, function (v) { return 'data-filter="game" data-val="' + v + '"'; }) + '</div>' +
       '<p class="muted small" id="lib-count" aria-live="polite"></p><div id="lib-list"></div>' +
       '</section>';
   }
@@ -331,8 +333,8 @@
       else if (act === 'exam') openExam(s2);
       else if (act === 'assign') { state.assignSet = s2; state.back = state.route === 'arena' ? 'arena' : backFrom(s2); go('assign'); }
       else if (act === 'arena') { state.liveSet = s2; go('arena'); }
-      else if (act === 'copy') { state.edit = { id: '', title: s2.title, subject: s2.subject, grade: s2.grade, strand: s2.strand || '', game: s2.game, text: EOT.toText(s2.game, s2.data) }; go('editor'); }
-      else if (act === 'edit') { state.edit = { id: s2.id, title: s2.title, subject: s2.subject, grade: s2.grade, strand: s2.strand || '', game: s2.game, text: EOT.toText(s2.game, s2.data) }; go('editor'); }
+      else if (act === 'copy') { state.edit = { id: '', title: s2.title, subject: s2.subject, grade: s2.grade, strand: s2.strand || '', game: s2.game, text: EOT.toText(s2.game, s2.data), bank: !!s2.data.bank }; go('editor'); }
+      else if (act === 'edit') { state.edit = { id: s2.id, title: s2.title, subject: s2.subject, grade: s2.grade, strand: s2.strand || '', game: s2.game, text: EOT.toText(s2.game, s2.data), bank: !!s2.data.bank }; go('editor'); }
       else if (act === 'code') { EOT.copyText(EOT.encodeSet(s2)).then(function () { toast('Đã sao chép mã bộ đề. Gửi mã này cho đồng nghiệp để họ dán vào mục "Nhận bộ đề".', 'ok'); }, function () { toast('Trình duyệt không cho sao chép tự động. Thầy cô dùng Xuất file thay thế.', 'no'); }); }
       else if (act === 'link') { EOT.copyText(EOT.CONFIG.siteUrl + '#bo.' + EOT.encodeSet(s2).slice(5)).then(function () { toast('Đã sao chép link bộ đề.', 'ok'); }, function () { toast('Trình duyệt không cho sao chép tự động.', 'no'); }); }
       else if (act === 'file') {
@@ -368,16 +370,20 @@
         '<div class="field"><label class="label" for="ed-title">Tên bộ đề</label><input class="input" id="ed-title" maxlength="120" value="' + esc(ed.title) + '" placeholder="Ví dụ: Từ vựng Unit 5, lớp 7A"></div>' +
         '<div class="field-row"><div class="field"><label class="label" for="ed-subject">Môn</label><select class="input" id="ed-subject">' + Object.keys(SUBJECTS).map(function (k) { return '<option value="' + k + '"' + (ed.subject === k ? ' selected' : '') + '>' + SUBJECTS[k] + '</option>'; }).join('') + '</select></div>' +
         '<div class="field"><label class="label" for="ed-grade">Lớp</label><select class="input" id="ed-grade">' + [6, 7, 8, 9, 10, 11, 12].map(function (n) { return '<option value="' + n + '"' + (+ed.grade === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></div></div>' +
-        '<div class="field"><span class="label" id="lb-ed-game">Trò chơi</span><div class="seg seg-wrap" role="group" aria-labelledby="lb-ed-game">' + Object.keys(GAMES).map(function (k) { return '<button type="button" class="seg-b' + (ed.game === k ? ' on' : '') + '" data-game="' + k + '" aria-pressed="' + (ed.game === k) + '">' + GAMES[k].vi + '</button>'; }).join('') + '</div></div>' +
+        EOT.ddHTML('ed-game', 'Loại bộ đề', GAME_ORDER.map(function (k) { return [k, GAMES[k].vi, GAMES[k].short]; }), ed.game, function (v) { return 'data-game="' + v + '"'; }) +
         '<div class="field"><label class="label" for="ed-text">Nội dung</label><p class="muted small" id="ed-hint">' + esc(g.hint) + ' Thầy cô sao chép các ô từ Excel hay Google Sheets rồi dán vào đây. Khi gõ tay, ngăn các cột bằng dấu |.</p>' +
           '<p class="cols">' + g.cols.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</p>' +
           '<textarea class="input mono" id="ed-text" rows="11" spellcheck="false" aria-describedby="ed-hint">' + esc(ed.text) + '</textarea>' +
+          (ed.game === 'fill' ? '<label class="check"><input type="checkbox" id="ed-bank"' + (ed.bank ? ' checked' : '') + '><span>Hiện khung từ khi chơi trên màn chiếu và ở Đấu trường (các đáp án ngắn, xếp lẫn nhau)</span></label>' : '') +
           '<div class="row"><button type="button" class="btn btn-quiet btn-sm" id="ed-sample">Điền ví dụ mẫu</button><span class="muted small">Công thức viết giữa hai dấu $, ví dụ $\\frac{1}{2}$, $x^2$, $\\ce{H2SO4}$.</span></div></div>' +
         '<div class="row"><button type="button" class="btn btn-primary" id="ed-play">Lưu và chơi ngay</button><button type="button" class="btn btn-line" id="ed-save">Lưu vào bộ đề của tôi</button></div>' +
         '<p class="form-msg" id="ed-msg" aria-live="polite"></p>' +
       '</div><aside class="editor-preview" aria-label="Xem trước"><h2>Xem trước</h2><div id="ed-preview"></div></aside></div></section>';
   }
   function previewHTML(game, data) {
+    /* điền từ: mỗi cách viết được chấp nhận hiện thành một ô riêng, để thầy cô thấy trang hiểu đáp án thế nào */
+    if (game === 'fill') return '<table class="ptable"><tbody>' + data.items.map(function (it) { return '<tr><td class="fill-text"><div class="fill-s">' + EOT.fillHTML(it.text, function (i, ans) { return EOT.fillAlts(ans).map(function (a) { return '<span class="gap done ok' + (EOT.fillLong(ans) ? ' big' : '') + '">' + esc(a) + '</span>'; }).join('<span class="gap-or">hoặc</span>'); }) + '</div>' +
+      (it.hint ? '<span class="pt-ex">Gợi ý: ' + rich(it.hint) + '</span>' : '') + (it.explain ? '<span class="pt-ex">' + rich(it.explain) + '</span>' : '') + '</td></tr>'; }).join('') + '</tbody></table>';
     if (game === 'quiz') return '<table class="ptable"><tbody>' + data.questions.map(function (q) { return '<tr><td>' + rich(q.q) + '</td><td>' + q.options.map(function (o, i) { return (i === q.answer ? '<strong class="ok-t">' : '<span>') + 'ABCD'.charAt(i) + '. ' + rich(o) + (i === q.answer ? '</strong>' : '</span>'); }).join('<br>') + (q.explain ? '<span class="pt-ex">' + rich(q.explain) + '</span>' : '') + '</td></tr>'; }).join('') + '</tbody></table>';
     if (game === 'pairs') { var more = data.pairs.some(function (p) { return p[2] || p[3]; });
       return '<table class="ptable"><tbody>' + data.pairs.map(function (p) { return '<tr><td>' + rich(p[0]) + '</td><td>' + rich(p[1]) + '</td>' + (more ? '<td class="pt-more">' + (p[2] ? rich(p[2]) : '') + (p[3] ? '<em>' + rich(p[3]) + '</em>' : '') + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table>'; }
@@ -396,7 +402,7 @@
   }
   function bindEditor() {
     var ed = state.edit; paintPreview();
-    view.onchange = function (e) { if (e.target.id === 'ed-file') handleSheetUpload(e.target.files && e.target.files[0]); };
+    view.onchange = function (e) { if (e.target.id === 'ed-file') handleSheetUpload(e.target.files && e.target.files[0]); else if (e.target.id === 'ed-bank') ed.bank = e.target.checked; };
     view.oninput = function (e) {
       var t = e.target;
       if (t.id === 'ed-title') ed.title = t.value; else if (t.id === 'ed-subject') ed.subject = t.value; else if (t.id === 'ed-grade') ed.grade = +t.value;
@@ -413,6 +419,7 @@
         var r = EOT.parseText(ed.game, ed.text);
         if (!r.data) { msg.textContent = r.error || 'Nội dung chưa đọc được.'; msg.className = 'form-msg no'; $('#ed-text').focus(); return; }
         var set;
+        if (ed.game === 'fill' && ed.bank) r.data.bank = true;
         try { set = EOT.cleanSet({ id: ed.id || EOT.uid(), title: ed.title, subject: ed.subject, grade: ed.grade, strand: ed.strand, game: ed.game, data: r.data }); }
         catch (er) { msg.textContent = er.message; msg.className = 'form-msg no'; return; }
         var kept = EOT.Mine.save(set); ed.id = set.id;
@@ -427,7 +434,7 @@
   function viewArenaPick() {
     var mine = EOT.Mine.all().filter(EOT.canArena), lib = LIB.filter(EOT.canArena);
     return '<section class="wrap page"><div class="pick-head"><div><p class="eyebrow">Đấu trường</p><h1>Chọn bộ đề để mở đấu trường</h1>' +
-      '<p class="lead">Dùng được bộ Trắc nghiệm, Lật thẻ và Phân loại. Học sinh quét mã QR trên màn chiếu và trả lời bằng điện thoại.</p></div><div class="pick-nova">' + EOT.nova('cheer') + '</div></div>' +
+      '<p class="lead">Dùng được bộ Trắc nghiệm, Điền từ, Lật thẻ và Phân loại. Học sinh quét mã QR trên màn chiếu và trả lời bằng điện thoại.</p></div><div class="pick-nova">' + EOT.nova('cheer') + '</div></div>' +
       (mine.length ? '<h2>Bộ đề của tôi</h2><div class="sets">' + mine.map(function (s) { return setCard(s, false); }).join('') + '</div>' : '') +
       '<h2>Thư viện</h2><div class="sets">' + lib.map(function (s) { return setCard(s, false); }).join('') + '</div></section>';
   }
@@ -447,7 +454,7 @@
       '<p class="lead">' + (web ? 'Học sinh quét mã hoặc mở link là học được ngay trên điện thoại, không cần tài khoản.' : 'Trên teach.engonow.com, học sinh quét mã hoặc mở link là học được ngay, không cần tài khoản.') + '</p>' +
       (web || !lib ? '' : '<p class="draft-note"><span class="tag">Bản xem thử</span> Link dưới đây trỏ về bản xem thử trên claude.ai. Khi bản xem thử được chia sẻ công khai, ai có link cũng mở được thẻ ghi nhớ và bài kiểm tra; phòng Đấu trường và Thảo luận thì vẫn cần đăng nhập Claude cho tới khi trang lên teach.engonow.com.</p>') +
       '<div class="assign-grid">' + card('hoc', 'Thẻ ghi nhớ', 'Tự ôn bằng thẻ', 'Ba chế độ: Lật thẻ, Học, Gõ đáp án. Tiến độ lưu trên máy của học sinh.') +
-        (EOT.canArena(s) ? card('thi', 'Bài kiểm tra', 'Trắc nghiệm tự làm', 'Học sinh làm bài, xem điểm và câu cần xem lại, rồi sao chép kết quả gửi cho thầy cô.') : '') +
+        (EOT.canArena(s) ? card('thi', 'Bài kiểm tra', s.game === 'fill' ? 'Điền từ tự làm' : 'Trắc nghiệm tự làm', 'Học sinh làm bài, xem điểm và câu cần xem lại, rồi sao chép kết quả gửi cho thầy cô.') : '') +
         (EOT.canArena(s) ? '<article class="assign-card"><span class="badge">Đấu trường</span><h2>Chơi trực tiếp cả lớp</h2><p class="muted">Thầy cô mở phòng trên màn chiếu, học sinh quét mã QR của phòng. Chọn cả lớp cùng trả lời từng câu, hoặc mỗi em tự làm cả bài.</p><button type="button" class="btn btn-primary" data-open="arena">Mở đấu trường</button></article>' : '') +
       '</div><div class="row"><button type="button" class="btn btn-quiet" data-open="back">Quay lại</button></div></section>';
   }
@@ -466,7 +473,7 @@
   function viewAbout() {
     return '<section class="wrap page prose"><p class="eyebrow">Giới thiệu</p><h1>Về Engonow Teach</h1>' +
       '<p class="lead">Engonow Teach là bộ trò chơi lớp học dành cho giáo viên Tiếng Anh, Toán và Khoa học tự nhiên, do Đội ngũ học thuật Engonow xây dựng.</p>' +
-      '<h2>Vì sao có trang này</h2><p>Ôn bài bằng trò chơi tốn công chuẩn bị. Engonow Teach gom năm trò chơi dùng được cho nhiều môn về một nơi, để thầy cô chỉ cần dán nội dung của mình vào. Hướng đi của Engonow là học tập để giảng dạy hiệu quả hơn.</p>' +
+      '<h2>Vì sao có trang này</h2><p>Ôn bài bằng trò chơi tốn công chuẩn bị. Engonow Teach gom sáu trò chơi dùng được cho nhiều môn về một nơi, để thầy cô chỉ cần dán nội dung của mình vào. Hướng đi của Engonow là học tập để giảng dạy hiệu quả hơn.</p>' +
       '<h2>Ai đứng sau</h2><p>Engonow bắt đầu từ một câu lạc bộ năm 2016 và trở thành pháp nhân năm 2018. Nội dung thư viện do Đội ngũ học thuật Engonow biên soạn.</p>' +
       '<ul class="facts"><li><strong>Đối tác IELTS của Hội đồng Anh hơn 5 năm.</strong> Engonow được ghi nhận tại British Council IELTS Partner Gathering 2026, ngày 04/11/2026.</li>' +
       '<li><strong>Hợp tác với Hội Giảng dạy Tiếng Anh TP.HCM.</strong> Năm 2024, Engonow hợp tác với Hội để nâng cao chất lượng dạy và học tiếng Anh.</li></ul>' +

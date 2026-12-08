@@ -235,5 +235,47 @@
     mc('Cân bằng $\\ce{Mg + O2 -> MgO}$. Hệ số của Mg là bao nhiêu?', '1', '2', '3', '4', 'B')
   ] });
 
+  /* ───────────── ĐIỀN TỪ (dùng cho màn chiếu, Kiểm tra và Đấu trường) ─────────────
+     Đáp án nằm trong ngoặc vuông; nhiều cách viết đúng ngăn bằng " / "; fi(câu, gợi ý, giải thích). */
+  function fi(text, hint, explain) { var o = { text: text }; if (hint) o.hint = hint; if (explain) o.explain = explain; return o; }
+  add('en8-4', 'en', 8, 'Ngữ pháp', 'Điền từ: hiện tại hoàn thành hay quá khứ đơn', 'fill', { items: [
+    fi('She [has lived] in Da Nang since 2019.', '(live)', 'since + mốc thời gian: thì hiện tại hoàn thành.'),
+    fi('We [visited] Hue last summer.', '(visit)', 'last summer là thời điểm đã qua: thì quá khứ đơn.'),
+    fi('I [have never eaten / \'ve never eaten] sushi before.', '(never / eat)', 'Trải nghiệm tính đến bây giờ, có before: thì hiện tại hoàn thành.'),
+    fi('My father [bought] this bike two years ago.', '(buy)', 'ago: thì quá khứ đơn. buy → bought.'),
+    fi('[Have] you [finished] your homework yet?', '(finish)', 'yet trong câu hỏi: thì hiện tại hoàn thành.'),
+    fi('They [have known / \'ve known] each other for ten years.', '(know)', 'for + khoảng thời gian kéo dài đến bây giờ: thì hiện tại hoàn thành.'),
+    fi('Nam [did not go / didn\'t go] to school yesterday because he was ill.', '(not / go)', 'yesterday: thì quá khứ đơn, phủ định dùng did not + động từ nguyên mẫu.'),
+    fi('How long [have] you [studied / been studying] English?', '(study)', 'How long hỏi về việc kéo dài đến bây giờ: thì hiện tại hoàn thành.')
+  ] });
+  add('en9-3', 'en', 9, 'Ngữ pháp', 'Viết lại câu: câu ước, câu bị động, câu tường thuật', 'fill', { items: [
+    fi('Rewrite the sentence. I don\'t have a laptop. → [I wish I had a laptop.]', 'I wish …', 'Ước cho hiện tại: I wish + quá khứ đơn.'),
+    fi('Rewrite the sentence. People speak English all over the world. → [English is spoken all over the world.]', 'English …', 'Bị động thì hiện tại đơn: is/are + V3.'),
+    fi('Rewrite the sentence. "I am tired," Lan said. → [Lan said that she was tired. / Lan said she was tired.]', 'Lan said …', 'Câu tường thuật: lùi thì, đổi I thành she.'),
+    fi('Rewrite the sentence. It is a pity I can\'t swim. → [I wish I could swim.]', 'I wish …', 'Ước cho hiện tại: can → could.'),
+    fi('Rewrite the sentence. They built this school in 1990. → [This school was built in 1990.]', 'This school …', 'Bị động thì quá khứ đơn: was/were + V3.'),
+    fi('Rewrite the sentence. "Do you like coffee?" he asked me. → [He asked me if I liked coffee. / He asked me whether I liked coffee.]', 'He asked me …', 'Tường thuật câu hỏi Yes/No: if hoặc whether, lùi thì, không đảo trợ động từ.')
+  ] });
+  add('ma6-4', 'math', 6, 'Số và Đại số', 'Điền số: phép tính với số nguyên và phân số', 'fill', { items: [
+    fi('$(-7) + 12 =$ [5]'),
+    fi('$15 - (-4) =$ [19]', '', 'Trừ một số âm là cộng với số đối của nó: $15 + 4$.'),
+    fi('$(-6) \\times 3 =$ [-18 / −18]', '', 'Tích của hai số khác dấu là một số âm.'),
+    fi('Ước chung lớn nhất của 24 và 36 là [12].'),
+    fi('Bội chung nhỏ nhất của 6 và 8 là [24].'),
+    fi('$\\frac{1}{2} + \\frac{1}{4} =$ [3/4]', 'Viết phân số dạng a/b', 'Quy đồng mẫu số: $\\frac{2}{4} + \\frac{1}{4}$.'),
+    fi('25% của 80 là [20].', '', '$80 \\times \\frac{25}{100} = 20$.'),
+    fi('$2^4 =$ [16]', '', '$2 \\times 2 \\times 2 \\times 2$.')
+  ] });
+  add('sc8-4', 'sci', 8, 'Chất và sự biến đổi của chất', 'Điền từ: acid, base và phản ứng hoá học', 'fill', { items: [
+    fi('Dung dịch acid làm quỳ tím chuyển sang màu [đỏ].'),
+    fi('Dung dịch base làm quỳ tím chuyển sang màu [xanh].'),
+    fi('Dung dịch có pH = 7 có môi trường [trung tính].'),
+    fi('Trong một phản ứng hoá học, tổng [khối lượng] các chất được bảo toàn.', '', 'Định luật bảo toàn khối lượng.'),
+    fi('Công thức hoá học của nước là [H2O].'),
+    fi('Khí [oxygen / oxi] duy trì sự cháy.'),
+    fi('Acid tác dụng với base tạo thành [muối] và nước.', '', 'Phản ứng trung hoà.'),
+    fi('Đơn vị của khối lượng mol là [g/mol].')
+  ], bank: true });
+
   window.EOT_LIBRARY = L;
 })();

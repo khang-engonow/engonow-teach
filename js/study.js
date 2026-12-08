@@ -20,7 +20,7 @@
       xmode: 'Cách làm bài', xpractice: 'Luyện tập: báo đúng sai ngay', xtest: 'Kiểm tra: xem đáp án sau khi nộp', xpracticeHint: 'Chọn xong mỗi câu là biết đúng sai và xem giải thích ngay. Hợp khi mới học bài.',
       xtestHint: 'Làm như bài thi: đi lại giữa các câu, đổi đáp án, đánh dấu câu cần xem lại. Nộp bài rồi mới xem đáp án và giải thích.', xtimer: 'Tính giờ', xnoTimer: 'Không tính giờ', xprev: 'Câu trước', xnext: 'Câu sau',
       xflagOn: 'Đánh dấu xem lại', xflagOff: 'Bỏ đánh dấu', xsubmit: 'Nộp bài', xdone: 'đã làm', xconfirmAll: 'Bạn đã làm hết các câu. Nộp bài và xem đáp án?', xconfirmLeft: 'Còn {n} câu chưa làm. Nộp bài luôn?', xkeep: 'Làm tiếp',
-      xseeAll: 'Xem đáp án', xfWrong: 'Câu sai', xfFlag: 'Đã đánh dấu', xtagOk: 'Đúng', xtagNo: 'Sai', xtagSkip: 'Chưa làm', xkey: 'Đáp án đúng', xkeyMine: 'Bạn chọn đúng', xexplain: 'Giải thích', xpassage: 'Xem bài đọc',
+      xseeAll: 'Xem đáp án', xfWrong: 'Câu sai', xfFlag: 'Đã đánh dấu', xtagOk: 'Đúng', xtagNo: 'Sai', xtagSkip: 'Chưa làm', xtagPart: 'Đúng một phần', fcheck: 'Kiểm tra', fhint: 'Gợi ý', fblank: 'Chỗ trống', fyours: 'Câu đã viết', fnear: 'Gần đúng: kiểm tra lại dấu tiếng Việt rồi bấm Kiểm tra lần nữa.', fkeys: 'Đáp án', xform: 'Dạng câu hỏi', xformQuiz: 'Trắc nghiệm', xformFill: 'Điền từ', fpoints: 'chỗ trống đúng', xkey: 'Đáp án đúng', xkeyMine: 'Bạn chọn đúng', xexplain: 'Giải thích', xpassage: 'Xem bài đọc',
       xtimeUp: 'Hết giờ. Bài được nộp tự động.', xlist: 'Danh sách câu', xleft: 'Thời gian còn lại', xnone: 'Không có câu nào trong mục này.', defn: 'Định nghĩa', example: 'Ví dụ' },
     en: { cards: 'Flashcards', flip: 'Flip', learn: 'Learn', write: 'Write', shuffle: 'Shuffle', swap: 'Swap sides', full: 'Full screen', exit: 'Exit', card: 'Card',
       known: 'I know it', unknown: 'Still learning', tapFlip: 'Tap the card to flip it. On a computer: space to flip, arrow keys to move.', prev: 'Previous card', next: 'Next card',
@@ -35,7 +35,7 @@
       xmode: 'How to take it', xpractice: 'Practice: feedback after each question', xtest: 'Test: answers after you submit', xpracticeHint: 'You see right or wrong, and the explanation, as soon as you choose. Good for new material.',
       xtestHint: 'Work as in an exam: move between questions, change answers, flag the ones to check. Answers and explanations show after you submit.', xtimer: 'Timer', xnoTimer: 'No timer', xprev: 'Previous', xnext: 'Next',
       xflagOn: 'Flag for review', xflagOff: 'Remove flag', xsubmit: 'Submit', xdone: 'answered', xconfirmAll: 'You have answered every question. Submit and see the answers?', xconfirmLeft: '{n} questions are still blank. Submit anyway?', xkeep: 'Keep working',
-      xseeAll: 'Answer review', xfWrong: 'Wrong', xfFlag: 'Flagged', xtagOk: 'Correct', xtagNo: 'Wrong', xtagSkip: 'Blank', xkey: 'Correct answer', xkeyMine: 'Your answer, correct', xexplain: 'Explanation', xpassage: 'Show the passage',
+      xseeAll: 'Answer review', xfWrong: 'Wrong', xfFlag: 'Flagged', xtagOk: 'Correct', xtagNo: 'Wrong', xtagSkip: 'Blank', xtagPart: 'Partly correct', fcheck: 'Check', fhint: 'Hint', fblank: 'Blank', fyours: 'Your sentence', fnear: 'Almost: check the Vietnamese accents, then click Check again.', fkeys: 'Answer', xform: 'Question type', xformQuiz: 'Multiple choice', xformFill: 'Fill in the blanks', fpoints: 'blanks correct', xkey: 'Correct answer', xkeyMine: 'Your answer, correct', xexplain: 'Explanation', xpassage: 'Show the passage',
       xtimeUp: "Time's up. Your test was submitted automatically.", xlist: 'Question list', xleft: 'Time left', xnone: 'Nothing in this view.', defn: 'Definition', example: 'Example' }
   };
   function praise(lang, streak) { if (streak >= 3) return (lang === 'en' ? 'On fire ×' : 'Cháy quá ×') + streak; var p = PRAISE[lang] || PRAISE.vi; return p[Math.floor(Math.random() * p.length)]; }
@@ -244,44 +244,69 @@
      Hai cách làm bài. "practice": báo đúng sai ngay sau mỗi câu. "test": không báo ngay, đi lại giữa các câu, đổi đáp án,
      đánh dấu câu cần xem lại, nộp bài rồi mới xem đáp án (có thể tính giờ). Sau khi nộp, cả hai đều có màn xem lại mọi câu. */
   var LIMITS = [0, 10, 15, 30, 45];
+  /* câu trắc nghiệm: đáp án là số thứ tự lựa chọn, 1 điểm. Câu điền từ (q.fill): đáp án là mảng chữ đã gõ, mỗi chỗ trống 1 điểm */
+  function qPts(q) { return q.fill ? q.fill.length : 1; }
+  function qRes(q, a) { return EOT.fillMark(q.fill, Array.isArray(a) ? a : []).map(function (r) { return r === 'ok' ? 'ok' : 'no'; }); }
+  function qGot(q, a) { return q.fill ? qRes(q, a).filter(function (r) { return r === 'ok'; }).length : (a === q.answer ? 1 : 0); }
+  function qDone(q, a) { return q.fill ? Array.isArray(a) && a.some(Boolean) : a >= 0; }
+  function qRight(q, a) { return qGot(q, a) === qPts(q); }
   function Exam(root, set, hooks) {
     var x = this; this.root = root; this.set = set; this.hooks = hooks || {}; this.lang = set.subject === 'en' ? 'en' : 'vi';
-    this.all = EOT.toQuiz(set); this.count = Math.min(10, this.all.length); this.mode = 'practice'; this.limit = 0; this.phase = 'setup'; this.firstScore = null; this.filter = 'all';
+    this.form = set.game === 'fill' ? 'fill' : 'quiz'; this.forms = set.game === 'pairs' && EOT.canFill(set);   /* bộ Lật thẻ có câu ví dụ: chọn được Trắc nghiệm hoặc Điền từ */
+    this.all = EOT.toQuiz(set, this.form); this.count = Math.min(10, this.all.length); this.mode = 'practice'; this.limit = 0; this.phase = 'setup'; this.firstScore = null; this.filter = 'all';
     this.body = frame(root, 'exam', rich(set.title));
     root.onclick = function (e) { x.click(e); };
+    root.onsubmit = function (e) { if (e.target && e.target.id === 'ex-fill') { e.preventDefault(); x.checkFill(); } };
+    /* bài kiểm tra không báo ngay: chữ gõ vào chỗ trống được giữ theo từng câu */
+    root.oninput = function (e) { if (x.phase !== 'run' || x.run !== 'test' || !e.target.dataset || e.target.dataset.blank === undefined) return; var q = x.qs[x.i]; if (!q.fill) return; x.ans[x.i] = EOT.fillRead(x.body, q.fill.length); x.confirm = false; x.paintCount(); };
     document.addEventListener('keydown', this._key = function (e) { x.key(e); });
     this.tick = setInterval(function () { x.onTick(); }, 500);
     this.render();
   }
   Exam.prototype.t = function (k) { return T[this.lang][k] || T.vi[k] || k; };
-  Exam.prototype.destroy = function () { this.dead = true; clearInterval(this.tick); document.removeEventListener('keydown', this._key); leave(); };
+  Exam.prototype.destroy = function () { this.dead = true; clearInterval(this.tick); document.removeEventListener('keydown', this._key); this.root.onsubmit = null; this.root.oninput = null; leave(); };
   Exam.prototype.dur = function (ms) { var s = Math.max(1, Math.round(ms / 1000)), m = Math.floor(s / 60); return (m ? m + ' ' + this.t('min') + ' ' : '') + (s % 60) + ' ' + this.t('sec'); };
   Exam.prototype.clock = function () { var s = Math.max(0, Math.ceil((this.deadline - Date.now()) / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   Exam.prototype.start = function (only) {
     if (!only) EOT.novaFx('start');
-    this.fixing = !!only; this.qs = only || shuffle(this.all).slice(0, this.count); this.i = 0; this.ans = []; this.flag = {}; this.picked = -1; this.confirm = false; this.timeUp = false;
+    this.fixing = !!only; this.qs = only || shuffle(this.all).slice(0, this.count); this.i = 0; this.ans = []; this.flag = {}; this.picked = -1; this.fres = null; this.fnear = false; this.fnote = ''; this.confirm = false; this.timeUp = false;
     this.run = only ? 'practice' : this.mode;   /* lượt sửa câu sai luôn báo đúng sai ngay */
     this.t0 = Date.now(); this.deadline = (!only && this.run === 'test' && this.limit) ? this.t0 + this.limit * 60000 : 0; this.phase = 'run'; this.render();
     if (!only) EOT.track('exam_start', { g: this.set.game, n: this.qs.length, m: this.run });
   };
-  Exam.prototype.score = function () { var x = this; return this.qs.filter(function (q, i) { return x.ans[i] === q.answer; }).length; };
-  Exam.prototype.answeredN = function () { var n = 0, i; for (i = 0; i < this.qs.length; i++) if (this.ans[i] >= 0) n++; return n; };
+  Exam.prototype.score = function () { var x = this; return this.qs.reduce(function (n, q, i) { return n + qGot(q, x.ans[i]); }, 0); };
+  Exam.prototype.total = function () { return this.qs.reduce(function (n, q) { return n + qPts(q); }, 0); };
+  Exam.prototype.answeredN = function () { var n = 0, i; for (i = 0; i < this.qs.length; i++) if (qDone(this.qs[i], this.ans[i])) n++; return n; };
+  Exam.prototype.paintCount = function () {
+    var el = $('#xt-count', this.root), got = this.answeredN(), n = this.qs.length, bar = $('#st-prog .study-bar i', this.root), cell = $('.xt-cell.cur', this.root);
+    if (el) el.textContent = got + '/' + n + ' ' + this.t('xdone'); if (bar) bar.style.width = Math.round(got / n * 100) + '%'; if (cell) cell.classList.toggle('done', qDone(this.qs[this.i], this.ans[this.i]));
+  };
+  /* luyện tập, câu điền từ: chấm ngay; chỉ lệch dấu tiếng Việt thì được gõ lại một lần */
+  Exam.prototype.checkFill = function () {
+    var q = this.qs[this.i]; if (this.phase !== 'run' || this.run !== 'practice' || !q.fill || this.fres) return;
+    var vals = EOT.fillRead(this.body, q.fill.length), el;
+    if (!vals.some(Boolean)) { el = $('.gap-in', this.body); if (el) el.focus(); return; }
+    var res = EOT.fillMark(q.fill, vals); this.ans[this.i] = vals;
+    if (res.indexOf('near') >= 0 && !this.fnear) { this.fnear = true; this.fnote = this.t('fnear'); this.render(); el = $('[data-blank="' + res.indexOf('near') + '"]', this.body); if (el) el.focus(); return; }
+    this.fres = qRes(q, vals); this.fnote = '';
+    if (qRight(q, vals)) EOT.sticker(praise(this.lang, 0)); else EOT.novaFx('no'); this.render();
+  };
   Exam.prototype.onTick = function () {
     if (this.dead || this.phase !== 'run' || !this.deadline) return;
     var el = $('#ex-clock', this.root); if (el) { el.textContent = this.clock(); el.classList.toggle('low', this.deadline - Date.now() < 60000); }
     if (Date.now() >= this.deadline) { this.timeUp = true; this.finish(); }
   };
   Exam.prototype.finish = function () {
-    var x = this; this.ms = Date.now() - this.t0; this.phase = 'done'; this.confirm = false; var sc = this.score(), n = this.qs.length;
+    var x = this; this.ms = Date.now() - this.t0; this.phase = 'done'; this.confirm = false; var sc = this.score(), n = this.total();
     if (!this.fixing) {
       this.firstScore = { sc: sc, n: n, ms: this.ms }; this.filter = 'all';
-      this.sheet = this.qs.map(function (q, i) { return { q: q, mine: x.ans[i] >= 0 ? x.ans[i] : -1, flag: !!x.flag[i] }; });
+      this.sheet = this.qs.map(function (q, i) { return { q: q, mine: qDone(q, x.ans[i]) ? x.ans[i] : (q.fill ? [] : -1), flag: !!x.flag[i] }; });
       EOT.track('exam_finish', { n: n, p: Math.round(sc / n * 10), m: this.run });
     }
     Array.prototype.forEach.call(document.querySelectorAll('.stk'), function (el) { if (el.parentNode) el.parentNode.removeChild(el); });   /* nhãn khen của câu cuối không che màn kết quả */
     this.render(); if (!this.fixing && sc / n >= .8) EOT.confetti(sc === n ? 70 : 40);
   };
-  Exam.prototype.wrong = function () { var x = this; return this.qs.map(function (q, i) { return { q: q, mine: x.ans[i] }; }).filter(function (r) { return r.mine !== r.q.answer; }); };
+  Exam.prototype.wrong = function () { var x = this; return this.qs.map(function (q, i) { return { q: q, mine: x.ans[i] }; }).filter(function (r) { return !qRight(r.q, r.mine); }); };
   Exam.prototype.tools = function () {
     $('#st-tools', this.root).innerHTML = langSeg(this.lang, this.t('lang')) + '<button type="button" class="btn btn-quiet btn-sm" data-act="full">' + esc(this.t('full')) + '</button><button type="button" class="btn btn-quiet btn-sm" data-act="exit">' + esc(this.t('exit')) + '</button>';
   };
@@ -300,14 +325,25 @@
       b.innerHTML = '<div class="exam-setup"><div class="exam-nova">' + EOT.nova('wave') + '</div><p class="eyebrow">' + esc(t('exam')) + ' · ' + esc(EOT.subjLabel(this.set)) + '</p><h1 class="setup-title">' + rich(this.set.title) + '</h1>' +
         '<div class="field"><span class="label" id="lb-exm">' + esc(t('xmode')) + '</span><div class="seg seg-wrap" role="group" aria-labelledby="lb-exm">' + [['practice', t('xpractice')], ['test', t('xtest')]].map(function (m) { return '<button type="button" class="seg-b' + (x.mode === m[0] ? ' on' : '') + '" data-xmode="' + m[0] + '" aria-pressed="' + (x.mode === m[0]) + '">' + esc(m[1]) + '</button>'; }).join('') + '</div></div>' +
         '<p class="muted" id="ex-hint">' + esc(t(this.mode === 'test' ? 'xtestHint' : 'xpracticeHint')) + '</p>' +
+        (this.forms ? '<div class="field"><span class="label" id="lb-exf">' + esc(t('xform')) + '</span><div class="seg seg-wrap" role="group" aria-labelledby="lb-exf">' + [['quiz', t('xformQuiz')], ['fill', t('xformFill')]].map(function (m) { return '<button type="button" class="seg-b' + (x.form === m[0] ? ' on' : '') + '" data-xform="' + m[0] + '" aria-pressed="' + (x.form === m[0]) + '">' + esc(m[1]) + '</button>'; }).join('') + '</div></div>' : '') +
         '<div class="field"><span class="label" id="lb-exn">' + esc(t('nq')) + '</span><div class="seg" role="group" aria-labelledby="lb-exn">' + counts.map(function (n) { return '<button type="button" class="seg-b' + (x.count === n ? ' on' : '') + '" data-count="' + n + '" aria-pressed="' + (x.count === n) + '">' + (n === x.all.length ? esc(t('all')) + ' (' + n + ')' : n) + '</button>'; }).join('') + '</div></div>' +
         (this.mode === 'test' ? '<div class="field"><span class="label" id="lb-ext">' + esc(t('xtimer')) + '</span><div class="seg seg-wrap" role="group" aria-labelledby="lb-ext">' + LIMITS.map(function (n) { return '<button type="button" class="seg-b' + (x.limit === n ? ' on' : '') + '" data-limit="' + n + '" aria-pressed="' + (x.limit === n) + '">' + (n ? n + ' ' + esc(t('min')) : esc(t('xnoTimer'))) + '</button>'; }).join('') + '</div></div>' : '') +
         '<div class="row"><button type="button" class="btn btn-primary btn-lg" data-act="start" id="ex-start">' + esc(t('start')) + '</button></div></div>';
       return;
     }
     if (this.phase === 'run' && this.run === 'practice') {
-      var q = this.qs[this.i], done = this.picked >= 0, last = this.i === this.qs.length - 1, n = this.qs.length;
+      var q = this.qs[this.i], done = q.fill ? !!this.fres : this.picked >= 0, last = this.i === this.qs.length - 1, n = this.qs.length;
       pr.innerHTML = '<div class="study-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + this.i + '"><i style="width:' + Math.round(this.i / n * 100) + '%"></i></div>';
+      if (q.fill) {
+        var okAll = done && qRight(q, this.ans[this.i]);
+        b.innerHTML = '<form class="aq lq fillq' + (done ? ' settled' : '') + '" id="ex-fill" novalidate><div class="aq-top"><span class="aq-n">' + esc(t('q')) + ' ' + (this.i + 1) + '/' + n + '</span></div>' +
+          '<div class="aq-text fill-text">' + EOT.fillForm(q.q, { vals: this.ans[this.i], res: this.fres, label: t('fblank'), yours: t('fyours') }) + '</div>' +
+          (q.hint ? '<p class="fill-hint">' + esc(t('fhint')) + ': ' + rich(q.hint) + '</p>' : '') +
+          '<div class="lq-fb" aria-live="polite">' + (done ? '<p class="omsg ' + (okAll ? 'ok">' + esc(t('right')) : 'no">' + esc(t('wrong')) + '. ' + esc(t('fkeys')) + ': ' + q.fill.map(function (k) { return esc(EOT.fillAlts(k).join(' / ')); }).join(' · ')) + '</p>' +
+            (q.explain ? '<p class="lq-explain"><strong>' + esc(t('xexplain')) + ':</strong> ' + rich(q.explain) + '</p>' : '') : (this.fnote ? '<p class="omsg no">' + esc(this.fnote) + '</p>' : '')) + '</div>' +
+          '<div class="row lq-actions">' + (done ? '<button type="button" class="btn btn-primary btn-lg" data-act="next" id="ex-next">' + esc(last ? t('seeResult') : t('nextQ')) + '</button>' : '<button type="submit" class="btn btn-primary btn-lg" id="ex-check">' + esc(t('fcheck')) + '</button>') + '</div></form>';
+        var fo = $(done ? '#ex-next' : '.gap-in', b); if (fo && !this.fnote) fo.focus({ preventScroll: true }); return;
+      }
       b.innerHTML = '<div class="aq lq' + (done ? ' settled' : '') + '"><div class="aq-top"><span class="aq-n">' + esc(t('q')) + ' ' + (this.i + 1) + '/' + n + '</span></div><div class="aq-text' + sizeCls(q.q) + '">' + rich(q.q) + '</div>' +
         this.optsHTML(q, function (k) { return { cls: done ? (k === q.answer ? ' ok' : (k === x.picked ? ' bad' : ' dim')) : '', off: done }; }) +
         '<div class="lq-fb" aria-live="polite">' + (done ? (this.picked === q.answer ? '<p class="omsg ok">' + esc(t('right')) + '</p>' : '<p class="omsg no">' + esc(t('wrong')) + '. ' + esc(t('answer')) + ': ' + LET[q.answer] + '. ' + rich(q.options[q.answer]) + '</p>') +
@@ -316,28 +352,29 @@
       var nx = $('#ex-next', b); if (nx) nx.focus(); return;
     }
     if (this.phase === 'run') {
-      var q2 = this.qs[this.i], n2 = this.qs.length, mine = this.ans[this.i] >= 0 ? this.ans[this.i] : -1, got = this.answeredN(), left = n2 - got;
+      var q2 = this.qs[this.i], n2 = this.qs.length, mine = !q2.fill && this.ans[this.i] >= 0 ? this.ans[this.i] : -1, got = this.answeredN(), left = n2 - got;
       pr.innerHTML = '<div class="study-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n2 + '" aria-valuenow="' + got + '"><i style="width:' + Math.round(got / n2 * 100) + '%"></i></div>';
       b.innerHTML = '<div class="aq lq xt settled"><div class="aq-top"><span class="aq-n">' + esc(t('q')) + ' ' + (this.i + 1) + '/' + n2 + '</span><span class="xt-count" id="xt-count">' + got + '/' + n2 + ' ' + esc(t('xdone')) + '</span>' +
           (this.deadline ? '<span class="aq-time xt-clock" id="ex-clock" aria-label="' + esc(t('xleft')) + '">' + this.clock() + '</span>' : '') + '</div>' +
-        '<div class="aq-text' + sizeCls(q2.q) + '">' + rich(q2.q) + '</div>' +
-        this.optsHTML(q2, function (k) { return { cls: mine < 0 ? '' : (k === mine ? ' sel' : ' unsel'), on: k === mine }; }) +
+        (q2.fill ? '<div class="aq-text fill-text">' + EOT.fillForm(q2.q, { vals: this.ans[this.i], label: t('fblank') }) + '</div>' + (q2.hint ? '<p class="fill-hint">' + esc(t('fhint')) + ': ' + rich(q2.hint) + '</p>' : '')
+          : '<div class="aq-text' + sizeCls(q2.q) + '">' + rich(q2.q) + '</div>' +
+        this.optsHTML(q2, function (k) { return { cls: mine < 0 ? '' : (k === mine ? ' sel' : ' unsel'), on: k === mine }; })) +
         '<div class="row xt-nav"><button type="button" class="btn btn-line" data-act="prev"' + (this.i ? '' : ' disabled') + '>← ' + esc(t('xprev')) + '</button>' +
           '<button type="button" class="btn btn-quiet xt-flag' + (this.flag[this.i] ? ' on' : '') + '" data-act="flag" aria-pressed="' + !!this.flag[this.i] + '">' + esc(t(this.flag[this.i] ? 'xflagOff' : 'xflagOn')) + '</button>' +
           '<button type="button" class="btn btn-line" data-act="fwd"' + (this.i < n2 - 1 ? '' : ' disabled') + '>' + esc(t('xnext')) + ' →</button>' +
           '<button type="button" class="btn btn-primary" data-act="submit" id="ex-submit">' + esc(t('xsubmit')) + '</button></div>' +
         (this.confirm ? '<div class="xt-confirm" role="alertdialog" aria-live="assertive"><p>' + esc(left ? t('xconfirmLeft').replace('{n}', left) : t('xconfirmAll')) + '</p><div class="row"><button type="button" class="btn btn-primary" data-act="submit-yes" id="ex-yes">' + esc(t('xsubmit')) + '</button><button type="button" class="btn btn-line" data-act="submit-no">' + esc(t('xkeep')) + '</button></div></div>' : '') +
         '<div class="xt-grid" role="group" aria-label="' + esc(t('xlist')) + '">' + this.qs.map(function (_, k) {
-          return '<button type="button" class="xt-cell' + (k === x.i ? ' cur' : '') + (x.ans[k] >= 0 ? ' done' : '') + (x.flag[k] ? ' flag' : '') + '" data-goto="' + k + '"' + (k === x.i ? ' aria-current="true"' : '') + '>' + (k + 1) + '</button>'; }).join('') + '</div></div>';
+          return '<button type="button" class="xt-cell' + (k === x.i ? ' cur' : '') + (qDone(x.qs[k], x.ans[k]) ? ' done' : '') + (x.flag[k] ? ' flag' : '') + '" data-goto="' + k + '"' + (k === x.i ? ' aria-current="true"' : '') + '>' + (k + 1) + '</button>'; }).join('') + '</div></div>';
       var yes = $('#ex-yes', b); if (yes) yes.focus(); return;
     }
-    var sc = this.score(), tot = this.qs.length, fs = this.firstScore, sheet = this.sheet || [], pct = Math.round(fs.sc / fs.n * 100);
-    var nWrong = sheet.filter(function (r) { return r.mine !== r.q.answer; }).length, nFlag = sheet.filter(function (r) { return r.flag; }).length;
+    var sc = this.score(), tot = this.total(), fs = this.firstScore, sheet = this.sheet || [], pct = Math.round(fs.sc / fs.n * 100);
+    var nWrong = sheet.filter(function (r) { return !qRight(r.q, r.mine); }).length, nFlag = sheet.filter(function (r) { return r.flag; }).length;
     if (this.filter === 'flag' && !nFlag) this.filter = 'all';
-    var rows = sheet.map(function (r, i) { return { r: r, i: i }; }).filter(function (o) { return x.filter === 'all' || (x.filter === 'wrong' ? o.r.mine !== o.r.q.answer : o.r.flag); });
+    var rows = sheet.map(function (r, i) { return { r: r, i: i }; }).filter(function (o) { return x.filter === 'all' || (x.filter === 'wrong' ? !qRight(o.r.q, o.r.mine) : o.r.flag); });
     pr.innerHTML = '<div class="study-bar"><i style="width:100%"></i></div>';
     b.innerHTML = '<div class="finish study-done exam-done"><div class="finish-col"><div class="finish-nova">' + EOT.nova(pct >= 80 ? 'cheer' : (pct >= 50 ? 'wave' : 'think')) + '</div><h2 class="finish-h">' + esc(t('result')) + '</h2>' +
-        '<p class="big-score" id="ex-score"><strong>' + fs.sc + '</strong><span>/' + fs.n + '</span> <small>' + esc(t('correct')) + ' · ' + pct + '%</small></p>' +
+        '<p class="big-score" id="ex-score"><strong>' + fs.sc + '</strong><span>/' + fs.n + '</span> <small>' + esc(t(fs.n !== sheet.length ? 'fpoints' : 'correct')) + ' · ' + pct + '%</small></p>' +
         '<p class="muted">' + esc(t('time')) + ': ' + esc(this.dur(fs.ms)) + '</p>' + (this.timeUp && !this.fixing ? '<p class="omsg no" id="ex-timeup">' + esc(t('xtimeUp')) + '</p>' : '') +
         (this.fixing ? '<p class="omsg ' + (sc === tot ? 'ok' : 'no') + '" id="ex-fix">' + esc(t('fixScore')) + ': ' + sc + '/' + tot + '</p>' : '') +
         '<div class="row">' + (this.wrong().length ? '<button type="button" class="btn btn-primary" data-act="fix">' + esc(t('fix')) + ' (' + this.wrong().length + ')</button>' : '') +
@@ -349,7 +386,14 @@
         (rows.length ? '<ol class="rv" id="ex-review">' + rows.map(function (o) { return x.reviewItem(o.r, o.i); }).join('') + '</ol>' : '<p class="muted" id="ex-none">' + esc(t(this.filter === 'wrong' ? 'noMiss' : 'xnone')) + '</p>') + '</div></div>';
   };
   Exam.prototype.reviewItem = function (r, i) {
-    var x = this, t = function (k) { return x.t(k); }, q = r.q, ok = r.mine === q.answer, skip = r.mine < 0, ctx = /^\[\[([\s\S]*?)\]\]/.exec(q.q);
+    var x = this, t = function (k) { return x.t(k); }, q = r.q;
+    if (q.fill) {
+      var fr = qRes(q, r.mine), fg = qGot(q, r.mine), fok = fg === fr.length, fskip = !qDone(q, r.mine);
+      return '<li class="rv-item ' + (fok ? 'ok' : (fskip ? 'skip' : 'no')) + '" value="' + (i + 1) + '"><div class="rv-head"><span class="rv-no">' + esc(t('q')) + ' ' + (i + 1) + '</span><span class="rv-tag">' + esc(fok ? t('xtagOk') : (fskip ? t('xtagSkip') : (fg ? t('xtagPart') + ' ' + fg + '/' + fr.length : t('xtagNo')))) + '</span>' + (r.flag ? '<span class="rv-flag">' + esc(t('xfFlag')) + '</span>' : '') + '</div>' +
+        '<div class="rv-q fill-text">' + EOT.fillForm(q.q, { vals: r.mine, res: fr, yours: t('fyours') }) + '</div>' +
+        (q.explain ? '<p class="rv-ex"><strong>' + esc(t('xexplain')) + ':</strong> ' + rich(q.explain) + '</p>' : '') + '</li>';
+    }
+    var ok = r.mine === q.answer, skip = r.mine < 0, ctx = /^\[\[([\s\S]*?)\]\]/.exec(q.q);
     return '<li class="rv-item ' + (ok ? 'ok' : (skip ? 'skip' : 'no')) + '" value="' + (i + 1) + '"><div class="rv-head"><span class="rv-no">' + esc(t('q')) + ' ' + (i + 1) + '</span><span class="rv-tag">' + esc(t(ok ? 'xtagOk' : (skip ? 'xtagSkip' : 'xtagNo'))) + '</span>' + (r.flag ? '<span class="rv-flag">' + esc(t('xfFlag')) + '</span>' : '') + '</div>' +
       (ctx ? '<details class="rv-ctx"><summary>' + esc(t('xpassage')) + '</summary>' + rich('[[' + ctx[1] + ']]') + '</details>' : '') +
       '<div class="rv-q">' + rich(EOT.noCtx(q.q)) + '</div><ul class="rv-opts">' + q.options.map(function (o, k) {
@@ -359,7 +403,7 @@
   };
   Exam.prototype.go = function (k) { if (k < 0 || k >= this.qs.length) return; this.i = k; this.confirm = false; this.render(); };
   Exam.prototype.pick = function (k) {
-    if (this.phase !== 'run' || !(k >= 0 && k < this.qs[this.i].options.length)) return;
+    if (this.phase !== 'run' || this.qs[this.i].fill || !(k >= 0 && k < this.qs[this.i].options.length)) return;
     if (this.run === 'practice') {
       if (this.picked >= 0) return; this.picked = k; this.ans[this.i] = k;
       if (k === this.qs[this.i].answer) EOT.sticker(praise(this.lang, 0)); else EOT.novaFx('no'); this.render(); return;
@@ -372,6 +416,7 @@
     else if (b.dataset.count && this.phase === 'setup') { this.count = +b.dataset.count; this.render(); }
     else if (b.dataset.xmode && this.phase === 'setup') { this.mode = b.dataset.xmode === 'test' ? 'test' : 'practice'; this.render(); }
     else if (b.dataset.limit !== undefined && this.phase === 'setup') { this.limit = +b.dataset.limit || 0; this.render(); }
+    else if (b.dataset.xform && this.phase === 'setup' && this.forms) { this.form = b.dataset.xform === 'fill' ? 'fill' : 'quiz'; this.all = EOT.toQuiz(this.set, this.form); this.count = Math.min(10, this.all.length); this.render(); }
     else if (b.dataset.filter && this.phase === 'done') { this.filter = b.dataset.filter; this.render(); }
     else if (b.dataset.goto !== undefined && this.phase === 'run') this.go(+b.dataset.goto);
     else if (a === 'start') this.start();
@@ -387,20 +432,24 @@
     else if (a === 'restart') { this.firstScore = null; this.sheet = null; this.phase = 'setup'; this.render(); }
     else if (a === 'cards') { if (this.hooks.onStudy) this.hooks.onStudy(this.set); }
     else if (a === 'copy') {
-      var fs = this.firstScore, text = 'Engonow Teach · ' + EOT.plain(this.set.title) + ' · ' + fs.sc + '/' + fs.n + ' ' + this.t('correct') + ' (' + Math.round(fs.sc / fs.n * 100) + '%) · ' + this.dur(fs.ms) + ' · ' + new Date().toLocaleDateString('vi-VN');
+      var fs = this.firstScore, text = 'Engonow Teach · ' + EOT.plain(this.set.title) + ' · ' + fs.sc + '/' + fs.n + ' ' + this.t(fs.n !== (this.sheet || []).length ? 'fpoints' : 'correct') + ' (' + Math.round(fs.sc / fs.n * 100) + '%) · ' + this.dur(fs.ms) + ' · ' + new Date().toLocaleDateString('vi-VN');
       EOT.copyText(text).then(function () { var m = $('#ex-msg', x.root); if (m) { m.textContent = x.t('copied'); m.className = 'form-msg ok'; } }, function () { var m = $('#ex-msg', x.root); if (m) { m.textContent = x.t('noCopy'); m.className = 'form-msg no'; } });
     }
     else if (a === 'full') toggleFull(this.root);
     else if (a === 'exit') { if (this.hooks.onExit) this.hooks.onExit(); }
   };
   Exam.prototype.key = function (e) {
+    var tag = e.target && e.target.tagName;
+    /* đang gõ vào chỗ trống: phím chữ, số, mũi tên là của ô gõ. Trong khung gõ cả câu, Ctrl+Enter là Kiểm tra */
+    if (tag === 'TEXTAREA' && e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !this.dead && this.phase === 'run') { e.preventDefault(); this.checkFill(); return; }
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     if (this.dead || this.phase !== 'run' || e.ctrlKey || e.metaKey || e.altKey) return;
     var k = '1234'.indexOf(e.key); if (k < 0) k = 'abcd'.indexOf(String(e.key).toLowerCase());
     if (k >= 0) { e.preventDefault(); this.pick(k); }
     else if (this.run === 'test' && e.key === 'ArrowLeft') this.go(this.i - 1);
     else if (this.run === 'test' && e.key === 'ArrowRight') this.go(this.i + 1);
   };
-  Exam.prototype.nextQ = function () { this.i++; this.picked = -1; if (this.i >= this.qs.length) this.finish(); else this.render(); };
+  Exam.prototype.nextQ = function () { this.i++; this.picked = -1; this.fres = null; this.fnear = false; this.fnote = ''; if (this.i >= this.qs.length) this.finish(); else this.render(); };
 
   EOT.Study = Study; EOT.Exam = Exam;
 })();

@@ -22,7 +22,9 @@
       result: 'Kết quả', review: 'Rà lại cùng cả lớp', reviewNone: 'Cả lớp không sai mục nào trong lượt chơi này.',
       reviewLead: 'Những mục dưới đây có ít nhất một đội trả lời chưa đúng.', again: 'Chơi lại', other: 'Chọn bộ đề khác',
       byLib: 'Bộ đề do Đội ngũ học thuật Engonow biên soạn.', byMine: 'Bộ đề do giáo viên tự soạn trên Engonow Teach.',
-      card: 'Thẻ', times: 'lần'
+      card: 'Thẻ', times: 'lần',
+      fillHint: 'Đội đang lượt gõ đáp án vào chỗ trống rồi bấm Kiểm tra. Mỗi chỗ trống đúng được 1 điểm. Trả lời miệng thì bấm Hiện đáp án.',
+      blank: 'Chỗ trống', hint: 'Gợi ý', bank: 'Khung từ', yours: 'Câu đã viết', nearMsg: 'Gần đúng: kiểm tra lại dấu tiếng Việt rồi bấm Kiểm tra lần nữa.'
     },
     en: {
       team: 'Team', teams: 'Number of teams', names: 'Team names', lang: 'Game screen language', start: 'Start the game', back: 'Back',
@@ -40,7 +42,9 @@
       result: 'Results', review: 'Review together', reviewNone: 'No mistakes in this game.',
       reviewLead: 'At least one team missed each item below.', again: 'Play again', other: 'Choose another set',
       byLib: 'Set written by the Engonow academic team.', byMine: 'Set written by the teacher on Engonow Teach.',
-      card: 'Card', times: 'times'
+      card: 'Card', times: 'times',
+      fillHint: 'The team in turn types the answers and clicks Check. Each correct blank scores 1 point. For spoken answers, click Show answer.',
+      blank: 'Blank', hint: 'Hint', bank: 'Word box', yours: 'Your sentence', nearMsg: 'Almost: check the Vietnamese accents, then click Check again.'
     }
   };
 
@@ -110,7 +114,7 @@
     this.timers.forEach(clearTimeout); this.timers = [];
     this.teams = []; for (var i = 0; i < this.count; i++) this.teams.push({ score: 0 });
     this.turn = 0; this.misses = {}; this.missOrder = []; this.over = false; this._celebrated = false;
-    var Impl = { pairs: Pairs, board: Board, sort: Sort, order: Order, quiz: Quiz }[this.set.game];
+    var Impl = { pairs: Pairs, board: Board, sort: Sort, order: Order, quiz: Quiz, fill: Fill }[this.set.game];
     this.game = new Impl(this);
     document.body.classList.add('playing');
     this.root.onclick = null; this.root.oninput = null;
@@ -142,7 +146,7 @@
     } catch (e) { /* trình duyệt từ chối: giữ nguyên */ }
   };
   Play.prototype.paintChrome = function () {
-    var p = this, hintKey = { pairs: 'flipHint', board: 'boardHint', sort: 'sortHint', order: 'orderHint', quiz: 'quizHint' }[this.set.game];
+    var p = this, hintKey = { pairs: 'flipHint', board: 'boardHint', sort: 'sortHint', order: 'orderHint', quiz: 'quizHint', fill: 'fillHint' }[this.set.game];
     EOT.$('#stage-title', this.root).innerHTML = rich(this.set.title);
     EOT.$('#stage-tools', this.root).innerHTML =
       '<div class="seg seg-sm" role="group" aria-label="' + esc(p.t('lang')) + '">' +
@@ -423,7 +427,51 @@
     };
   };
 
-  /* ═════════ 6. Vòng quay chọn đội, chọn số ═════════ */
+  /* ═════════ 6. Điền từ ═════════ */
+  /* Đội đang lượt gõ đáp án trên máy chiếu rồi bấm Kiểm tra, hoặc nói đáp án: thầy cô bấm Hiện đáp án rồi chấm Đúng / Chưa đúng.
+     Mỗi chỗ trống đúng được 1 điểm. Thiếu dấu tiếng Việt thì được gõ lại một lần. */
+  function Fill(play) {
+    this.play = play; this.qs = shuffle(EOT.toFill(play.set)).slice(0, 12); this.i = 0; this.res = null; this.vals = []; this.nearUsed = false; this.oral = false; this.note = '';
+    var seen = {}, bank = [];
+    if (play.set.data.bank) this.qs.forEach(function (it) { EOT.fillParts(it.text).blanks.forEach(function (b) { var a = EOT.fillFirst(b); if (!EOT.fillLong(b) && !seen[a]) { seen[a] = 1; bank.push(a); } }); });
+    this.bank = shuffle(bank);
+  }
+  Fill.prototype.render = function () {
+    var g = this, p = this.play, it = this.qs[this.i], blanks = EOT.fillParts(it.text).blanks, done = !!this.res, last = this.i === this.qs.length - 1;
+    var allOk = done && this.res.every(function (r) { return r === 'ok'; });
+    var bank = this.bank.length ? '<div class="fill-bank" aria-label="' + esc(p.t('bank')) + '"><span class="label">' + esc(p.t('bank')) + '</span>' + this.bank.map(function (w) { return '<span class="fill-chip">' + esc(w) + '</span>'; }).join('') + '</div>' : '';
+    p.body.innerHTML = '<form class="aq fillq" id="fl-form" novalidate><div class="aq-top"><span class="aq-n">' + esc(p.t('qlabel')) + ' ' + (this.i + 1) + '/' + this.qs.length + '</span></div>' + bank +
+      '<div class="aq-text fill-text">' + EOT.fillForm(it.text, { vals: this.vals, res: this.res, label: p.t('blank'), yours: p.t('yours'), disabled: this.oral }) + '</div>' +
+      (it.hint ? '<p class="fill-hint">' + esc(p.t('hint')) + ': ' + rich(it.hint) + '</p>' : '') +
+      '<div aria-live="polite">' + (done ? '<p class="omsg ' + (allOk ? 'ok">' + esc(p.t('wellDone')) : 'no">' + esc(p.t('wrong')) + '.') + '</p>' + (it.explain ? '<p class="fill-explain">' + rich(it.explain) + '</p>' : '') : (this.note ? '<p class="omsg no">' + esc(this.note) + '</p>' : '')) + '</div>' +
+      '<div class="row aq-actions">' + (done ? '<button type="button" class="btn btn-primary btn-lg" id="fl-next">' + esc(last ? p.t('seeResult') : p.t('nextQ')) + '</button>'
+        : (this.oral ? '<span class="fill-key">' + esc(p.t('answer')) + ': <b>' + blanks.map(function (b) { return esc(EOT.fillAlts(b).join(' / ')); }).join(' · ') + '</b></span><button type="button" class="btn btn-primary btn-lg" id="fl-right">' + esc(p.t('right')) + '</button><button type="button" class="btn btn-line btn-lg" id="fl-wrong">' + esc(p.t('wrong')) + '</button>'
+          : '<button type="submit" class="btn btn-primary btn-lg" id="fl-check">' + esc(p.t('check')) + '</button><button type="button" class="btn btn-quiet" id="fl-reveal">' + esc(p.t('reveal')) + '</button>')) + '</div></form>';
+    function settle(res) {
+      g.res = res; g.note = ''; var n = res.filter(function (r) { return r === 'ok'; }).length;
+      if (n) p.award(n);
+      if (n < res.length) p.miss('fill:' + it.text, esc(EOT.fillPlain(it.text, true)));
+      g.render(); var nx = EOT.$('#fl-next', p.body); if (nx) nx.focus();
+    }
+    p.body.onsubmit = function (e) {
+      e.preventDefault(); if (p.over || g.res || g.oral) return;
+      g.vals = EOT.fillRead(p.body, blanks.length);
+      if (!g.vals.some(Boolean)) { var f = EOT.$('.gap-in', p.body); if (f) f.focus(); return; }
+      var res = EOT.fillMark(blanks, g.vals);
+      if (res.indexOf('near') >= 0 && !g.nearUsed) { g.nearUsed = true; g.note = p.t('nearMsg'); g.render(); var el = EOT.$('[data-blank="' + res.indexOf('near') + '"]', p.body); if (el) el.focus(); return; }
+      settle(res.map(function (r) { return r === 'ok' ? 'ok' : 'no'; }));
+    };
+    /* Enter trong ô gõ một dòng là Kiểm tra; trong khung gõ cả câu thì Ctrl+Enter */
+    p.body.onkeydown = function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'TEXTAREA' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); var b = EOT.$('#fl-check', p.body); if (b) b.click(); } };
+    p.body.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b || p.over) return;
+      if (b.id === 'fl-reveal' && !g.res) { g.vals = EOT.fillRead(p.body, blanks.length); g.oral = true; g.note = ''; g.render(); var r = EOT.$('#fl-right', p.body); if (r) r.focus(); }
+      else if ((b.id === 'fl-right' || b.id === 'fl-wrong') && g.oral && !g.res) { g.vals = []; settle(blanks.map(function () { return b.id === 'fl-right' ? 'ok' : 'no'; })); }
+      else if (b.id === 'fl-next') { p.nextTurn(); g.i++; g.res = null; g.vals = []; g.nearUsed = false; g.oral = false; g.note = ''; if (g.i >= g.qs.length) p.finish(); else { g.render(); var f = EOT.$('.gap-in', p.body); if (f) f.focus(); } }
+    };
+  };
+
+  /* ═════════ 7. Vòng quay chọn đội, chọn số ═════════ */
   function Wheel(root) {
     this.root = root; this.mode = 'teams'; this.n = 4; this.max = 40; this.custom = ''; this.drop = false;
     this.angle = 0; this.spinning = false; this.result = ''; this.entries = []; this.rebuild(); this.render();
