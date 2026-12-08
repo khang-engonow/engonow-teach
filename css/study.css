@@ -90,6 +90,7 @@
 /* ── thảo luận: đoạn văn, chiếu từng bài ── */
 .psg { display: flex; flex-direction: column; gap: 14px; }
 .psg-card { padding: clamp(18px, 3vw, 36px); border: 3px solid var(--ink); border-radius: 22px; background: var(--cream); box-shadow: 6px 6px 0 var(--sh); font-size: clamp(1.15rem, 2.2vw, 1.9rem); line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; min-height: 180px; animation: pop .3s cubic-bezier(.2, 1.3, .4, 1) both; }
+.psg-card.long { font-size: clamp(1.05rem, 1.7vw, 1.5rem); } .psg-card.xlong { font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.55; }
 .psg-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .psg-n { font: 700 1.1rem/1 var(--display); font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
 
 /* ── trình chiếu: chỉ còn câu hỏi và kết quả, mã phòng thu nhỏ ở góc ── */
@@ -99,11 +100,14 @@
 .stage.present .ds-main { padding-top: 6px; } .stage.present .ds-main > .aq-text { margin-right: 330px; font-size: clamp(1.6rem, 3.6vw, 3.4rem); }
 .stage.present .ds-hide { display: none; }
 .stage.present .cloud { min-height: 46vh; } .stage.present .psg-card { min-height: 40vh; font-size: clamp(1.4rem, 2.8vw, 2.6rem); }
+.stage.present .psg-card.long { font-size: clamp(1.2rem, 2vw, 1.9rem); } .stage.present .psg-card.xlong { font-size: clamp(1.05rem, 1.5vw, 1.45rem); }
 .stage.present .wall { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } .stage.present .note { font-size: clamp(1.15rem, 1.9vw, 1.6rem); }
 .btn[aria-pressed="true"].btn-quiet { background: var(--ink); color: #fff; }
 
 /* ── điện thoại ── */
 .pl-long { min-height: 9.5em; }
+.pl-count { font-variant-numeric: tabular-nums; } .pl-count.over { color: var(--garnet-deep); font-weight: 600; }
+#pl-msg:empty { display: none; }
 @media (max-width: 1040px) { .live-cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .study [data-act="full"] { display: none; } .study .stage-tools { gap: 6px; } .study .stage-tools .btn-sm { padding: 5px 9px; }

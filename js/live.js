@@ -9,7 +9,7 @@
     vi: { q: 'Câu', of: '/', answered: 'đã trả lời', scan: 'Quét mã để vào', orOpen: 'hoặc mở', enter: 'rồi nhập mã', code: 'Mã phòng', players: 'người chơi', waiting: 'Chờ thầy cô bắt đầu',
       youAre: 'Bạn là', pick: 'Chọn đáp án', picked: 'Đã chọn', waitAll: 'Chờ cả lớp trả lời', right: 'Chính xác', wrong: 'Chưa đúng', answer: 'Đáp án', score: 'Điểm', rank: 'Hạng',
       board: 'Bảng xếp hạng', final: 'Kết quả chung cuộc', timeUp: 'Hết giờ', noAnswer: 'Bạn chưa kịp trả lời câu này', ended: 'Phòng đã đóng. Cảm ơn bạn đã tham gia.',
-      removed: 'Thầy cô đã mời bạn ra khỏi phòng.', vote: 'Chọn một ý', voted: 'Đã ghi nhận lựa chọn của bạn', send: 'Gửi', sent: 'Đã gửi', yourIdea: 'Ý kiến của bạn', left: 'Còn', chars: 'ký tự',
+      removed: 'Thầy cô đã mời bạn ra khỏi phòng.', vote: 'Chọn một ý', voted: 'Đã ghi nhận lựa chọn của bạn', send: 'Gửi', sent: 'Đã gửi', yourIdea: 'Ý kiến của bạn', left: 'Còn', chars: 'ký tự', words: 'từ', tooLong: 'Đoạn văn đang dài hơn {n} từ. Em rút gọn rồi gửi nhé.',
       moreIdeas: 'Bạn còn gửi được', times: 'lần', closed: 'Thầy cô đã đóng nhận câu trả lời.', joinTitle: 'Vào phòng', pin6: 'Nhập mã phòng gồm 6 chữ số', join: 'Vào phòng', finding: 'Đang tìm phòng',
       notFound: 'Chưa thấy phòng này. Kiểm tra lại mã phòng, hoặc chờ thầy cô mở phòng.', name: 'Tên hiển thị', saveName: 'Lưu tên', review: 'Rà lại cùng cả lớp', correctN: 'đúng', ideas: 'ý kiến', votes: 'lượt chọn', collecting: 'Đang thu câu trả lời', get: 'Sẵn sàng',
       loading: 'Đang tải câu hỏi', doneAll: 'Bạn đã làm xong', waitCollect: 'Chờ thầy cô thu bài', correctOf: 'Số câu đúng', toReview: 'Câu cần xem lại', allRight: 'Bạn trả lời đúng mọi câu.', timeLeft: 'Còn lại',
@@ -18,7 +18,7 @@
     en: { q: 'Question', of: '/', answered: 'answered', scan: 'Scan to join', orOpen: 'or open', enter: 'and enter the code', code: 'Room code', players: 'players', waiting: 'Waiting for the teacher to start',
       youAre: 'You are', pick: 'Choose an answer', picked: 'You chose', waitAll: 'Waiting for the class', right: 'Correct', wrong: 'Not yet', answer: 'Answer', score: 'Score', rank: 'Rank',
       board: 'Leaderboard', final: 'Final results', timeUp: "Time's up", noAnswer: 'You did not answer this one in time', ended: 'The room is closed. Thanks for joining.',
-      removed: 'The teacher removed you from the room.', vote: 'Choose one', voted: 'Your choice is in', send: 'Send', sent: 'Sent', yourIdea: 'Your idea', left: 'Left:', chars: 'characters',
+      removed: 'The teacher removed you from the room.', vote: 'Choose one', voted: 'Your choice is in', send: 'Send', sent: 'Sent', yourIdea: 'Your idea', left: 'Left:', chars: 'characters', words: 'words', tooLong: 'Your paragraph is over {n} words. Shorten it, then send.',
       moreIdeas: 'You can send', times: 'more', closed: 'The teacher has closed this question.', joinTitle: 'Join a room', pin6: 'Enter the 6-digit room code', join: 'Join', finding: 'Looking for the room',
       notFound: 'Room not found yet. Check the code, or wait for the teacher to open it.', name: 'Display name', saveName: 'Save name', review: 'Review together', correctN: 'correct', ideas: 'ideas', votes: 'votes', collecting: 'Collecting answers', get: 'Get ready',
       loading: 'Loading the questions', doneAll: 'You have finished', waitCollect: 'Waiting for the teacher to collect', correctOf: 'Correct answers', toReview: 'Questions to review', allRight: 'You answered every question correctly.', timeLeft: 'Time left',
@@ -26,6 +26,9 @@
       noRelay: 'This site is not connected to the relay server yet, so phones cannot join. Please tell your teacher.', rename: 'Change name', editShort: 'edit', nameOpt: 'Display name (optional)', nameHint: 'Leave it blank to get a random name.', home: 'Back to home', leave: 'Leave room', leaveSure: 'Leave? Tap again', tapName: 'Tap your name to change it', change: 'Got it. Tap another option to change your choice.', cancel: 'Cancel' }
   };
   function clean(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F-\u009F​-‏‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
+  /* đếm và cắt theo số từ: một từ là một cụm chữ cách nhau bằng khoảng trắng (dùng cho kiểu Đoạn văn) */
+  function wordsOf(v) { var s = clean(v, 1e5); return s ? s.split(' ').length : 0; }
+  function cutWords(v, n) { return n > 0 ? String(v).split(' ').slice(0, n).join(' ') : v; }
   function newPin() { return String(Math.floor(100000 + Math.random() * 900000)); }
   var ANIMALS = ['Cáo', 'Sóc', 'Mèo', 'Gấu', 'Thỏ', 'Hổ', 'Cú', 'Voi', 'Nai', 'Rái Cá', 'Cá Heo', 'Chim Én'], TRAITS = ['Nhanh', 'Vui', 'Sáng', 'Bền', 'Khéo', 'Chăm', 'Vững', 'Tinh', 'Giỏi', 'Hăng'];
   function autoNick() { return ANIMALS[Math.floor(Math.random() * ANIMALS.length)] + ' ' + TRAITS[Math.floor(Math.random() * TRAITS.length)] + ' ' + Math.floor(10 + Math.random() * 90); }
@@ -432,12 +435,12 @@
   };
 
   /* ═════════ Thảo luận: màn giáo viên ═════════ */
-  /* bốn kiểu câu hỏi. cap: số ý mỗi em gửi được; max: số ký tự mỗi ý */
+  /* bốn kiểu câu hỏi. cap: số ý mỗi em gửi được; max: số ký tự mỗi ý; words: số từ mỗi ý (Đoạn văn tính theo từ, max là trần ký tự để chặn tin quá lớn) */
   var DT = {
     poll: { vi: 'Bình chọn', ph: 'Ví dụ: Các em hiểu bài hôm nay đến đâu?', show: 'Hiện kết quả', hide: 'Ẩn kết quả' },
     open: { vi: 'Câu hỏi mở', cap: 3, max: 140, ph: 'Ví dụ: Điều em còn thắc mắc về bài hôm nay là gì?', show: 'Hiện câu trả lời', hide: 'Ẩn câu trả lời', note: 'Mỗi học sinh gửi được tối đa 3 ý, mỗi ý 140 ký tự.' },
     cloud: { vi: 'Đám mây từ', cap: 3, max: 24, ph: 'Ví dụ: Một từ em nghĩ tới khi nghe "environment"?', show: 'Hiện đám mây từ', hide: 'Ẩn đám mây từ', note: 'Mỗi học sinh gửi được tối đa 3 từ hoặc cụm từ ngắn (24 ký tự). Từ nào được gửi nhiều thì hiện càng to. Bấm vào một từ để ẩn từ đó.' },
-    passage: { vi: 'Đoạn văn', cap: 1, max: 600, ph: 'Ví dụ: Viết 3 đến 4 câu tóm tắt bài đọc hôm nay.', show: 'Hiện các đoạn văn', hide: 'Ẩn các đoạn văn', note: 'Mỗi học sinh gửi một đoạn văn tối đa 600 ký tự. Thầy cô chiếu từng bài; tên người viết chỉ hiện khi thầy cô bật cho học sinh tự đặt tên.' }
+    passage: { vi: 'Đoạn văn', cap: 1, max: 3000, words: 300, ph: 'Ví dụ: Viết 3 đến 4 câu tóm tắt bài đọc hôm nay.', show: 'Hiện các đoạn văn', hide: 'Ẩn các đoạn văn', note: 'Mỗi học sinh gửi một đoạn văn tối đa 300 từ. Thầy cô chiếu từng bài; tên người viết chỉ hiện khi thầy cô bật cho học sinh tự đặt tên.' }
   };
   function DiscussHost(root, hooks) {
     var h = this; this.root = root; this.hooks = hooks || {}; this.pin = newPin(); this.lang = 'vi'; this.round = 0; this.phase = 'setup'; this.type = 'poll';
@@ -453,7 +456,7 @@
   DiscussHost.prototype.destroy = function () { this.dead = true; if (this.net) this.net.close(); document.body.classList.remove('playing'); if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) { /* bỏ qua */ } } };
   DiscussHost.prototype.sync = function () {
     if (!this.net) return; var s = { k: 'discuss', ph: this.phase, lang: this.lang, r: this.round, n: this.count, names: this.names };
-    if (this.phase === 'collect' || this.phase === 'closed') { s.type = this.type; s.prompt = this.prompt; if (this.type === 'poll') s.options = this.options; else { s.cap = DT[this.type].cap; s.max = DT[this.type].max; } }
+    if (this.phase === 'collect' || this.phase === 'closed') { s.type = this.type; s.prompt = this.prompt; if (this.type === 'poll') s.options = this.options; else { s.cap = DT[this.type].cap; s.max = DT[this.type].max; if (DT[this.type].words) s.words = DT[this.type].words; } }
     this.net.setState(s);
   };
   DiscussHost.prototype.onPlayers = function (list) {
@@ -462,7 +465,7 @@
       var d = p && p.state && p.state.d; if (!d || parseInt(d.r, 10) !== h.round) return; var nick = clean(p.state.nick, 16);
       /* bình chọn: học sinh đổi được lựa chọn tới khi thầy cô đóng nhận câu trả lời */
       if (h.type === 'poll') { var v = parseInt(d.v, 10); if (v >= 0 && v < h.options.length && h.votes[p.id] !== v) { h.votes[p.id] = v; h.resp[p.id] = 1; changed = true; } }
-      else if (Array.isArray(d.m)) d.m.slice(0, DT[h.type].cap).forEach(function (m, k) { var key = p.id + ':' + k, text = clean(m, DT[h.type].max); if (text && !h.seen[key] && h.msgs.length < 400) { h.seen[key] = 1; h.resp[p.id] = 1; h.msgs.push({ key: key, text: text, nick: nick, hidden: false, fresh: true }); changed = true; } });
+      else if (Array.isArray(d.m)) d.m.slice(0, DT[h.type].cap).forEach(function (m, k) { var key = p.id + ':' + k, text = cutWords(clean(m, DT[h.type].max), DT[h.type].words); if (text && !h.seen[key] && h.msgs.length < 400) { h.seen[key] = 1; h.resp[p.id] = 1; h.msgs.push({ key: key, text: text, nick: nick, hidden: false, fresh: true }); changed = true; } });
     });
     if (changed) this.paintResults();
     this.paintCount(); if (moved) this.sync();   /* số người trong phòng đổi thì báo lại cho điện thoại */
@@ -527,7 +530,8 @@
     } else if (this.type === 'passage' && this.wall) {
       var list = this.msgs.filter(function (m) { return !m.hidden; }); if (this.pi >= list.length) this.pi = Math.max(0, list.length - 1);
       var cur = list[this.pi];
-      box.innerHTML = cur ? '<div class="psg"><div class="psg-card" id="psg-card">' + esc(cur.text) + (this.names && cur.nick ? '<span class="note-by">' + esc(cur.nick) + '</span>' : '') + '</div><div class="psg-nav"><button type="button" class="btn btn-line" data-act="psg-prev"' + (this.pi ? '' : ' disabled') + '>← Bài trước</button><span class="psg-n" id="psg-n">' + (this.pi + 1) + '/' + list.length + '</span>' +
+      var size = cur ? (cur.text.length > 1300 ? ' xlong' : (cur.text.length > 650 ? ' long' : '')) : '';   /* bài dài thì chữ nhỏ lại để đọc được trên một màn chiếu */
+      box.innerHTML = cur ? '<div class="psg"><div class="psg-card' + size + '" id="psg-card">' + esc(cur.text) + (this.names && cur.nick ? '<span class="note-by">' + esc(cur.nick) + '</span>' : '') + '</div><div class="psg-nav"><button type="button" class="btn btn-line" data-act="psg-prev"' + (this.pi ? '' : ' disabled') + '>← Bài trước</button><span class="psg-n" id="psg-n">' + (this.pi + 1) + '/' + list.length + '</span>' +
         '<button type="button" class="btn btn-line" data-act="psg-next"' + (this.pi < list.length - 1 ? '' : ' disabled') + '>Bài sau →</button><button type="button" class="btn btn-quiet btn-sm" data-hide="' + esc(cur.key) + '">Ẩn bài này</button></div></div>' : '<p class="muted">Chưa có đoạn văn nào.</p>';
     } else {
       var shown = this.msgs.filter(function (m) { return !m.hidden; });
@@ -563,22 +567,34 @@
   /* ═════════ Màn điện thoại của học sinh ═════════ */
   function Player(root, pin) {
     var p = this; this.root = root; this.pin = /^\d{6}$/.test(pin || '') ? pin : ''; this.auto = autoNick(); this.mine = ''; this.nick = this.auto; this.host = null; this.net = null; this.a = []; this.d = null; this.err = ''; this.waited = false;
-    this.sid = newId(); this.content = null; this.runEnd = 0; this.dmax = 140; this.lockUntil = 0; this.kind = ''; this.renaming = false;
+    this.sid = newId(); this.content = null; this.runEnd = 0; this.dmax = 140; this.dwords = 0; this.draft = null; this.lockUntil = 0; this.kind = ''; this.renaming = false;
     this.asm = assembler(function (v, all) { p.content = { v: v, qs: all.slice(0, 60) }; if (p.host && p.host.ph === 'run') { p.push(); p.render(); } });
     document.body.classList.add('playing', 'phone');
     root.onclick = function (e) { p.click(e); }; root.onsubmit = function (e) { e.preventDefault(); p.submit(e); };
-    root.oninput = function (e) { if (e.target.id === 'pl-text') { var c = $('#pl-left', root); if (c) c.textContent = p.dmax - e.target.value.length; } };
+    root.oninput = function (e) { if (e.target.id !== 'pl-text') return; p.saveDraft(e.target.value); p.paintLeft(e.target.value); };
     this.tick = setInterval(function () { var el = $('#pl-clock', root); if (el && p.runEnd) el.textContent = mmss(p.runEnd - Date.now()); }, 1000);
     if (this.pin) this.connect(); else this.render();
   }
   /* giữ mã người chơi và câu đã trả lời trong tab này, để lỡ tải lại trang thì vào lại đúng chỗ */
   Player.prototype.restore = function () {
     try { var o = JSON.parse(window.sessionStorage.getItem('eot.live.' + this.pin) || 'null'); if (!o || !okId(o.id) || Date.now() - o.at > 3 * 3600e3) return;
-      this.sid = o.id; this.g = o.g; if (clean(o.auto, 16)) this.auto = clean(o.auto, 16); this.mine = clean(o.mine, 16); this.nick = this.mine || this.auto; if (Array.isArray(o.a)) this.a = o.a.slice(0, 60); if (o.d && typeof o.d === 'object') this.d = o.d; } catch (e) { /* bắt đầu mới */ }
+      this.sid = o.id; this.g = o.g; if (clean(o.auto, 16)) this.auto = clean(o.auto, 16); this.mine = clean(o.mine, 16); this.nick = this.mine || this.auto; if (Array.isArray(o.a)) this.a = o.a.slice(0, 60); if (o.d && typeof o.d === 'object') this.d = o.d; if (o.w && typeof o.w === 'object' && typeof o.w.t === 'string') this.draft = { r: o.w.r, t: o.w.t.slice(0, 3000) }; } catch (e) { /* bắt đầu mới */ }
   };
-  Player.prototype.keep = function () { try { window.sessionStorage.setItem('eot.live.' + this.pin, JSON.stringify({ id: this.sid, g: this.g, auto: this.auto, mine: this.mine, a: this.a, d: this.d, at: Date.now() })); } catch (e) { /* không lưu được thì thôi */ } };
+  Player.prototype.keep = function () { try { window.sessionStorage.setItem('eot.live.' + this.pin, JSON.stringify({ id: this.sid, g: this.g, auto: this.auto, mine: this.mine, a: this.a, d: this.d, w: this.draft, at: Date.now() })); } catch (e) { /* không lưu được thì thôi */ } };
+  /* phần đang gõ dở ở Thảo luận: giữ lại khi màn hình vẽ lại (thầy cô đổi ngôn ngữ, bật tắt đặt tên, em đổi tên) và khi lỡ tải lại trang */
+  Player.prototype.saveDraft = function (v) {
+    var p = this, s = this.host; if (!s || s.k !== 'discuss') return;
+    this.draft = v ? { r: s.r, t: String(v).slice(0, 3000) } : null;
+    clearTimeout(this.dt); this.dt = setTimeout(function () { if (!p.dead) p.keep(); }, 400);
+  };
+  Player.prototype.paintLeft = function (v) {
+    var c = $('#pl-left', this.root); if (!c) return;
+    if (!this.dwords) { c.textContent = this.dmax - v.length; return; }
+    var n = wordsOf(v), over = n > this.dwords, msg = $('#pl-msg', this.root);
+    c.textContent = n; c.parentNode.classList.toggle('over', over); if (msg) msg.textContent = over ? this.t('tooLong').replace('{n}', this.dwords) : '';
+  };
   Player.prototype.t = function (k) { return L[(this.host && this.host.lang === 'en') ? 'en' : 'vi'][k]; };
-  Player.prototype.destroy = function () { this.dead = true; clearTimeout(this.wt); clearInterval(this.tick); if (this.net) this.net.close(); document.body.classList.remove('playing', 'phone'); };
+  Player.prototype.destroy = function () { this.dead = true; clearTimeout(this.wt); clearTimeout(this.dt); clearInterval(this.tick); if (this.net) this.net.close(); document.body.classList.remove('playing', 'phone'); };
   Player.prototype.connect = function () {
     var p = this; this.restore();
     if (this._typed !== undefined) { if (this._typed) this.mine = this._typed; this._typed = undefined; this.nick = this.mine || this.auto; }   /* tên vừa gõ ở màn nhập mã */
@@ -606,6 +622,7 @@
     }
     /* sang câu hỏi mới mới xoá câu trả lời cũ; tải lại trang giữa chừng thì giữ nguyên phần đã gửi */
     if (s.k === 'discuss' && this.d && this.d.r !== s.r) { this.d = null; this.keep(); }
+    if (s.k === 'discuss' && this.draft && this.draft.r !== s.r) { this.draft = null; this.keep(); }
     if (!s.names) this.renaming = false;
     var key = [s.k, s.ph, s.qi, s.r, s.lang, s.names, (s.kicked || []).length, s.ans, s.cv, s.type].join('|');
     if (key !== this.key) { this.key = key; this.render(); if (s.k === 'arena' && s.ph === 'reveal') this.cheer(); } else this.paintLive();
@@ -679,11 +696,14 @@
       if (s.ph === 'closed') { this.frame(prompt + '<p class="muted">' + esc(t('closed')) + '</p>', 'idle'); return; }
       this.frame(prompt + (has ? '<p class="omsg ok" id="pl-voted">' + esc(t('change')) + '</p>' : '<p class="label">' + esc(t('vote')) + '</p>') + '<div class="pq-opts poll-opts">' + opts.map(function (o, i) { return '<button type="button" class="aopt c' + (i % 4) + (has ? (mine.v === i ? ' sel' : ' unsel') : '') + '" data-vote="' + i + '"' + (has ? ' aria-pressed="' + (mine.v === i) + '"' : '') + '><span class="aopt-l">' + (i + 1) + '</span><span class="aopt-t">' + esc(clean(o, 80)) + '</span></button>'; }).join('') + '</div>'); return;
     }
-    var cap = Math.max(1, Math.min(3, parseInt(s.cap, 10) || 3)), max = Math.max(10, Math.min(600, parseInt(s.max, 10) || 140)); this.dcap = cap; this.dmax = max;
+    var cap = Math.max(1, Math.min(3, parseInt(s.cap, 10) || 3)), max = Math.max(10, Math.min(3000, parseInt(s.max, 10) || 140)), words = Math.max(0, Math.min(300, parseInt(s.words, 10) || 0)); this.dcap = cap; this.dmax = max; this.dwords = words;
+    var old = $('#pl-text', this.root), had = !!old && document.activeElement === old, sel = had ? [old.selectionStart, old.selectionEnd] : null, keepText = this.draft && this.draft.r === s.r ? this.draft.t.slice(0, max) : '';
     var sent = mine && Array.isArray(mine.m) ? mine.m : [], can = cap - sent.length, lab = s.type === 'cloud' ? t('word') : (s.type === 'passage' ? t('passage') : t('yourIdea'));
     var field = s.type === 'cloud' ? '<input class="input" id="pl-text" maxlength="' + max + '" autocomplete="off" autocapitalize="off">' : '<textarea class="input' + (s.type === 'passage' ? ' pl-long' : '') + '" id="pl-text" rows="' + (s.type === 'passage' ? 7 : 3) + '" maxlength="' + max + '"></textarea>';
     this.frame(prompt + (sent.length ? '<ul class="sent">' + sent.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '') +
-      (s.ph === 'closed' ? '<p class="muted">' + esc(t('closed')) + '</p>' : (can > 0 ? '<form id="idea-form" class="idea-form"><label class="label" for="pl-text">' + esc(lab) + '</label>' + field + '<p class="muted small">' + esc(t('left')) + ' <span id="pl-left">' + max + '</span> ' + esc(t('chars')) + (cap > 1 ? ' · ' + esc(t('moreIdeas')) + ' ' + can + ' ' + esc(t('times')) : '') + '</p><button type="submit" class="btn btn-primary btn-lg">' + esc(t('send')) + '</button></form>' : '<p class="muted">' + esc(t('sent')) + '.</p>')));
+      (s.ph === 'closed' ? '<p class="muted">' + esc(t('closed')) + '</p>' : (can > 0 ? '<form id="idea-form" class="idea-form"><label class="label" for="pl-text">' + esc(lab) + '</label>' + field + '<p class="muted small pl-count">' + (words ? '<span id="pl-left">0</span>/' + words + ' ' + esc(t('words')) : esc(t('left')) + ' <span id="pl-left">' + max + '</span> ' + esc(t('chars'))) + (cap > 1 ? ' · ' + esc(t('moreIdeas')) + ' ' + can + ' ' + esc(t('times')) : '') + '</p><p class="form-msg no" id="pl-msg" aria-live="polite"></p><button type="submit" class="btn btn-primary btn-lg">' + esc(t('send')) + '</button></form>' : '<p class="muted">' + esc(t('sent')) + '.</p>')));
+    var box = $('#pl-text', this.root);
+    if (box) { if (keepText) box.value = keepText; this.paintLeft(box.value); if (had) { try { box.focus({ preventScroll: true }); box.setSelectionRange(sel[0], sel[1]); } catch (e) { /* không đặt lại được con trỏ thì thôi */ } } }
   };
   Player.prototype.click = function (e) {
     var b = e.target.closest('button'); if (!b) return; var s = this.host;
@@ -707,7 +727,7 @@
     var id = e.target.id, s = this.host;
     if (id === 'join-form') { var v = ($('#join-pin', this.root).value || '').replace(/\D/g, ''); if (v.length !== 6) { $('#join-msg', this.root).textContent = this.t('pin6'); return; } this._typed = clean($('#join-name', this.root).value, 16); this.pin = v; this.connect(); }
     else if (id === 'name-form') { var n = clean($('#pl-name', this.root).value, 16); if (n && this.canRename()) { this.mine = n; this.nick = n; this.renaming = false; this.push(); this.render(); buzz(); } }
-    else if (id === 'idea-form' && s && s.ph === 'collect') { var text = clean($('#pl-text', this.root).value, this.dmax || 140); if (!text) return; var m = this.d && this.d.r === s.r && Array.isArray(this.d.m) ? this.d.m.slice() : []; if (m.length >= (this.dcap || 3)) return; m.push(text); this.d = { r: s.r, m: m }; this.push(); this.render(); buzz(); EOT.sticker(this.t('sent')); }
+    else if (id === 'idea-form' && s && s.ph === 'collect') { var text = clean($('#pl-text', this.root).value, this.dmax || 140); if (!text) return; if (this.dwords && wordsOf(text) > this.dwords) { this.paintLeft(text); return; } var m = this.d && this.d.r === s.r && Array.isArray(this.d.m) ? this.d.m.slice() : []; if (m.length >= (this.dcap || 3)) return; m.push(text); this.d = { r: s.r, m: m }; this.draft = null; clearTimeout(this.dt); this.push(); this.render(); buzz(); EOT.sticker(this.t('sent')); }
   };
 
   EOT.ArenaHost = ArenaHost; EOT.DiscussHost = DiscussHost; EOT.LivePlayer = Player;
