@@ -33,7 +33,7 @@
 /* NOVA chạy trên đầu thanh tiến độ */
 .study-bar, .pq-prog { overflow: visible; }
 .study-bar i, .pq-prog i { position: relative; border-radius: 999px; min-width: 2px; }
-.study-bar i::after, .pq-prog i::after { content: ""; position: absolute; right: -15px; top: 50%; width: 34px; height: 31px; margin-top: -22px; background: var(--nova-head, none) center / contain no-repeat; filter: drop-shadow(2px 2px 0 rgba(31, 41, 55, .18)); transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); pointer-events: none; }
+.study-bar i::after, .pq-prog i::after { content: ""; position: absolute; right: -6px; top: 50%; width: 40px; height: 40px; margin-top: -30px; background: var(--nova-head, none) center / contain no-repeat; filter: drop-shadow(2px 2px 0 rgba(31, 41, 55, .18)); transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); pointer-events: none; }
 .study-prog, .pq-prog { margin-top: 14px; }
 
 /* ───────── đoạn văn đi kèm câu hỏi, phần gạch chân ───────── */
@@ -88,3 +88,8 @@ u.ul { text-decoration: underline; text-decoration-thickness: 3px; text-underlin
   .nvx:not(.nvx-win) .nvx-say { margin: 0 22px 2px 0; border-radius: 14px 14px 4px 14px; transform-origin: 100% 100%; }
 }
 @keyframes nvxPop { 0% { transform: scale(0) rotate(-14deg); opacity: 0; } 22% { transform: scale(1.14) rotate(5deg); opacity: 1; } 34%, 80% { transform: scale(1) rotate(0); opacity: 1; } 100% { transform: scale(0) rotate(10deg); opacity: 0; } }
+
+/* NOVA 3D: hình có sẵn bóng đổ nhẹ, không cần viền */
+img.nova-img { object-fit: contain; -webkit-user-drag: none; user-select: none; }
+.unit-next { width: 74px; top: -40px; }
+@media (max-width: 640px) { .unit-next { width: 56px; top: -30px; } }

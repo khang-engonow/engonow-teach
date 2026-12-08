@@ -76,7 +76,7 @@
       var plan = u.plan ? 'Gợi ý 15 phút: Thẻ ghi nhớ 3 phút, Chơi lật thẻ 5 phút, rồi Đấu trường hoặc Kiểm tra 7 phút.'
         : (u.review ? 'Câu hỏi trộn nhiều chủ đề nên khó hơn lúc học từng bài. Điểm thấp hơn một chút là bình thường.' : '');
       return '<li class="unit' + (isDone ? ' done' : '') + (u.review ? ' review' : '') + '">' +
-        (i === next ? '<span class="unit-next" aria-hidden="true">' + EOT.nova('wave') + '</span><span class="unit-next-tag" aria-hidden="true">Bài tiếp theo</span>' : '') +
+        (i === next ? '<span class="unit-next" aria-hidden="true">' + EOT.nova('point') + '</span><span class="unit-next-tag" aria-hidden="true">Bài tiếp theo</span>' : '') +
         '<span class="unit-no">' + esc(u.no) + '</span><div class="unit-main"><h3 class="unit-title">' + esc(u.title) + '</h3>' + rows +
         '<div class="unit-foot"><p class="unit-plan">' + plan + '</p><button type="button" class="btn btn-line btn-sm btn-done' + (isDone ? ' on' : '') + '" data-done="' + esc(unitKey(t, u)) + '" aria-pressed="' + isDone + '">' + (isDone ? 'Đã dạy' : 'Đánh dấu đã dạy') + '</button></div></div></li>';
     }).join('');

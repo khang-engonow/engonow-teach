@@ -5,7 +5,15 @@
   'use strict';
   var EOT = window.EOT, seq = 0;
   var INK = '#1F2937', DARK = '#5B2317', CREAM = '#FFF1E6', NAVY = '#1E2A4A';
+  /* NOVA chính thức: sáu tư thế 3D dựng trong Canva của Engonow từ thiết kế NOVA gốc (assets/nova).
+     Hàm novaSvg bên dưới là bản vẽ tay cũ, giữ lại để dùng khi cần hình véc-tơ. */
+  var POSES = { wave: 1, cheer: 1, think: 1, win: 1, run: 1, point: 1 };
   function nova(pose, label) {
+    pose = POSES[pose] ? pose : 'wave';
+    return '<img class="nova nova-img" src="assets/nova/' + pose + '.webp" width="320" height="320" decoding="async" alt="' + (label ? EOT.esc(label) : '') + '"' + (label ? '' : ' aria-hidden="true"') + '>';
+  }
+  try { ['cheer', 'think', 'wave', 'win'].forEach(function (p) { var im = new Image(); im.src = 'assets/nova/' + p + '.webp'; }); } catch (e) { /* tải trước không được thì hình vẫn tải khi cần */ }
+  function novaSvg(pose, label) {
     pose = pose || 'idle'; var id = 'nv' + (++seq), fur = 'url(#' + id + 'f)', blue = 'url(#' + id + 'b)';
     var o = ' stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"';
     var mouth = pose === 'cheer'
@@ -94,13 +102,13 @@
     if (fxEl && fxEl.parentNode) fxEl.parentNode.removeChild(fxEl); clearTimeout(fxT);
     var host = document.fullscreenElement || document.body, el = document.createElement('div');
     var hot = kind === 'ok' && streak >= 3, say = text || (hot ? streak + ' câu liền!' : (mute ? '' : SAY[kind][Math.floor(Math.random() * SAY[kind].length)]));
-    var pose = kind === 'no' ? 'think' : (kind === 'start' ? 'wave' : 'cheer'), sp = '', i, n = kind === 'win' ? 10 : (kind === 'ok' ? (hot ? 7 : 4) : 0), ang, dist;
+    var pose = kind === 'no' ? 'think' : (kind === 'start' ? 'wave' : (kind === 'win' ? 'win' : 'cheer')), sp = '', i, n = kind === 'win' ? 10 : (kind === 'ok' ? (hot ? 7 : 4) : 0), ang, dist;
     for (i = 0; i < n; i++) { ang = (-150 + i * (120 / Math.max(1, n - 1))) * Math.PI / 180; dist = (kind === 'win' ? 150 : 74) + Math.random() * 40; sp += '<i class="nvx-sp" style="--x:' + Math.round(Math.cos(ang) * dist) + 'px;--y:' + Math.round(Math.sin(ang) * dist) + 'px;animation-delay:' + (.2 + i * .04).toFixed(2) + 's">✦</i>'; }
     el.className = 'nvx nvx-' + kind + (hot ? ' hot' : '') + (REDUCED ? ' still' : ''); el.setAttribute('aria-hidden', 'true');
     el.innerHTML = (say ? '<span class="nvx-say">' + EOT.esc(say) + '</span>' : '') + '<span class="nvx-body">' + nova(pose) + '</span>' + sp;
     host.appendChild(el); fxEl = el;
     fxT = setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); if (fxEl === el) fxEl = null; }, kind === 'win' ? 2650 : (kind === 'start' ? 1950 : 1400));
   }
-  try { document.documentElement.style.setProperty('--nova-head', 'url("data:image/svg+xml,' + encodeURIComponent(nova('cheer').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')) + '")'); } catch (e) { /* không có hình thì thanh tiến độ vẫn chạy */ }
-  EOT.nova = nova; EOT.confetti = confetti; EOT.sticker = sticker; EOT.novaFx = novaFx;
+  try { document.documentElement.style.setProperty('--nova-head', 'url("' + new URL('assets/nova/run.webp', document.baseURI).href + '")'); } catch (e) { /* không có hình thì thanh tiến độ vẫn chạy */ }
+  EOT.nova = nova; EOT.confetti = confetti; EOT.sticker = sticker; EOT.novaFx = novaFx; EOT.novaSvg = novaSvg;
 })();
