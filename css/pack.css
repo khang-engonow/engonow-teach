@@ -93,3 +93,7 @@ u.ul { text-decoration: underline; text-decoration-thickness: 3px; text-underlin
 img.nova-img { object-fit: contain; -webkit-user-drag: none; user-select: none; }
 .unit-next { width: 74px; top: -40px; }
 @media (max-width: 640px) { .unit-next { width: 56px; top: -30px; } }
+
+/* clip NOVA chào ở trang chủ */
+.nova-clip { flex: 0 0 auto; width: 112px; height: 112px; object-fit: cover; border-radius: 22px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--sh); background: #101d42; }
+@media (max-width: 640px) { .nova-clip { width: 84px; height: 84px; border-radius: 16px; } }

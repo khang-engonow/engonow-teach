@@ -60,7 +60,8 @@
   }
   function unitKey(t, u) { return t.id + ':' + u.no; }
   function newStrip() {
-    return '<section class="wrap newstrip"><div class="newstrip-in"><span class="tag">Mới</span><p><strong>Lộ trình đánh số.</strong> 20 bài collocation B2 dùng cho IELTS, bộ luyện theo định dạng đề tốt nghiệp THPT và phần Tiếng Anh của V-ACT. Chọn số bài, bấm Chơi là dạy được.</p><a class="btn btn-primary btn-sm" href="#path">Mở Lộ trình</a></div></section>';
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return '<section class="wrap newstrip"><div class="newstrip-in"><video class="nova-clip" src="assets/nova/nova-hello.mp4" poster="assets/nova/nova-hello.jpg" width="112" height="112" muted loop playsinline preload="metadata" ' + (still ? 'controls' : 'autoplay') + ' aria-label="NOVA vẫy chào rồi nhảy mừng"></video><span class="tag">Mới</span><p><strong>Lộ trình đánh số.</strong> 20 bài collocation B2 dùng cho IELTS, bộ luyện theo định dạng đề tốt nghiệp THPT và phần Tiếng Anh của V-ACT. Chọn số bài, bấm Chơi là dạy được.</p><a class="btn btn-primary btn-sm" href="#path">Mở Lộ trình</a></div></section>';
   }
   function viewPath() {
     var f = state.filter, t = TRACKS.filter(function (x) { return x.id === f.ptrack; })[0] || TRACKS[0];
