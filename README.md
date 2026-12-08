@@ -50,3 +50,7 @@ Trang không yêu cầu đăng nhập và không thu dữ liệu học sinh. B�
 © 2026 Công ty TNHH Đầu tư Giáo dục Quốc tế EngoNow. Bảo lưu mọi quyền. Tên ENGONOW, logo và linh vật NOVA là tài sản của Engonow; nội dung thư viện không được dùng lại cho mục đích thương mại khi chưa có văn bản đồng ý.
 
 Góp ý: contact@engonow.com
+
+## Ảnh xem trước khi gửi link
+
+`og-image.png` (1200×630) và các thẻ `og:`, `twitter:` trong `index.html`. Ảnh và địa chỉ trang đang trỏ về engonow-teach.vercel.app; khi teach.engonow.com chạy được thì đổi `og:url` sang tên miền đó (ảnh trên vercel.app vẫn dùng được). Đổi ảnh thì tăng `?v=1` để Zalo, Facebook lấy ảnh mới.
