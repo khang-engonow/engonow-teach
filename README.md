@@ -53,4 +53,4 @@ Góp ý: contact@engonow.com
 
 ## Ảnh xem trước khi gửi link
 
-`og-image.png` (1200×630) và các thẻ `og:`, `twitter:` trong `index.html`. Ảnh và địa chỉ trang đang trỏ về engonow-teach.vercel.app; khi teach.engonow.com chạy được thì đổi `og:url` sang tên miền đó (ảnh trên vercel.app vẫn dùng được). Đổi ảnh thì tăng `?v=1` để Zalo, Facebook lấy ảnh mới.
+`og-image.png` (1200×630) và các thẻ `og:`, `twitter:` trong `index.html`. Ảnh và địa chỉ trang đang trỏ về engonow-teach.vercel.app; khi teach.engonow.com chạy được thì đổi `og:url` sang tên miền đó (ảnh trên vercel.app vẫn dùng được). Đổi ảnh thì tăng số `?v=` (đang là 2) để Zalo, Facebook lấy ảnh mới.
