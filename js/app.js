@@ -61,7 +61,7 @@
   function unitKey(t, u) { return t.id + ':' + u.no; }
   function newStrip() {
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return '<section class="wrap newstrip"><div class="newstrip-in"><video class="nova-clip" src="assets/nova/nova-hello.mp4" poster="assets/nova/nova-hello.jpg" width="112" height="112" muted loop playsinline preload="metadata" ' + (still ? 'controls' : 'autoplay') + ' aria-label="NOVA vẫy chào rồi nhảy mừng"></video><span class="tag">Mới</span><p><strong>Từ vựng và Ngữ pháp THPT.</strong> 24 chuyên đề mới, mỗi câu có giải thích; thẻ ghi nhớ có thêm định nghĩa và ví dụ tiếng Anh; bài kiểm tra có chế độ làm như thi thật rồi xem lại đáp án. Chọn số bài, bấm Chơi là dạy được.</p><a class="btn btn-primary btn-sm" href="#path">Mở Lộ trình</a></div></section>';
+    return '<section class="wrap newstrip"><div class="newstrip-in"><video class="nova-clip" src="assets/nova/nova-hello.mp4" poster="assets/nova/nova-hello.jpg" width="112" height="112" muted loop playsinline preload="metadata" ' + (still ? 'controls' : 'autoplay') + ' aria-label="NOVA vẫy chào rồi nhảy mừng"></video><span class="tag">Mới</span><p><strong>Từ vựng và Ngữ pháp THPT.</strong> 24 chuyên đề, câu nào cũng có giải thích.</p><a class="btn btn-primary btn-sm" href="#path">Mở Lộ trình</a></div></section>';
   }
   function viewPath() {
     var f = state.filter, t = TRACKS.filter(function (x) { return x.id === f.ptrack; })[0] || TRACKS[0];
@@ -159,43 +159,70 @@
   ];
   var DEMO_STUDY = (LIB.filter(function (s) { return s.game === 'pairs'; })[0] || LIB[0] || {}).id || '', DEMO_EXAM = (LIB.filter(function (s) { return s.game === 'quiz'; })[0] || LIB.filter(EOT.canArena)[0] || {}).id || '';
   var LIVE_READY = !!(EOT.CONFIG.env === 'web' && EOT.CONFIG.relay && EOT.CONFIG.relay.url);
+  /* ───────── Trang chủ ─────────
+     Ít chữ, đọc bằng hình: (1) ô vào phòng cho học sinh, (2) sơ đồ lớp học: màn chiếu và ba điện thoại,
+     (3) ba bước của một tiết, (4) sơ đồ "một bài, dùng ở ba nơi" kiêm lối vào mọi tính năng, (5) lộ trình có sẵn. */
+  var ICON = {
+    screen: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="24" rx="4"/><path d="M24 32v7M15 40h18"/><path d="M12 15h14M12 21h8" class="ic-soft"/></svg>',
+    phone: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="5"/><path d="M21 38h6"/><rect x="18" y="12" width="5" height="5" rx="1" class="ic-fill"/><rect x="25" y="12" width="5" height="5" rx="1"/><rect x="18" y="19" width="5" height="5" rx="1"/><rect x="25" y="19" width="5" height="5" rx="1"/></svg>',
+    home: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23 24 7l18 16"/><path d="M11 20v20h26V20"/><rect x="20" y="27" width="8" height="13" class="ic-fill"/></svg>',
+    sheet: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="4"/><path d="M7 18h34M7 29h34M19 7v34"/><rect x="7" y="7" width="34" height="11" class="ic-fill"/></svg>',
+    book: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-11-4-17-2v27c6-2 12-2 17 2 5-4 11-4 17-2V10c-6-2-12-2-17 2z"/><path d="M24 12v27"/></svg>'
+  };
+  function heroDiagram() {
+    var INK = '#1F2937', COL = ['#BA3638', '#1F2937', '#C9A24B', '#2D6FE0'], OPTS = ['go', 'going', 'goes', 'went'], POS = [[46, 118], [268, 118], [46, 176], [268, 176]];
+    var tiles = OPTS.map(function (o, i) {
+      var x = POS[i][0], y = POS[i][1];
+      return '<g class="hd-tile' + (i === 2 ? ' hd-key' : ' hd-other') + '"><rect x="' + x + '" y="' + y + '" width="206" height="46" rx="11" fill="' + COL[i] + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<text x="' + (x + 16) + '" y="' + (y + 31) + '" class="hd-l' + (i === 2 ? ' hd-dark' : '') + '">' + 'ABCD'.charAt(i) + '&#160;&#160;' + o + '</text></g>';
+    }).join('');
+    function badge(cls, x, y, n) { return '<g class="hd-badge ' + cls + '"><circle cx="' + x + '" cy="' + y + '" r="14" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 6) + '" class="hd-n">' + n + '</text></g>'; }
+    var qr = ''; [[0, 0], [1, 0], [2, 0], [4, 0], [0, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [4, 2], [3, 3], [4, 3], [0, 4], [2, 4], [4, 4]].forEach(function (c) { qr += '<rect x="' + (436 + c[0] * 8) + '" y="' + (30 + c[1] * 8) + '" width="8" height="8" fill="' + INK + '"/>'; });
+    var phones = [[92, 2], [228, 0], [364, 2]].map(function (p, k) {
+      var x = p[0], pick = p[1], mini = '';
+      COL.forEach(function (c, i) { mini += '<rect class="' + (i === pick ? 'hd-tap' : '') + '" x="' + (x + 9 + (i % 2) * 24) + '" y="' + (318 + Math.floor(i / 2) * 22) + '" width="21" height="18" rx="4" fill="' + c + '" stroke="' + INK + '" stroke-width="1.6"/>'; });
+      return '<g class="hd-ph hd-p' + (k + 1) + '"><path class="hd-wire" d="M' + (x + 32) + ' 298V262"/><rect x="' + x + '" y="298" width="64" height="100" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="3"/><path d="M' + (x + 24) + ' 388h16" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' + mini + '</g>';
+    }).join('');
+    return '<svg class="hd" viewBox="0 0 520 410" role="img" aria-label="Sơ đồ: câu hỏi hiện trên màn chiếu, ba điện thoại của học sinh gửi đáp án lên, màn chiếu đếm số lượt chọn rồi hiện đáp án đúng">' +
+      '<rect x="36" y="22" width="460" height="236" rx="18" fill="#BA3638"/><rect x="28" y="14" width="460" height="236" rx="18" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' +
+      '<rect x="46" y="30" width="170" height="34" rx="17" fill="' + INK + '"/><text x="62" y="53" class="hd-pin">Mã phòng  482 913</text>' +
+      '<rect x="428" y="22" width="56" height="56" rx="8" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + qr +
+      '<text x="48" y="100" class="hd-q">She ___ to school by bike.</text>' + tiles +
+      badge('hd-b-a', 232, 141, 1) + badge('hd-b-c1', 232, 199, 1) + badge('hd-b-c2', 232, 199, 2) +
+      '<g class="hd-ok"><rect x="42" y="172" width="214" height="54" rx="14" fill="none" stroke="#38761D" stroke-width="5"/><circle cx="60" cy="176" r="13" fill="#38761D" stroke="' + INK + '" stroke-width="2.5"/><path d="M54 176l4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      phones + '</svg>';
+  }
   function viewHome() {
-    if (!state.demo) demoNew(false);
-    var n = { en: 0, math: 0, sci: 0 }; LIB.forEach(function (s) { n[s.subject]++; });
+    var plays = GAME_ROWS.map(function (g) {
+      return g[0] === 'wheel' ? '<a class="tile" href="#wheel">' + g[1] + '</a>' : '<button type="button" class="tile" data-play="' + g[3] + '">' + g[1] + '</button>';
+    }).join('');
+    var tracks = TRACKS.map(function (t, i) {
+      var n = t.units.reduce(function (k, u) { return k + u.sets.length; }, 0);
+      return '<a class="trk k' + (i % 4) + '" href="#path" data-ptrack="' + esc(t.id) + '"><span class="trk-n">' + t.units.length + '</span><span class="trk-t">' + esc(t.short) + '</span><span class="trk-s">' + t.units.length + ' bài, ' + n + ' bộ</span></a>';
+    }).join('');
     return '<section class="wrap joinbar"><form class="joinbar-in" id="home-join" novalidate><label for="hj-pin"><strong>Học sinh:</strong> nhập mã phòng thầy cô đang chiếu</label>' +
         '<div class="joinbar-row"><input class="input pin-input" id="hj-pin" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" placeholder="6 chữ số" aria-describedby="hj-msg"><button type="submit" class="btn btn-primary">Vào phòng</button></div>' +
         '<p class="form-msg no" id="hj-msg" aria-live="polite"></p></form></section>' +
-      newStrip() + '<section class="hero wrap">' +
-        '<div class="hero-copy"><p class="eyebrow">Dành cho giáo viên Tiếng Anh, Toán và Khoa học tự nhiên lớp 6 đến 9</p>' +
-          '<h1>Mở lên là <mark>cả lớp</mark> cùng ôn.</h1>' +
-          '<p class="lead">Engonow Teach là bộ trò chơi cho lớp học. Thầy cô tải bài của mình lên bằng file Excel, chiếu lên màn hình, cho cả lớp quét mã QR để trả lời bằng điện thoại, hoặc giao link để học sinh tự ôn bằng thẻ ghi nhớ và bài kiểm tra. Không cần tài khoản.</p>' +
-          '<div class="row"><a class="btn btn-primary btn-lg" href="#library">Mở thư viện bộ đề</a><a class="btn btn-line btn-lg" href="#editor" data-new="1">Tải bài lên từ Excel</a></div></div>' +
-        '<div class="hero-side"><div class="hero-nova">' + EOT.nova('wave') + '</div><div class="hero-demo" id="demo">' + demoHTML() + '</div></div>' +
-      '</section>' +
-      '<section class="wrap block"><div class="block-head"><h2>Học sinh vào bằng mã QR hoặc link</h2><p class="muted">Không cần tài khoản. Trong phòng chơi, mỗi em nhận một tên ngẫu nhiên.</p></div>' +
-        '<div class="live-cards four"><article class="live-card"><span class="badge">Đấu trường</span><h3>Trắc nghiệm cả lớp, hai cách chơi</h3><p>Cả lớp cùng trả lời từng câu có tính giờ, hoặc mỗi em tự làm cả bài theo tốc độ của mình. Màn chiếu hiện tiến độ, đáp án và thứ hạng.</p><a class="btn btn-primary" href="#arena">Mở đấu trường</a></article>' +
-        '<article class="live-card alt"><span class="badge">Thảo luận</span><h3>Bình chọn, câu hỏi mở, đám mây từ, đoạn văn</h3><p>Kết quả bình chọn chạy trực tiếp. Câu trả lời mở được giữ kín tới khi thầy cô cho hiện, rồi chiếu toàn màn hình.</p><a class="btn btn-primary" href="#discuss">Mở thảo luận</a></article>' +
-        '<article class="live-card"><span class="badge">Thẻ ghi nhớ</span><h3>Lật thẻ, Học, Gõ đáp án</h3><p>Bộ đề nào cũng thành thẻ ghi nhớ. Học sinh tự ôn trên điện thoại; thẻ sai quay lại sau vài thẻ, tiến độ lưu trên máy.</p><button type="button" class="btn btn-primary" data-study="' + esc(DEMO_STUDY) + '">Học thử</button></article>' +
-        '<article class="live-card"><span class="badge">Bài kiểm tra</span><h3>Trắc nghiệm tự làm</h3><p>Học sinh mở link, làm bài, xem điểm và những câu cần xem lại. Bài không tính giờ.</p><button type="button" class="btn btn-primary" data-exam="' + esc(DEMO_EXAM) + '">Làm thử</button></article></div>' +
-        (LIVE_READY ? '' : '<p class="draft-note"><span class="tag">Bản xem thử</span> Thẻ ghi nhớ và bài kiểm tra dùng được ngay. Đấu trường và Thảo luận đang chạy thử trên cùng một máy; học sinh quét mã bằng điện thoại sẽ dùng được khi trang lên teach.engonow.com và nối máy chủ chuyển tin.</p>') + '</section>' +
-      '<section class="wrap block"><div class="block-head"><h2>Sáu trò chơi cho màn chiếu</h2><p class="muted">Mỗi trò chơi dùng được cho cả ba môn. Công thức Toán và Hoá hiển thị đúng chuẩn.</p></div>' +
-        '<ol class="games">' + GAME_ROWS.map(function (g, i) {
-          return '<li class="game-row"><span class="game-n" aria-hidden="true">0' + (i + 1) + '</span><div class="game-t"><h3>' + g[1] + '</h3><p>' + g[2] + '</p></div>' +
-            (g[0] === 'wheel' ? '<a class="btn btn-line" href="#wheel">Mở vòng quay</a>' : '<button type="button" class="btn btn-line" data-play="' + g[3] + '">Chơi thử</button>') + '</li>';
-        }).join('') + '</ol></section>' +
-      '<section class="wrap block"><div class="block-head"><h2>Ba cách đưa bài của thầy cô vào</h2><p class="muted">Bài tập thầy cô đã có sẵn trong Excel hay Google Sheets dùng lại được ngay.</p></div>' +
-        '<div class="ways"><article class="way"><span class="way-n">1</span><h3>Tải lên file Excel</h3><p>Tải file mẫu, điền mỗi trang tính một trò chơi, rồi tải lên. Mỗi trang thành một bộ đề.</p><button type="button" class="btn btn-line" data-template="1">Tải file mẫu Excel</button></article>' +
-        '<article class="way"><span class="way-n">2</span><h3>Sao chép rồi dán</h3><p>Bôi đen các ô trong Excel hay Google Sheets, sao chép, dán vào ô Nội dung. Trang tự tách cột.</p><a class="btn btn-line" href="#editor" data-new="1">Mở trang soạn</a></article>' +
-        '<article class="way"><span class="way-n">3</span><h3>Lấy trong thư viện</h3><p>' + LIB.length + ' bộ đề có sẵn cho lớp 6 đến 9. Chơi ngay, hoặc sao chép về để sửa theo lớp mình.</p><a class="btn btn-line" href="#library">Mở thư viện</a></article></div></section>' +
-      '<section class="wrap block split"><div><h2>Một tiết học dùng thế nào</h2><ol class="steps">' +
-          '<li><strong>Chọn bộ đề.</strong> Lấy trong thư viện, hoặc tải bài của thầy cô lên.</li>' +
-          '<li><strong>Chiếu lên màn hình.</strong> Chia lớp thành 2 đến 6 đội, hoặc mở Đấu trường để mỗi em tự trả lời.</li>' +
-          '<li><strong>Rà lại sau khi chơi.</strong> Màn hình liệt kê những câu cả lớp còn sai để thầy cô chữa ngay.</li></ol></div>' +
-        '<div class="note-card"><h3>Điểm tính theo câu trả lời đúng</h3><p>Trên màn chiếu, điểm tính theo đội và không có đồng hồ. Trong Đấu trường, mỗi câu có giờ; điểm thưởng tốc độ để tắt sẵn, thầy cô bật khi muốn. Sau mỗi trò chơi, cả lớp cùng xem lại những câu còn sai.</p></div></section>' +
-      '<section class="wrap block"><div class="block-head"><h2>Thư viện theo môn</h2><p class="muted">Bộ đề xếp theo mạch nội dung của Chương trình giáo dục phổ thông 2018, nên thầy cô dạy bộ sách nào cũng dùng được.</p></div>' +
-        '<div class="subjects">' + ['en', 'math', 'sci'].map(function (k) {
-          return '<a class="subject" href="#library" data-subject="' + k + '"><span class="subject-n">' + n[k] + '</span><span class="subject-t">' + SUBJECTS[k] + '</span><span class="muted small">bộ đề lớp 6 đến 9</span></a>';
-        }).join('') + '</div></section>' +
+      '<section class="hero hero2 wrap"><div class="hero-copy">' +
+          '<h1>Mở lên là cả lớp cùng ôn.</h1>' +
+          '<p class="lead">Chọn một bài, chiếu lên màn hình, cả lớp trả lời bằng điện thoại. Không cần tài khoản.</p>' +
+          '<div class="row"><a class="btn btn-primary btn-lg" href="#path">Chọn bài có sẵn</a><a class="btn btn-line btn-lg" href="#editor" data-new="1">Tải bài của tôi lên</a></div></div>' +
+        '<div class="hero-side hero-fig"><div class="hero-nova">' + EOT.nova('wave') + '</div>' + heroDiagram() + '</div></section>' +
+      '<section class="wrap block"><ol class="flow" aria-label="Ba bước của một tiết học">' +
+          '<li><span class="flow-n">1</span><h3>Chọn bài</h3><p>' + LIB.length + ' bộ có sẵn, hoặc file Excel của thầy cô.</p></li>' +
+          '<li><span class="flow-n">2</span><h3>Chiếu lên</h3><p>Mã QR và mã phòng hiện trên màn hình.</p></li>' +
+          '<li><span class="flow-n">3</span><h3>Cả lớp chơi</h3><p>Xong là thấy câu nào cả lớp còn sai.</p></li></ol></section>' +
+      '<section class="wrap block"><div class="block-head"><h2>Một bài, dùng ở ba nơi</h2><p class="muted">Bấm vào ô nào là thử được ngay ô đó.</p></div>' +
+        '<div class="usemap" id="usemap"><div class="um-hub"><span class="um-ic">' + ICON.book + '</span><strong>Bài của thầy cô</strong><span class="muted small">từ thư viện hoặc file Excel</span></div>' +
+          '<div class="um-rows">' +
+            '<div class="um-row"><div class="um-where"><span class="um-ic">' + ICON.screen + '</span><div><h3>Trên màn chiếu</h3><p>Cả lớp chơi theo đội</p></div></div><div class="um-tiles">' + plays + '</div></div>' +
+            '<div class="um-row"><div class="um-where"><span class="um-ic">' + ICON.phone + '</span><div><h3>Trên điện thoại</h3><p>Quét mã là vào</p></div></div><div class="um-tiles"><a class="tile" href="#arena">Đấu trường</a><a class="tile" href="#discuss">Thảo luận</a></div></div>' +
+            '<div class="um-row"><div class="um-where"><span class="um-ic">' + ICON.home + '</span><div><h3>Ở nhà</h3><p>Giao link để tự ôn</p></div></div><div class="um-tiles"><button type="button" class="tile" data-study="' + esc(DEMO_STUDY) + '">Thẻ ghi nhớ</button><button type="button" class="tile" data-exam="' + esc(DEMO_EXAM) + '">Bài kiểm tra</button></div></div>' +
+          '</div></div></section>' +
+      '<section class="wrap block"><div class="block-head"><h2>Bài có sẵn, đánh số theo lộ trình</h2><p class="muted">Chọn lộ trình, chọn số bài, bấm Chơi.</p></div><div class="trks">' + tracks + '</div></section>' +
+      '<section class="wrap block"><div class="xl"><span class="um-ic">' + ICON.sheet + '</span><div class="xl-t"><h2>Bài đã có trong Excel?</h2><p>Tải file mẫu, điền vào, tải lên. Mỗi trang tính thành một bộ đề.</p></div>' +
+        '<div class="row"><button type="button" class="btn btn-line" data-template="1">Tải file mẫu</button><a class="btn btn-primary" href="#editor" data-new="1">Mở trang soạn</a></div></div></section>' +
+      newStrip() +
       '<section class="wrap block"><form class="signup" id="signup" novalidate><div><h2>Nhận bộ đề mới qua email</h2><p class="muted">Không bắt buộc. Thầy cô vẫn dùng đủ mọi trò chơi khi không để lại email.</p></div>' +
         '<div class="signup-fields"><div class="field"><label class="label" for="su-email">Email của thầy cô</label><input class="input" type="email" id="su-email" autocomplete="email" placeholder="ten@truong.edu.vn"></div>' +
         '<div class="field"><label class="label" for="su-subject">Môn dạy</label><select class="input" id="su-subject"><option value="en">Tiếng Anh</option><option value="math">Toán</option><option value="sci">Khoa học tự nhiên</option></select></div>' +
@@ -204,7 +231,8 @@
   }
   function bindHome() {
     view.onclick = function (e) {
-      var t = e.target.closest('[data-demo],[data-play],[data-subject],[data-new],[data-template],[data-study],[data-exam],#demo-again'); if (!t) return;
+      var t = e.target.closest('[data-demo],[data-play],[data-subject],[data-new],[data-template],[data-study],[data-exam],[data-ptrack],#demo-again'); if (!t) return;
+      if (t.dataset.ptrack) { state.filter.ptrack = t.dataset.ptrack; return; }
       if (t.dataset.template) { downloadTemplate(); return; }
       if (t.dataset.study || t.dataset.exam) { var ss = findSet(t.dataset.study || t.dataset.exam); if (ss) { if (t.dataset.study) openStudy(ss); else openExam(ss); state.back = 'home'; } return; }
       if (t.dataset.demo !== undefined) demoFlip(+t.dataset.demo);
@@ -213,6 +241,9 @@
       else if (t.dataset.subject) { state.filter = { subject: t.dataset.subject, grade: 'all', game: 'all' }; }
       else if (t.dataset.new) { state.edit = null; }
     };
+    /* sơ đồ "một bài, ba nơi" vẽ dần một lần khi cuộn tới */
+    var um = $('#usemap');
+    if (um) { if (!('IntersectionObserver' in window)) um.classList.add('in'); else { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { um.classList.add('in'); io.disconnect(); } }, { threshold: .25 }); io.observe(um); } }
     var hj = $('#home-join'); if (hj) hj.onsubmit = function (e) {
       e.preventDefault(); var v = ($('#hj-pin').value || '').replace(/\D/g, '');
       if (v.length !== 6) { $('#hj-msg').textContent = 'Mã phòng gồm 6 chữ số, hiện trên màn chiếu của thầy cô.'; $('#hj-pin').focus(); return; }
@@ -448,7 +479,7 @@
       '<p class="lead">Thầy cô dùng Engonow Teach không cần tài khoản. Trang không thu tên hay bất kỳ thông tin nào của học sinh.</p>' +
       '<h2>Bộ đề thầy cô soạn</h2><p>Bộ đề được lưu trong trình duyệt trên máy của thầy cô. Engonow không nhận được nội dung các bộ đề này. Khi thầy cô xoá dữ liệu trình duyệt, các bộ đề cũng mất, nên hãy sao chép mã hoặc xuất file để giữ.</p>' +
       '<h2>Tên đội và danh sách trong Vòng quay</h2><p>Hai thứ này chỉ nằm trong trang đang mở. Trang không lưu và không gửi đi đâu.</p>' +
-      '<h2>Đấu trường và Thảo luận</h2><p>Học sinh vào phòng bằng mã, không cần tài khoản. Mỗi em nhận một tên ngẫu nhiên, trừ khi thầy cô cho phép tự đặt tên. Câu trả lời và ý kiến chỉ được chuyển tới màn hình của thầy cô trong lúc phòng đang mở. Trang không lưu lại gì sau khi đóng phòng.</p>' +
+      '<h2>Đấu trường và Thảo luận</h2><p>Học sinh vào phòng bằng mã, không cần tài khoản. Mỗi em tự đặt một tên hiển thị hoặc nhận một tên ngẫu nhiên; thầy cô tắt được việc tự đặt tên. Tên chỉ hiện trong phòng đang mở và không được lưu lại. Câu trả lời và ý kiến chỉ được chuyển tới màn hình của thầy cô trong lúc phòng đang mở. Trang không lưu lại gì sau khi đóng phòng.</p>' +
       '<h2>Thẻ ghi nhớ và bài kiểm tra</h2><p>Học sinh mở bằng link hoặc mã QR, không cần tài khoản và không phải điền tên. Tiến độ thẻ và kết quả bài kiểm tra chỉ nằm trong trình duyệt của người học. Trang không gửi kết quả về Engonow hay cho thầy cô; học sinh tự sao chép kết quả để gửi khi thầy cô yêu cầu.</p>' +
       '<h2>File Excel thầy cô tải lên</h2><p>File được đọc ngay trong trình duyệt của thầy cô. Trang không gửi file đi đâu.</p>' +
       '<h2>Đếm lượt dùng</h2><p>Khi chạy chính thức, trang đếm số lần một trò chơi được mở và được chơi xong, kèm loại trò chơi và số đội. Số đếm không kèm tên, email hay nội dung bộ đề. Ở bản xem thử, số đếm chỉ nằm trên máy của thầy cô.</p>' +
@@ -461,7 +492,7 @@
   function currentRoute() {
     var h = location.hash.replace(/^#/, '');
     if (h.indexOf('bo.') === 0 && EOT.CONFIG.env === 'web') {
-      try { var s = EOT.decodeSet('EOT1.' + h.slice(3)); s.id = EOT.uid(); EOT.Mine.save(s); state.playSet = s; toast('Đã thêm bộ đề nhận qua link vào Bộ đề của tôi.', 'ok'); }
+      try { var s = EOT.decodeSet('EOT1.' + h.slice(3)); s.id = 'b' + EOT.hash(h.slice(3)); EOT.Mine.save(s); state.playSet = s; toast('Đã thêm bộ đề nhận qua link vào Bộ đề của tôi.', 'ok'); }
       catch (e) { toast(e.message, 'no'); history.replaceState(null, '', '#mysets'); return 'mysets'; }
       history.replaceState(null, '', '#play'); return 'play';
     }

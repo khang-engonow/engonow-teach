@@ -25,8 +25,17 @@
   }
   function inflate(bytes) {
     if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('Trình duyệt này chưa đọc được file .xlsx. Thầy cô lưu file thành .csv rồi tải lên, hoặc sao chép các ô và dán vào ô Nội dung.'));
-    var ds = new DecompressionStream('deflate-raw');
-    return new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();
+    /* đọc từng khúc và dừng khi vượt trần: kích thước ghi trong file zip là do người tạo file tự khai, không tin được */
+    var reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = [], total = 0;
+    function pump() {
+      return reader.read().then(function (r) {
+        if (r.done) { var out = new Uint8Array(total), at = 0; parts.forEach(function (p) { out.set(p, at); at += p.length; }); return out.buffer; }
+        total += r.value.length;
+        if (total > MAX_ENTRY) { try { reader.cancel(); } catch (e) { /* bỏ qua */ } throw new Error('File quá lớn so với một bộ đề.'); }
+        parts.push(r.value); return pump();
+      });
+    }
+    return pump();
   }
   function readEntry(buf, e) {
     if (!e) return Promise.resolve(null);

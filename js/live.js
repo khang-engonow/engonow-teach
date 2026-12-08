@@ -14,7 +14,7 @@
       notFound: 'Chưa thấy phòng này. Kiểm tra lại mã phòng, hoặc chờ thầy cô mở phòng.', name: 'Tên hiển thị', saveName: 'Lưu tên', review: 'Rà lại cùng cả lớp', correctN: 'đúng', ideas: 'ý kiến', votes: 'lượt chọn', collecting: 'Đang thu câu trả lời', get: 'Sẵn sàng',
       loading: 'Đang tải câu hỏi', doneAll: 'Bạn đã làm xong', waitCollect: 'Chờ thầy cô thu bài', correctOf: 'Số câu đúng', toReview: 'Câu cần xem lại', allRight: 'Bạn trả lời đúng mọi câu.', timeLeft: 'Còn lại',
       finished: 'em đã làm xong', selfNote: 'Mỗi em làm theo tốc độ của mình. Điểm và đáp án hiện sau khi thầy cô thu bài.', word: 'Một từ hoặc cụm từ ngắn', passage: 'Đoạn văn của bạn',
-      noRelay: 'Trang này chưa nối máy chủ chuyển tin nên điện thoại chưa vào được phòng. Em báo thầy cô giúp nhé.', rename: 'Đổi tên', editShort: 'đổi', tapName: 'Chạm vào tên để đổi', change: 'Đã ghi nhận. Chạm ý khác nếu em muốn đổi.', cancel: 'Thôi' },
+      noRelay: 'Trang này chưa nối máy chủ chuyển tin nên điện thoại chưa vào được phòng. Em báo thầy cô giúp nhé.', rename: 'Đổi tên', editShort: 'đổi', nameOpt: 'Tên hiển thị (không bắt buộc)', nameHint: 'Để trống thì em nhận một tên ngẫu nhiên.', home: 'Về trang chủ', leave: 'Thoát phòng', leaveSure: 'Thoát thật? Bấm lần nữa', tapName: 'Chạm vào tên để đổi', change: 'Đã ghi nhận. Chạm ý khác nếu em muốn đổi.', cancel: 'Thôi' },
     en: { q: 'Question', of: '/', answered: 'answered', scan: 'Scan to join', orOpen: 'or open', enter: 'and enter the code', code: 'Room code', players: 'players', waiting: 'Waiting for the teacher to start',
       youAre: 'You are', pick: 'Choose an answer', picked: 'You chose', waitAll: 'Waiting for the class', right: 'Correct', wrong: 'Not yet', answer: 'Answer', score: 'Score', rank: 'Rank',
       board: 'Leaderboard', final: 'Final results', timeUp: "Time's up", noAnswer: 'You did not answer this one in time', ended: 'The room is closed. Thanks for joining.',
@@ -23,7 +23,7 @@
       notFound: 'Room not found yet. Check the code, or wait for the teacher to open it.', name: 'Display name', saveName: 'Save name', review: 'Review together', correctN: 'correct', ideas: 'ideas', votes: 'votes', collecting: 'Collecting answers', get: 'Get ready',
       loading: 'Loading the questions', doneAll: 'You have finished', waitCollect: 'Waiting for the teacher to collect', correctOf: 'Correct answers', toReview: 'Questions to review', allRight: 'You answered every question correctly.', timeLeft: 'Time left',
       finished: 'finished', selfNote: 'Everyone works at their own pace. Scores and answers show after the teacher collects.', word: 'One word or a short phrase', passage: 'Your paragraph',
-      noRelay: 'This site is not connected to the relay server yet, so phones cannot join. Please tell your teacher.', rename: 'Change name', editShort: 'edit', tapName: 'Tap your name to change it', change: 'Got it. Tap another option to change your choice.', cancel: 'Cancel' }
+      noRelay: 'This site is not connected to the relay server yet, so phones cannot join. Please tell your teacher.', rename: 'Change name', editShort: 'edit', nameOpt: 'Display name (optional)', nameHint: 'Leave it blank to get a random name.', home: 'Back to home', leave: 'Leave room', leaveSure: 'Leave? Tap again', tapName: 'Tap your name to change it', change: 'Got it. Tap another option to change your choice.', cancel: 'Cancel' }
   };
   function clean(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F-\u009F​-‏‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
   function newPin() { return String(Math.floor(100000 + Math.random() * 900000)); }
@@ -258,7 +258,7 @@
   /* ═════════ Đấu trường: màn giáo viên ═════════ */
   function ArenaHost(root, set, hooks) {
     var h = this; this.root = root; this.set = set; this.hooks = hooks || {}; this.pin = newPin(); this.lang = set.subject === 'en' ? 'en' : 'vi';
-    this.all = EOT.toQuiz(set); this.opts = { count: Math.min(8, this.all.length), secs: 20, speed: false, names: false, pace: 'live', limit: 0 };
+    this.all = EOT.toQuiz(set); this.opts = { count: Math.min(8, this.all.length), secs: 20, speed: false, names: true, pace: 'live', limit: 0 };
     this.players = {}; this.order = []; this.kicked = {}; this.phase = 'lobby'; this.timers = []; this.net = null; this.kind = 'local'; this.err = ''; this.gameN = 0;
     this.body = hostFrame(root, rich(set.title), '');
     root.onclick = function (e) { h.click(e); }; root.onchange = function (e) { h.change(e); };
@@ -320,7 +320,7 @@
           ? '<div class="field"><span class="label" id="lb-al">Thời gian cả bài (phút)</span><div class="seg seg-sm" role="group" aria-labelledby="lb-al">' + [0, 5, 10, 15].map(function (n) { return '<button type="button" class="seg-b' + (o.limit === n ? ' on' : '') + '" data-limit="' + n + '" aria-pressed="' + (o.limit === n) + '">' + (n || 'Không giới hạn') + '</button>'; }).join('') + '</div></div>'
           : '<div class="field"><span class="label" id="lb-as">Giây mỗi câu</span><div class="seg seg-sm" role="group" aria-labelledby="lb-as">' + [10, 20, 30, 45].map(function (n) { return '<button type="button" class="seg-b' + (o.secs === n ? ' on' : '') + '" data-secs="' + n + '" aria-pressed="' + (o.secs === n) + '">' + n + '</button>'; }).join('') + '</div></div>' +
             '<label class="check"><input type="checkbox" id="opt-speed"' + (o.speed ? ' checked' : '') + '><span>Thưởng thêm cho câu trả lời nhanh</span></label>') +
-        '<label class="check"><input type="checkbox" id="opt-names"' + (o.names ? ' checked' : '') + '><span>Cho học sinh tự đặt tên (mặc định: tên ngẫu nhiên)</span></label></div>' +
+        '<label class="check"><input type="checkbox" id="opt-names"' + (o.names ? ' checked' : '') + '><span>Cho học sinh tự đặt tên (bỏ dấu này thì mỗi em nhận một tên ngẫu nhiên)</span></label></div>' +
         '<div class="row"><button type="button" class="btn btn-primary btn-lg" data-act="start" id="arena-start" disabled>Bắt đầu</button></div></div></div>';
       b.innerHTML = html; this.paintPlayers(); return;
     }
@@ -442,7 +442,7 @@
   function DiscussHost(root, hooks) {
     var h = this; this.root = root; this.hooks = hooks || {}; this.pin = newPin(); this.lang = 'vi'; this.round = 0; this.phase = 'setup'; this.type = 'poll';
     this.draft = { prompt: '', options: 'Đã hiểu rõ\nCần thầy cô giảng lại một phần\nChưa hiểu' }; this.votes = {}; this.msgs = []; this.seen = {}; this.wall = false; this.net = null; this.kind = 'local'; this.err = ''; this.count = 0;
-    this.hidW = {}; this.pi = 0; this.present = false; this.names = false; this.hideRes = false; this.resp = {};
+    this.hidW = {}; this.pi = 0; this.present = false; this.names = true; this.hideRes = false; this.resp = {};
     this.body = hostFrame(root, 'Thảo luận', pinChip(this.pin) + '<button type="button" class="btn btn-quiet btn-sm" data-act="present" aria-pressed="false">Trình chiếu</button>' + fullBtn() + '<button type="button" class="btn btn-quiet btn-sm" data-act="exit">Đóng phòng</button>');
     root.onclick = function (e) { h.click(e); }; root.oninput = function (e) { if (e.target.id === 'ds-prompt') h.draft.prompt = e.target.value; else if (e.target.id === 'ds-options') h.draft.options = e.target.value; };
     root.onchange = function (e) { if (e.target.id === 'ds-names') { h.names = e.target.checked; h.sync(); } else if (e.target.id === 'ds-hide') h.hideRes = e.target.checked; };
@@ -480,7 +480,7 @@
         '<div class="field"><label class="label" for="ds-prompt">Câu hỏi</label><textarea class="input" id="ds-prompt" rows="2" maxlength="240" placeholder="' + esc(DT[this.type].ph) + '">' + esc(this.draft.prompt) + '</textarea></div>' +
         (this.type === 'poll' ? '<div class="field"><label class="label" for="ds-options">Các lựa chọn, mỗi dòng một ý (2 đến 6)</label><textarea class="input" id="ds-options" rows="4">' + esc(this.draft.options) + '</textarea></div>'
           : '<p class="muted small">' + esc(DT[this.type].note) + ' Câu trả lời được giữ kín cho tới khi thầy cô bấm "' + esc(DT[this.type].show) + '", và thầy cô ẩn được từng mục.</p>') +
-        '<label class="check"><input type="checkbox" id="ds-names"' + (this.names ? ' checked' : '') + '><span>Cho học sinh tự đặt tên (mặc định: tên ngẫu nhiên). Khi bật, tên hiện kèm câu trả lời.</span></label>' +
+        '<label class="check"><input type="checkbox" id="ds-names"' + (this.names ? ' checked' : '') + '><span>Cho học sinh tự đặt tên, tên hiện kèm câu trả lời (bỏ dấu này thì mỗi em nhận một tên ngẫu nhiên)</span></label>' +
         (this.type === 'poll' ? '<label class="check"><input type="checkbox" id="ds-hide"' + (this.hideRes ? ' checked' : '') + '><span>Giữ kín kết quả tới khi thầy cô bấm hiện, để học sinh không chọn theo số đông</span></label>' : '') +
         '<p class="form-msg" id="ds-msg" aria-live="polite"></p><div class="row"><button type="button" class="btn btn-primary btn-lg" data-act="open"' + (this.net ? '' : ' disabled') + '>Gửi câu hỏi cho lớp</button></div></div></div>'; return;
     }
@@ -562,7 +562,7 @@
 
   /* ═════════ Màn điện thoại của học sinh ═════════ */
   function Player(root, pin) {
-    var p = this; this.root = root; this.pin = /^\d{6}$/.test(pin || '') ? pin : ''; this.nick = autoNick(); this.host = null; this.net = null; this.a = []; this.d = null; this.err = ''; this.waited = false;
+    var p = this; this.root = root; this.pin = /^\d{6}$/.test(pin || '') ? pin : ''; this.auto = autoNick(); this.mine = ''; this.nick = this.auto; this.host = null; this.net = null; this.a = []; this.d = null; this.err = ''; this.waited = false;
     this.sid = newId(); this.content = null; this.runEnd = 0; this.dmax = 140; this.lockUntil = 0; this.kind = ''; this.renaming = false;
     this.asm = assembler(function (v, all) { p.content = { v: v, qs: all.slice(0, 60) }; if (p.host && p.host.ph === 'run') { p.push(); p.render(); } });
     document.body.classList.add('playing', 'phone');
@@ -574,13 +574,15 @@
   /* giữ mã người chơi và câu đã trả lời trong tab này, để lỡ tải lại trang thì vào lại đúng chỗ */
   Player.prototype.restore = function () {
     try { var o = JSON.parse(window.sessionStorage.getItem('eot.live.' + this.pin) || 'null'); if (!o || !okId(o.id) || Date.now() - o.at > 3 * 3600e3) return;
-      this.sid = o.id; this.g = o.g; if (clean(o.nick, 16)) this.nick = clean(o.nick, 16); if (Array.isArray(o.a)) this.a = o.a.slice(0, 60); if (o.d && typeof o.d === 'object') this.d = o.d; } catch (e) { /* bắt đầu mới */ }
+      this.sid = o.id; this.g = o.g; if (clean(o.auto, 16)) this.auto = clean(o.auto, 16); this.mine = clean(o.mine, 16); this.nick = this.mine || this.auto; if (Array.isArray(o.a)) this.a = o.a.slice(0, 60); if (o.d && typeof o.d === 'object') this.d = o.d; } catch (e) { /* bắt đầu mới */ }
   };
-  Player.prototype.keep = function () { try { window.sessionStorage.setItem('eot.live.' + this.pin, JSON.stringify({ id: this.sid, g: this.g, nick: this.nick, a: this.a, d: this.d, at: Date.now() })); } catch (e) { /* không lưu được thì thôi */ } };
+  Player.prototype.keep = function () { try { window.sessionStorage.setItem('eot.live.' + this.pin, JSON.stringify({ id: this.sid, g: this.g, auto: this.auto, mine: this.mine, a: this.a, d: this.d, at: Date.now() })); } catch (e) { /* không lưu được thì thôi */ } };
   Player.prototype.t = function (k) { return L[(this.host && this.host.lang === 'en') ? 'en' : 'vi'][k]; };
   Player.prototype.destroy = function () { this.dead = true; clearTimeout(this.wt); clearInterval(this.tick); if (this.net) this.net.close(); document.body.classList.remove('playing', 'phone'); };
   Player.prototype.connect = function () {
-    var p = this; this.restore(); this.render();
+    var p = this; this.restore();
+    if (this._typed !== undefined) { if (this._typed) this.mine = this._typed; this._typed = undefined; this.nick = this.mine || this.auto; }   /* tên vừa gõ ở màn nhập mã */
+    this.render();
     this.wt = setTimeout(function () { p.waited = true; if (!p.host) p.render(); }, 6000);
     transport().then(function (tp) { p.kind = tp.kind; if (p.waited && !p.host) p.render(); return tp.join(p.pin, { host: function (s) { p.onHost(s); }, part: function (m) { p.asm(m); } }, { id: p.sid }); }).then(function (net) { if (p.dead) { net.close(); return; } p.net = net; p.push(); }, function (er) { p.err = (er && er.message) || 'Không vào được phòng.'; p.render(); });
   };
@@ -591,7 +593,10 @@
   };
   Player.prototype.onHost = function (s) {
     if (!s || typeof s !== 'object') return; var prev = this.host || {}, first = !this.host;
-    this.host = s; if (first) this.push();
+    this.host = s;
+    /* giáo viên tắt "tự đặt tên" thì quay về tên ngẫu nhiên; bật lại thì dùng tên em đã đặt */
+    var want = s.names === false ? this.auto : (this.mine || this.auto); if (want !== this.nick) { this.nick = want; if (!first) this.push(); }
+    if (first) this.push();
     if (s.k === 'arena') {
       if (s.g !== this.g) { if (this.g !== undefined || s.ph === 'lobby') this.a = []; this.g = s.g; }
       if (s.ph === 'lobby' && prev.ph !== 'lobby') { this.a = []; this.content = null; this.push(); }
@@ -608,15 +613,16 @@
   Player.prototype.me = function () { var id = this.net ? this.net.id() : ''; return { id: id, sc: (this.host && this.host.sc && this.host.sc[id]) || null, kicked: !!(this.host && Array.isArray(this.host.kicked) && this.host.kicked.indexOf(id) >= 0) }; };
   Player.prototype.cheer = function () { var s = this.host, mine = this.a[s.qi]; if (mine && mine[0] === s.ans) { EOT.confetti(26); } else if (mine) EOT.novaFx('no'); };
   Player.prototype.paintLive = function () { var n = $('#pl-n', this.root); if (n && this.host) n.textContent = this.host.n || 0; };
+  Player.prototype.inRoom = function () { var s = this.host; return !!(this.pin && s && s.ph !== 'ended' && !this.me().kicked); };
   Player.prototype.canRename = function () { var s = this.host; return !!(s && s.names && s.ph !== 'ended'); };
   Player.prototype.frame = function (inner, pose) {
     var can = this.canRename(), t = this, nick = can ? '<button type="button" class="phone-nick can" data-act="rename" title="' + esc(this.t('tapName')) + '" aria-label="' + esc(this.t('rename')) + ': ' + esc(this.nick) + '">' + esc(this.nick) + '<span class="phone-nick-e" aria-hidden="true">' + esc(this.t('editShort')) + '</span></button>' : '<span class="phone-nick">' + esc(this.nick) + '</span>';
-    this.root.innerHTML = '<section class="phone-page"><header class="phone-top"><img src="assets/logo-engonow.png" alt="ENGONOW" width="108" height="36">' + nick + '</header><div class="phone-body">' +
+    this.root.innerHTML = '<section class="phone-page"><header class="phone-top"><img src="assets/logo-engonow.png" alt="ENGONOW" width="108" height="36">' + nick + '</header><nav class="phone-nav"><button type="button" class="phone-leave" data-act="leave">‹ ' + esc(this.t(this.inRoom() ? 'leave' : 'home')) + '</button></nav><div class="phone-body">' +
       (can && this.renaming ? this.nameForm(function (k) { return t.t(k); }) : '') + (pose ? '<div class="phone-nova">' + EOT.nova(pose) + '</div>' : '') + inner + '</div></section>';
   };
   Player.prototype.render = function () {
     var p = this, t = function (k) { return p.t(k); }, s = this.host, me = this.me();
-    if (!this.pin) { this.frame('<form class="join-form" id="join-form" novalidate><h1>' + esc(t('joinTitle')) + '</h1><label class="label" for="join-pin">' + esc(t('pin6')) + '</label><input class="input pin-input" id="join-pin" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}"><p class="form-msg no" id="join-msg" aria-live="polite"></p><button type="submit" class="btn btn-primary btn-lg">' + esc(t('join')) + '</button></form>', 'wave'); return; }
+    if (!this.pin) { this.frame('<form class="join-form" id="join-form" novalidate><h1>' + esc(t('joinTitle')) + '</h1><label class="label" for="join-pin">' + esc(t('pin6')) + '</label><input class="input pin-input" id="join-pin" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}"><label class="label" for="join-name">' + esc(t('nameOpt')) + '</label><input class="input" id="join-name" maxlength="16" autocomplete="off" placeholder="' + esc(this.auto) + '" value="' + esc(this.mine) + '"><p class="muted small">' + esc(t('nameHint')) + '</p><p class="form-msg no" id="join-msg" aria-live="polite"></p><button type="submit" class="btn btn-primary btn-lg">' + esc(t('join')) + '</button></form>', 'wave'); return; }
     if (this.err) { this.frame('<p class="form-msg no">' + esc(this.err) + '</p><button type="button" class="btn btn-line" data-act="repin">' + esc(t('joinTitle')) + '</button>', 'think'); return; }
     if (!s) { this.frame('<h1>' + esc(t('finding')) + ' ' + esc(this.pin) + '…</h1>' + (this.waited ? '<p class="form-msg no" id="pl-notfound">' + esc(t(this.kind === 'local' ? 'noRelay' : 'notFound')) + '</p><button type="button" class="btn btn-line" data-act="repin">' + esc(t('pin6')) + '</button>' : ''), this.waited ? 'think' : 'idle'); return; }
     if (s.ph === 'ended') { this.frame('<h1>' + esc(t('ended')) + '</h1>', 'wave'); return; }
@@ -681,6 +687,11 @@
   };
   Player.prototype.click = function (e) {
     var b = e.target.closest('button'); if (!b) return; var s = this.host;
+    if (b.dataset.act === 'leave') {
+      /* đang ở trong phòng thì hỏi lại một lần, tránh chạm nhầm giữa lúc chơi */
+      if (this.inRoom() && !b.dataset.sure) { var p0 = this; b.dataset.sure = '1'; b.classList.add('sure'); b.textContent = this.t('leaveSure'); setTimeout(function () { if (!p0.dead && b.isConnected) { delete b.dataset.sure; b.classList.remove('sure'); b.textContent = '‹ ' + p0.t('leave'); } }, 3000); return; }
+      location.hash = 'home'; return;
+    }
     if (b.dataset.act === 'rename') { if (this.canRename()) { this.renaming = !this.renaming; this.render(); var ni = $('#pl-name', this.root); if (ni && this.renaming) { ni.focus(); ni.select(); } } }
     else if (b.dataset.act === 'rename-no') { this.renaming = false; this.render(); }
     else if (b.dataset.act === 'repin') { clearTimeout(this.wt); if (this.net) { this.net.close(); this.net = null; } this.pin = ''; this.host = null; this.err = ''; this.waited = false; this.key = ''; this.render(); }
@@ -694,8 +705,8 @@
   };
   Player.prototype.submit = function (e) {
     var id = e.target.id, s = this.host;
-    if (id === 'join-form') { var v = ($('#join-pin', this.root).value || '').replace(/\D/g, ''); if (v.length !== 6) { $('#join-msg', this.root).textContent = this.t('pin6'); return; } this.pin = v; this.connect(); }
-    else if (id === 'name-form') { var n = clean($('#pl-name', this.root).value, 16); if (n && this.canRename()) { this.nick = n; this.renaming = false; this.push(); this.render(); buzz(); } }
+    if (id === 'join-form') { var v = ($('#join-pin', this.root).value || '').replace(/\D/g, ''); if (v.length !== 6) { $('#join-msg', this.root).textContent = this.t('pin6'); return; } this._typed = clean($('#join-name', this.root).value, 16); this.pin = v; this.connect(); }
+    else if (id === 'name-form') { var n = clean($('#pl-name', this.root).value, 16); if (n && this.canRename()) { this.mine = n; this.nick = n; this.renaming = false; this.push(); this.render(); buzz(); } }
     else if (id === 'idea-form' && s && s.ph === 'collect') { var text = clean($('#pl-text', this.root).value, this.dmax || 140); if (!text) return; var m = this.d && this.d.r === s.r && Array.isArray(this.d.m) ? this.d.m.slice() : []; if (m.length >= (this.dcap || 3)) return; m.push(text); this.d = { r: s.r, m: m }; this.push(); this.render(); buzz(); EOT.sticker(this.t('sent')); }
   };
 

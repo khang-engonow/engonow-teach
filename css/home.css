@@ -1,0 +1,104 @@
+/* Engonow Teach — trang chủ (08/12/2026): ít chữ, đọc bằng hình. Dùng lại ngôn ngữ "Garnet Pop": viền mực, bóng cứng, nhãn nghiêng.
+   Chuyển động chỉ có hai chỗ: sơ đồ lớp học ở đầu trang (lặp) và sơ đồ "một bài, ba nơi" vẽ dần một lần khi cuộn tới. */
+
+/* ── Đầu trang ── */
+.hero2 { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); padding-top: 40px; }
+.hero2 h1 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+.hero2 .lead { font-size: clamp(1.05rem, 1.5vw, 1.3rem); max-width: 34ch; }
+.hero-fig { padding-top: 0; }
+.hero-fig .hero-nova { right: 0; top: auto; bottom: 1%; width: 17%; z-index: 3; }
+.hd { display: block; width: 100%; height: auto; overflow: visible; }
+.hd-pin { font: 700 15px var(--body); fill: #fff; letter-spacing: .02em; }
+.hd-q { font: 700 22px var(--display); fill: var(--ink); }
+.hd-l { font: 700 18px var(--body); fill: #fff; } .hd-l.hd-dark { fill: var(--ink); }
+.hd-n { font: 700 16px var(--display); fill: var(--ink); text-anchor: middle; }
+.hd-wire { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 9; animation: hdWire .9s linear infinite; }
+.hd-tap { transform-box: fill-box; transform-origin: center; }
+/* trạng thái tĩnh (khi máy tắt chuyển động) là khung cuối: đã đếm xong, đáp án đúng được khoanh */
+.hd-b-c1 { opacity: 0; }
+.hd-other { opacity: .38; }
+.hd-b-a { animation: hdA 7s linear infinite; } .hd-b-c1 { animation: hdC1 7s linear infinite; } .hd-b-c2 { animation: hdC2 7s linear infinite; }
+.hd-ok { animation: hdOk 7s linear infinite; } .hd-other { animation: hdDim 7s linear infinite; }
+.hd-p1 .hd-tap { animation: hdTap1 7s ease-out infinite; } .hd-p2 .hd-tap { animation: hdTap2 7s ease-out infinite; } .hd-p3 .hd-tap { animation: hdTap3 7s ease-out infinite; }
+@keyframes hdWire { to { stroke-dashoffset: -11; } }
+@keyframes hdTap1 { 0%, 8%, 18%, 100% { transform: none; } 12% { transform: scale(1.55); } }
+@keyframes hdTap2 { 0%, 24%, 34%, 100% { transform: none; } 28% { transform: scale(1.55); } }
+@keyframes hdTap3 { 0%, 40%, 50%, 100% { transform: none; } 44% { transform: scale(1.55); } }
+@keyframes hdC1 { 0%, 13% { opacity: 0; } 15%, 45% { opacity: 1; } 47%, 100% { opacity: 0; } }
+@keyframes hdA { 0%, 29% { opacity: 0; } 31%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hdC2 { 0%, 45% { opacity: 0; } 47%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hdOk { 0%, 62% { opacity: 0; } 66%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hdDim { 0%, 62% { opacity: 1; } 66%, 96% { opacity: .38; } 100% { opacity: 1; } }
+
+/* ── Ba bước ── */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 5vw, 64px); }
+.flow li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+.flow-n { grid-row: 1 / span 2; display: grid; place-items: center; width: 58px; height: 58px; border: 3px solid var(--ink); border-radius: 16px; background: var(--garnet); color: #fff; font: 700 1.7rem/1 var(--display); box-shadow: 4px 4px 0 var(--sh); transform: rotate(-4deg); }
+.flow li:nth-child(2) .flow-n { background: var(--gold); color: var(--ink); transform: rotate(3deg); } .flow li:nth-child(3) .flow-n { background: var(--blue); }
+.flow h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); margin: 0; }
+.flow p { margin: 0; color: var(--muted); font-size: .95rem; }
+.flow li + li::before { content: ""; position: absolute; left: calc(-1 * clamp(28px, 5vw, 64px) + 6px); top: 29px; width: calc(clamp(28px, 5vw, 64px) - 14px); border-top: 3px dashed var(--ink); }
+.flow li + li::after { content: ""; position: absolute; left: -14px; top: 23px; border: 7px solid transparent; border-left-color: var(--ink); }
+
+/* ── Sơ đồ "một bài, dùng ở ba nơi" ── */
+.usemap { display: grid; grid-template-columns: minmax(190px, 240px) minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 52px); align-items: center; }
+.um-hub { position: relative; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 20px; border: 3px solid var(--ink); border-radius: 20px; background: var(--cream); box-shadow: 6px 6px 0 var(--garnet); transform: rotate(-1.5deg); }
+.um-hub strong { font: 700 1.35rem/1.15 var(--display); }
+.um-hub::after { content: ""; position: absolute; left: 100%; top: 50%; width: clamp(28px, 4vw, 52px); border-top: 3px dashed var(--ink); }
+.um-ic { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 3px 3px 0 var(--sh); }
+.um-ic svg { width: 34px; height: 34px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.um-ic .ic-fill { fill: var(--garnet); stroke: var(--ink); } .um-ic .ic-soft { stroke: var(--garnet); }
+.um-rows { position: relative; display: flex; flex-direction: column; gap: 18px; padding-left: clamp(22px, 3vw, 36px); }
+.um-rows::before { content: ""; position: absolute; left: 0; top: 42px; bottom: 42px; border-left: 3px dashed var(--ink); transform-origin: top; }
+.um-row { position: relative; display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: 14px 22px; align-items: center; padding: 14px 16px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--paper); box-shadow: 4px 4px 0 var(--sh); }
+.um-row::before { content: ""; position: absolute; right: 100%; top: 50%; width: clamp(22px, 3vw, 36px); border-top: 3px dashed var(--ink); }
+.um-row:nth-child(2) { box-shadow: 4px 4px 0 var(--blue); } .um-row:nth-child(3) { box-shadow: 4px 4px 0 var(--gold); }
+.um-where { display: flex; gap: 12px; align-items: center; }
+.um-where h3 { font-size: 1.2rem; margin: 0; } .um-where p { margin: 0; color: var(--muted); font-size: .9rem; }
+.um-tiles { display: flex; flex-wrap: wrap; gap: 9px; }
+.tile { display: inline-flex; align-items: center; min-height: 42px; padding: 7px 15px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); font: 600 .98rem/1.2 var(--body); text-decoration: none; cursor: pointer; box-shadow: 3px 3px 0 var(--sh); transition: transform .1s ease, box-shadow .1s ease, background .1s ease; }
+.tile:hover { background: var(--cream); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--sh); }
+.tile:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--sh); }
+.tile:focus-visible, .trk:focus-visible, .phone-leave:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+/* vẽ dần một lần khi cuộn tới */
+.usemap .um-rows::before { transform: scaleY(0); transition: transform .5s ease-out .15s; }
+.usemap .um-row { opacity: 0; transform: translateY(16px); transition: opacity .35s ease-out, transform .45s cubic-bezier(.2, 1.3, .4, 1); }
+.usemap.in .um-rows::before { transform: none; }
+.usemap.in .um-row { opacity: 1; transform: none; }
+.usemap.in .um-row:nth-child(1) { transition-delay: .3s; } .usemap.in .um-row:nth-child(2) { transition-delay: .45s; } .usemap.in .um-row:nth-child(3) { transition-delay: .6s; }
+@media (prefers-reduced-motion: reduce) { .usemap .um-rows::before, .usemap .um-row { opacity: 1; transform: none; } }
+
+/* ── Lộ trình có sẵn ── */
+.trks { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.trk { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 14px 16px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); text-decoration: none; box-shadow: 4px 4px 0 var(--sh); transition: transform .1s ease, box-shadow .1s ease; }
+.trk:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--sh); }
+.trk-n { grid-row: 1 / span 2; display: grid; place-items: center; min-width: 54px; height: 54px; padding: 0 8px; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--garnet); color: #fff; font: 700 1.5rem/1 var(--display); }
+.trk.k1 .trk-n { background: var(--ink); } .trk.k2 .trk-n { background: var(--gold); color: var(--ink); } .trk.k3 .trk-n { background: var(--blue); }
+.trk-t { font: 700 1.08rem/1.2 var(--display); } .trk-s { color: var(--muted); font-size: .85rem; }
+
+/* ── Dải Excel ── */
+.xl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 20px; align-items: center; padding: 18px 20px; border: 3px solid var(--ink); border-radius: 20px; background: var(--cream); box-shadow: 5px 5px 0 var(--sh); }
+.xl h2 { font-size: clamp(1.2rem, 2vw, 1.5rem); margin: 0; } .xl p { margin: 2px 0 0; color: var(--muted); }
+.hero2 ~ .newstrip, .block ~ .newstrip { margin-top: 52px; }
+
+/* ── Điện thoại học sinh: nút về trang chủ ── */
+.phone-nav { display: flex; padding: 8px 0 0; }
+.phone-leave { border: 0; background: none; padding: 6px 4px; font: 600 .92rem/1.2 var(--body); color: var(--garnet-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.phone-leave.sure { color: #fff; background: var(--garnet); border-radius: 8px; padding: 6px 10px; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .hero2 { grid-template-columns: minmax(0, 1fr); }
+  .hero-fig { max-width: 560px; }
+  .usemap { grid-template-columns: minmax(0, 1fr); gap: 26px 0; }
+  .um-hub { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 12px; transform: none; }
+  .um-hub::after { left: 34px; top: 100%; width: 0; height: 26px; border-top: 0; border-left: 3px dashed var(--ink); }
+  .um-rows { padding-left: 26px; margin-left: 34px; } .um-rows::before { top: 0; }
+  .um-row { grid-template-columns: minmax(0, 1fr); } .um-row::before { width: 26px; }
+  .xl { grid-template-columns: auto minmax(0, 1fr); } .xl .row { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .flow li + li::before { left: 28px; top: -19px; width: 0; height: 16px; border-top: 0; border-left: 3px dashed var(--ink); }
+  .flow li + li::after { display: none; }
+  .um-rows { margin-left: 14px; padding-left: 18px; } .um-row::before { width: 18px; } .um-hub::after { left: 14px; }
+}
