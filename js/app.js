@@ -486,7 +486,7 @@
       '<p class="lead">Thầy cô dùng Engonow Teach không cần tài khoản. Trang không thu tên hay bất kỳ thông tin nào của học sinh.</p>' +
       '<h2>Bộ đề thầy cô soạn</h2><p>Bộ đề được lưu trong trình duyệt trên máy của thầy cô. Engonow không nhận được nội dung các bộ đề này. Khi thầy cô xoá dữ liệu trình duyệt, các bộ đề cũng mất, nên hãy sao chép mã hoặc xuất file để giữ.</p>' +
       '<h2>Tên đội và danh sách trong Vòng quay</h2><p>Hai thứ này chỉ nằm trong trang đang mở. Trang không lưu và không gửi đi đâu.</p>' +
-      '<h2>Đấu trường và Thảo luận</h2><p>Học sinh vào phòng bằng mã, không cần tài khoản. Mỗi em tự đặt một tên hiển thị hoặc nhận một tên ngẫu nhiên; thầy cô tắt được việc tự đặt tên. Tên chỉ hiện trong phòng đang mở và không được lưu lại. Câu trả lời và ý kiến chỉ được chuyển tới màn hình của thầy cô trong lúc phòng đang mở, qua một máy chủ chuyển tin chỉ phát tin và không lưu nội dung. Trang không lưu lại gì sau khi đóng phòng.</p>' +
+      '<h2>Đấu trường và Thảo luận</h2><p>Học sinh vào phòng bằng mã, không cần tài khoản. Mỗi em tự đặt một tên hiển thị hoặc nhận một tên ngẫu nhiên; thầy cô tắt được việc tự đặt tên. Tên chỉ hiện trong phòng đang mở và không được lưu lại. Câu trả lời và ý kiến chỉ được chuyển tới màn hình của thầy cô trong lúc phòng đang mở, qua một máy chủ chuyển tin chỉ phát tin và không lưu nội dung. Ở Thảo luận, khi thầy cô bấm hiện kết quả thì kết quả của lớp cũng hiện trên điện thoại của các em đang trong phòng; mục nào thầy cô ẩn thì điện thoại cũng ẩn. Trang không lưu lại gì sau khi đóng phòng.</p>' +
       '<h2>Thẻ ghi nhớ và bài kiểm tra</h2><p>Học sinh mở bằng link hoặc mã QR, không cần tài khoản và không phải điền tên. Tiến độ thẻ và kết quả bài kiểm tra chỉ nằm trong trình duyệt của người học. Trang không gửi kết quả về Engonow hay cho thầy cô; học sinh tự sao chép kết quả để gửi khi thầy cô yêu cầu.</p>' +
       '<h2>File Excel thầy cô tải lên</h2><p>File được đọc ngay trong trình duyệt của thầy cô. Trang không gửi file đi đâu.</p>' +
       '<h2>Đếm lượt dùng</h2><p>Khi chạy chính thức, trang đếm số lần một trò chơi được mở và được chơi xong, kèm loại trò chơi và số đội. Số đếm không kèm tên, email hay nội dung bộ đề. Ở bản xem thử, số đếm chỉ nằm trên máy của thầy cô.</p>' +
@@ -506,7 +506,8 @@
       catch (e) { toast(e.message, 'no'); history.replaceState(null, '', '#mysets'); return 'mysets'; }
       history.replaceState(null, '', '#play'); return 'play';
     }
-    var jm = /^join(?:-(\d{6}))?$/.exec(h); if (jm) { state.joinPin = jm[1] || ''; return 'join'; }
+    /* #join-<mã 6 số>.<khoá công khai của phòng>: khoá có trong mã QR và link, để điện thoại bỏ tin giả danh giáo viên */
+    var jm = /^join(?:-(\d{6})(?:\.([A-Za-z0-9_-]{40,200}))?)?$/.exec(h); if (jm) { state.joinPin = jm[1] || ''; state.joinKey = jm[2] || ''; return 'join'; }
     /* link giao bài: #hoc-<mã bộ trong thư viện>, #thi-<mã>; trên web còn có #hoc.<nội dung bộ đề> và #thi.<nội dung> */
     var dm = /^(hoc|thi)([-.])(.+)$/.exec(h);
     if (dm) {
@@ -545,7 +546,7 @@
       if (!state.assignSet) { history.replaceState(null, '', '#library'); return render(); }
       view.innerHTML = viewAssign(); bindAssign();
     }
-    else if (r === 'join') { state.session = new EOT.LivePlayer(view, state.joinPin); }
+    else if (r === 'join') { state.session = new EOT.LivePlayer(view, state.joinPin, state.joinKey); }
     else {
       view.innerHTML = VIEWS[r]();
       if (r === 'home') bindHome(); else if (r === 'library' || r === 'mysets' || r === 'path') bindSets(); else if (r === 'editor') bindEditor();

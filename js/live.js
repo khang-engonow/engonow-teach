@@ -14,7 +14,9 @@
       notFound: 'Chưa thấy phòng này. Kiểm tra lại mã phòng, hoặc chờ thầy cô mở phòng.', name: 'Tên hiển thị', saveName: 'Lưu tên', review: 'Rà lại cùng cả lớp', correctN: 'đúng', ideas: 'ý kiến', votes: 'lượt chọn', collecting: 'Đang thu câu trả lời', get: 'Sẵn sàng',
       loading: 'Đang tải câu hỏi', doneAll: 'Bạn đã làm xong', waitCollect: 'Chờ thầy cô thu bài', correctOf: 'Số câu đúng', toReview: 'Câu cần xem lại', allRight: 'Bạn trả lời đúng mọi câu.', timeLeft: 'Còn lại',
       finished: 'em đã làm xong', selfNote: 'Mỗi em làm theo tốc độ của mình. Điểm và đáp án hiện sau khi thầy cô thu bài.', word: 'Một từ hoặc cụm từ ngắn', passage: 'Đoạn văn của bạn',
-      noRelay: 'Trang này chưa nối máy chủ chuyển tin nên điện thoại chưa vào được phòng. Em báo thầy cô giúp nhé.', rename: 'Đổi tên', editShort: 'đổi', nameOpt: 'Tên hiển thị (không bắt buộc)', nameHint: 'Để trống thì em nhận một tên ngẫu nhiên.', home: 'Về trang chủ', leave: 'Thoát phòng', leaveSure: 'Thoát thật? Bấm lần nữa', tapName: 'Chạm vào tên để đổi', change: 'Đã ghi nhận. Chạm ý khác nếu em muốn đổi.', cancel: 'Thôi' },
+      noRelay: 'Trang này chưa nối máy chủ chuyển tin nên điện thoại chưa vào được phòng. Em báo thầy cô giúp nhé.', rename: 'Đổi tên', editShort: 'đổi', nameOpt: 'Tên hiển thị (không bắt buộc)', nameHint: 'Để trống thì em nhận một tên ngẫu nhiên.', home: 'Về trang chủ', leave: 'Thoát phòng', leaveSure: 'Thoát thật? Bấm lần nữa', tapName: 'Chạm vào tên để đổi', change: 'Đã ghi nhận. Chạm ý khác nếu em muốn đổi.', cancel: 'Thôi',
+      onScreen: 'Ý của em đã lên màn chiếu', sending: 'Đang gửi lên màn chiếu', classGot: 'bạn đã trả lời', typingN: 'bạn đang viết', classRes: 'Kết quả của lớp', agree: 'Tán thành', agreed: 'Đã tán thành', agreeLeft: 'Em còn {n} lượt tán thành.', yours: 'của em',
+      react: 'Gửi phản ứng lên màn chiếu', rx0: 'Hay', rx1: 'Đồng ý', rx2: 'Em chưa rõ', psgShown: 'Thầy cô đang chiếu các đoạn văn trên màn hình.', noIdeas: 'Chưa có ý nào được hiện.' },
     en: { q: 'Question', of: '/', answered: 'answered', scan: 'Scan to join', orOpen: 'or open', enter: 'and enter the code', code: 'Room code', players: 'players', waiting: 'Waiting for the teacher to start',
       youAre: 'You are', pick: 'Choose an answer', picked: 'You chose', waitAll: 'Waiting for the class', right: 'Correct', wrong: 'Not yet', answer: 'Answer', score: 'Score', rank: 'Rank',
       board: 'Leaderboard', final: 'Final results', timeUp: "Time's up", noAnswer: 'You did not answer this one in time', ended: 'The room is closed. Thanks for joining.',
@@ -23,7 +25,9 @@
       notFound: 'Room not found yet. Check the code, or wait for the teacher to open it.', name: 'Display name', saveName: 'Save name', review: 'Review together', correctN: 'correct', ideas: 'ideas', votes: 'votes', collecting: 'Collecting answers', get: 'Get ready',
       loading: 'Loading the questions', doneAll: 'You have finished', waitCollect: 'Waiting for the teacher to collect', correctOf: 'Correct answers', toReview: 'Questions to review', allRight: 'You answered every question correctly.', timeLeft: 'Time left',
       finished: 'finished', selfNote: 'Everyone works at their own pace. Scores and answers show after the teacher collects.', word: 'One word or a short phrase', passage: 'Your paragraph',
-      noRelay: 'This site is not connected to the relay server yet, so phones cannot join. Please tell your teacher.', rename: 'Change name', editShort: 'edit', nameOpt: 'Display name (optional)', nameHint: 'Leave it blank to get a random name.', home: 'Back to home', leave: 'Leave room', leaveSure: 'Leave? Tap again', tapName: 'Tap your name to change it', change: 'Got it. Tap another option to change your choice.', cancel: 'Cancel' }
+      noRelay: 'This site is not connected to the relay server yet, so phones cannot join. Please tell your teacher.', rename: 'Change name', editShort: 'edit', nameOpt: 'Display name (optional)', nameHint: 'Leave it blank to get a random name.', home: 'Back to home', leave: 'Leave room', leaveSure: 'Leave? Tap again', tapName: 'Tap your name to change it', change: 'Got it. Tap another option to change your choice.', cancel: 'Cancel',
+      onScreen: 'Your answer is on the screen', sending: 'Sending to the screen', classGot: 'classmates have answered', typingN: 'writing now', classRes: 'Class results', agree: 'Agree', agreed: 'Agreed', agreeLeft: 'You have {n} votes left.', yours: 'yours',
+      react: 'Send a reaction to the screen', rx0: 'Nice', rx1: 'Agree', rx2: 'Not clear yet', psgShown: 'Your teacher is showing the paragraphs on the screen.', noIdeas: 'No ideas are showing yet.' }
   };
   function clean(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F-\u009F​-‏‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
   /* đếm và cắt theo số từ: một từ là một cụm chữ cách nhau bằng khoảng trắng (dùng cho kiểu Đoạn văn) */
@@ -32,7 +36,49 @@
   function newPin() { return String(Math.floor(100000 + Math.random() * 900000)); }
   var ANIMALS = ['Cáo', 'Sóc', 'Mèo', 'Gấu', 'Thỏ', 'Hổ', 'Cú', 'Voi', 'Nai', 'Rái Cá', 'Cá Heo', 'Chim Én'], TRAITS = ['Nhanh', 'Vui', 'Sáng', 'Bền', 'Khéo', 'Chăm', 'Vững', 'Tinh', 'Giỏi', 'Hăng'];
   function autoNick() { return ANIMALS[Math.floor(Math.random() * ANIMALS.length)] + ' ' + TRAITS[Math.floor(Math.random() * TRAITS.length)] + ' ' + Math.floor(10 + Math.random() * 90); }
-  function joinUrl(pin) { return String(EOT.CONFIG.joinBase || EOT.CONFIG.siteUrl) + '#join-' + pin; }
+  function joinUrl(pin, key) { return String(EOT.CONFIG.joinBase || EOT.CONFIG.siteUrl) + '#join-' + pin + (key ? '.' + key : ''); }
+  /* ── chữ ký phòng (09/12/2026) ──
+     Kênh phát tin là kênh công khai: ai biết mã 6 số cũng phát được tin giả danh giáo viên. Máy giáo viên vì vậy tạo một cặp khoá
+     ECDSA P-256 cho mỗi phòng, ký mọi tin phát xuống, và đặt khoá công khai vào link và mã QR (#join-<mã>.<khoá>).
+     Điện thoại vào bằng mã QR hoặc link sẽ bỏ mọi tin không có chữ ký đúng và mọi tin cũ phát lại (số thứ tự _q).
+     Em tự gõ mã 6 số thì không có khoá nên không được bảo vệ. Chữ ký không che nội dung: kênh gửi lên vẫn là kênh công khai. */
+  var SUBTLE = window.crypto && window.crypto.subtle, EC = { name: 'ECDSA', namedCurve: 'P-256' }, ECS = { name: 'ECDSA', hash: 'SHA-256' };
+  var KEY_RE = /^[A-Za-z0-9_-]{40,200}$/;
+  function b64u(buf) { var b = new Uint8Array(buf), t = '', i; for (i = 0; i < b.length; i++) t += String.fromCharCode(b[i]); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(t) { t = String(t).replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var bin = atob(t), u = new Uint8Array(bin.length), i; for (i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+  /* trả về { pub, sign(text) } hoặc null khi trình duyệt không có Web Crypto (trang không chạy trên https) */
+  function roomKey() {
+    if (!SUBTLE || !window.TextEncoder) return Promise.resolve(null);
+    try {
+      return SUBTLE.generateKey(EC, false, ['sign', 'verify']).then(function (kp) {
+        return SUBTLE.exportKey('raw', kp.publicKey).then(function (raw) {
+          var enc = new TextEncoder();
+          return { pub: b64u(raw), sign: function (text) { return SUBTLE.sign(ECS, kp.privateKey, enc.encode(text)).then(b64u); } };
+        });
+      }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  /* trả về hàm kiểm (text, chữ ký) hoặc null khi khoá hỏng hay trình duyệt không kiểm được: lúc đó điện thoại nhận tin như em gõ mã */
+  function roomVerifier(key) {
+    if (!SUBTLE || !window.TextEncoder || !KEY_RE.test(key || '')) return Promise.resolve(null);
+    try {
+      return SUBTLE.importKey('raw', unb64u(key), EC, false, ['verify']).then(function (k) {
+        var enc = new TextEncoder();
+        return function (text, sig) { return SUBTLE.verify(ECS, k, unb64u(sig), enc.encode(text)); };
+      }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function kick(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  /* âm báo ngắn trên màn chiếu, chỉ kêu khi thầy cô bật; không dùng file âm thanh */
+  var AC = null;
+  function tone(freq, at, dur) {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+      var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + (at || 0), d = dur || 0.16;
+      o.type = 'sine'; o.frequency.value = freq; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.14, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.03);
+    } catch (e) { /* máy không phát được âm thì thôi */ }
+  }
   function mmss(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   function qrSvg(text) {
     try { if (typeof window.qrcode !== 'function') return ''; var q = window.qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { return ''; }
@@ -48,7 +94,8 @@
     function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / ms); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) el._raf = requestAnimationFrame(step); else el._raf = 0; }
     el._raf = requestAnimationFrame(step);
   }
-  function buzz() { try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) { /* máy không rung thì thôi */ } }
+  /* chỉ rung khi người dùng đã chạm vào trang: trình duyệt chặn (và báo lỗi) lệnh rung trước lần chạm đầu, ví dụ ngay sau khi tải lại trang */
+  function buzz() { try { if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; if (navigator.vibrate) navigator.vibrate(25); } catch (e) { /* máy không rung thì thôi */ } }
 
   /* ═════════ Đường truyền ═════════ */
   /* 1. Cùng máy (BroadcastChannel): các tab của cùng một trình duyệt. Dùng để thử và để kiểm tra tự động. */
@@ -69,7 +116,7 @@
     };
   }
   function newId() { return 'p' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3); }
-  function okId(id) { return typeof id === 'string' && /^[A-Za-z0-9_-]{4,40}$/.test(id); }
+  function okId(id) { return typeof id === 'string' && /^[A-Za-z0-9_-]{4,40}$/.test(id) && id !== '__proto__'; }   /* mã người chơi làm khoá của object: chặn tên đặc biệt */
 
   function localTransport() {
     var has = typeof BroadcastChannel !== 'undefined';
@@ -135,7 +182,7 @@
     return new Promise(function (res, rej) { var el = document.createElement('script'); el.src = src; el.async = true; el.onload = function () { res(); }; el.onerror = function () { rej(new Error('Không tải được thư viện kết nối. Kiểm tra mạng rồi thử lại.')); }; document.head.appendChild(el); });
   }
   function relayTransport(cfg) {
-    var clientP = null, LIB = cfg.lib || 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+    var clientP = null, LIB = cfg.lib || new URL('js/vendor/supabase-2.120.0.js', document.baseURI).href;   /* bản 2.120.0 nằm trong repo: không phụ thuộc CDN lúc mở phòng */
     function client() {
       if (!clientP) clientP = (window.supabase && window.supabase.createClient ? Promise.resolve() : loadScript(LIB)).then(function () {
         if (!window.supabase || typeof window.supabase.createClient !== 'function') throw new Error('Không tải được thư viện kết nối.');
@@ -147,20 +194,32 @@
     function sub(ch, again) {
       return new Promise(function (res, rej) {
         var first = true, to = setTimeout(function () { if (first) { first = false; rej(new Error('Không nối được máy chủ chuyển tin. Kiểm tra mạng rồi thử lại.')); } }, 12000);
-        ch.subscribe(function (status) {
+        ch.subscribe(function (status, err) {
           if (status === 'SUBSCRIBED') { if (first) { first = false; clearTimeout(to); res(ch); } else if (again) again(); }
-          else if ((status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') && first) { first = false; clearTimeout(to); rej(new Error('Không nối được máy chủ chuyển tin. Kiểm tra mạng rồi thử lại.')); }
+          else if ((status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') && first) {
+            first = false; clearTimeout(to);
+            /* gói máy chủ có trần số kết nối cùng lúc; chạm trần thì máy chủ từ chối kênh kèm lý do too_many_... */
+            var full = /too_many|quota|limit/i.test(String((err && err.message) || ''));
+            rej(new Error(full ? 'Phòng đang đầy: máy chủ chuyển tin đã chạm số người kết nối cùng lúc. Thử lại sau một hai phút.' : 'Không nối được máy chủ chuyển tin. Kiểm tra mạng rồi thử lại.'));
+          }
         });
       });
     }
     function opt() { return { config: { broadcast: { self: false, ack: false } } }; }
     return {
       kind: 'relay',
-      host: function (pin, on) {
+      host: function (pin, on, opts) {
         return client().then(function (sb) {
           var down = sb.channel('eot-' + pin + '-d', opt()), up = sb.channel('eot-' + pin + '-u', opt()), state = null, players = {}, alive = true, content = null, lastParts = 0;
-          function send(ev, payload) { try { var r = down.send({ type: 'broadcast', event: ev, payload: payload }); if (r && r.catch) r.catch(function () {}); } catch (e) { /* bỏ qua, lần phát sau sẽ bù */ } }
-          function push() { if (alive && state) send('h', state); }
+          var signer = opts && typeof opts.sign === 'function' ? opts.sign : null, seq = 0, tail = Promise.resolve();
+          function raw(ev, payload) { try { var r = down.send({ type: 'broadcast', event: ev, payload: payload }); if (r && r.catch) r.catch(function () {}); } catch (e) { /* bỏ qua, lần phát sau sẽ bù */ } }
+          /* có khoá phòng thì tin đi dưới dạng { j: chuỗi JSON, g: chữ ký }; ký lần lượt để giữ đúng thứ tự phát */
+          function send(ev, payload) {
+            if (!signer) { raw(ev, payload); return; }
+            var j = JSON.stringify(payload);
+            tail = tail.then(function () { return signer(j); }).then(function (g) { raw(ev, { j: j, g: g }); }, function () { /* không ký được thì bỏ tin này, lần phát sau sẽ bù */ });
+          }
+          function push() { if (alive && state) { var st = {}, k; for (k in state) st[k] = state[k]; st._q = ++seq; send('h', st); } }
           function pushParts() { if (!alive || !content) return; lastParts = Date.now(); content.p.forEach(function (d, i) { send('c', { v: content.v, i: i, n: content.p.length, d: d }); }); }
           function report() { var now = Date.now(); on.players(Object.keys(players).map(function (id) { return { id: id, state: players[id].s, on: now - players[id].at < 26000 }; })); }
           up.on('broadcast', { event: 'hello' }, function () { push(); if (Date.now() - lastParts > 1500) pushParts(); });
@@ -172,7 +231,7 @@
           return Promise.all([sub(down, function () { push(); }), sub(up)]).then(function () {
             var iv = setInterval(function () { push(); report(); }, 8000);
             return { setState: function (s) { state = s; push(); }, setContent: function (v, list) { content = list ? { v: v, p: splitParts(list, 12000) } : null; pushParts(); },
-              close: function () { if (!alive) return; send('h', { ph: 'ended' }); alive = false; clearInterval(iv); setTimeout(function () { try { sb.removeChannel(down); sb.removeChannel(up); } catch (e) { /* bỏ qua */ } }, 400); } };
+              close: function () { if (!alive) return; send('h', { ph: 'ended', _q: ++seq }); alive = false; clearInterval(iv); setTimeout(function () { try { sb.removeChannel(down); sb.removeChannel(up); } catch (e) { /* bỏ qua */ } }, 600); } };
           });
         });
       },
@@ -188,8 +247,24 @@
             } catch (e) { /* lần gửi sau sẽ bù */ }
           }
           function push() { if (alive) upSend('p', { id: id, s: state }); }
-          down.on('broadcast', { event: 'h' }, function (m) { on.host(m && m.payload); });
-          down.on('broadcast', { event: 'c' }, function (m) { if (on.part) on.part(m && m.payload); });
+          /* có khoá trong link: chỉ nhận tin có chữ ký đúng, và với trạng thái phòng thì chỉ nhận tin mới hơn tin đã nhận */
+          var verP = roomVerifier(opts && opts.key), lastQ = 0, inq = Promise.resolve();
+          function parse(j) { try { return JSON.parse(j); } catch (e) { return null; } }
+          function take(m, cb, ordered) {
+            inq = inq.then(function () { return verP; }).then(function (ver) {
+              if (!m || typeof m !== 'object' || !alive) return;
+              var signed = typeof m.j === 'string' && typeof m.g === 'string';
+              if (!ver) { cb(signed ? parse(m.j) : m); return; }
+              if (!signed) return;
+              return ver(m.j, m.g).then(function (ok) {
+                if (!ok) return; var o = parse(m.j); if (!o || typeof o !== 'object') return;
+                if (ordered) { var q = parseInt(o._q, 10) || 0; if (q <= lastQ) return; lastQ = q; }
+                cb(o);
+              });
+            }).catch(function () { /* tin hỏng: bỏ */ });
+          }
+          down.on('broadcast', { event: 'h' }, function (m) { take(m && m.payload, function (o) { on.host(o); }, true); });
+          down.on('broadcast', { event: 'c' }, function (m) { take(m && m.payload, function (o) { if (on.part) on.part(o); }, false); });
           return sub(down, function () { upSend('hello', {}); push(); }).then(function () {
             upSend('hello', {}); var iv = setInterval(push, 10000);
             return { id: function () { return id; }, setState: function (s) { state = s; push(); }, close: function () { alive = false; clearInterval(iv); try { sb.removeChannel(down); } catch (e) { /* bỏ qua */ } } };
@@ -214,6 +289,15 @@
     return 'Chế độ thử trên cùng máy: mở địa chỉ bên dưới ở một tab khác của trình duyệt này để đóng vai học sinh.';
   }
 
+  /* mở phòng: trên máy chủ chuyển tin thì tạo khoá phòng trước, để mọi tin phát xuống đều có chữ ký */
+  function openRoom(h) {
+    return transport().then(function (tp) {
+      h.kind = tp.kind; var on = { players: function (list) { h.onPlayers(list); } };
+      if (tp.kind !== 'relay') return tp.host(h.pin, on);
+      return roomKey().then(function (k) { if (k && !h.dead) h.rkey = k.pub; return tp.host(h.pin, on, { sign: k ? k.sign : null }); });
+    });
+  }
+
   /* ═════════ Khung chung cho màn giáo viên ═════════ */
   function hostFrame(root, title, toolsHTML) {
     document.body.classList.add('playing');
@@ -230,7 +314,7 @@
     var ov = $('#join-ov', h.root); if (!ov) return; h.codeOpen = open === undefined ? !h.codeOpen : open;
     var chip = $('.pin-chip', h.root); if (chip) chip.setAttribute('aria-expanded', String(!!h.codeOpen));
     if (!h.codeOpen) { ov.hidden = true; ov.innerHTML = ''; return; }
-    var url = joinUrl(h.pin), t = L[h.lang] || L.vi, qr = h.kind === 'local' ? '' : qrSvg(url);
+    var url = joinUrl(h.pin), t = L[h.lang] || L.vi, qr = h.kind === 'local' ? '' : qrSvg(joinUrl(h.pin, h.rkey));
     ov.innerHTML = '<div class="join-card" role="dialog" aria-modal="true" aria-label="Mã vào phòng">' + (h.kind === 'local' ? relayOff() : '<div class="qr qr-xl">' + (qr || '<p class="muted small">Không tạo được mã QR. Dùng địa chỉ và mã phòng bên cạnh.</p>') + '</div>') +
       '<div class="join-side">' + (h.kind === 'local' ? '' : '<p class="lobby-scan">' + esc(t.scan) + '</p>') + '<p class="lobby-url">' + esc(t.orOpen) + ' <strong>' + esc(hostName(url)) + '</strong> ' + esc(t.enter) + '</p>' + pinHTML(h.pin, t) +
       '<p class="muted small join-link">' + esc(url) + '</p><div class="row"><button type="button" class="btn btn-line" data-act="copylink">Chép link vào phòng</button><button type="button" class="btn btn-primary" data-act="code" id="join-hide">Ẩn mã</button></div><p class="form-msg" id="join-msg" aria-live="polite"></p></div></div>';
@@ -243,15 +327,15 @@
     if (b.dataset.act === 'code') { codeOverlay(h); return true; }
     if (b.dataset.act === 'copylink') {
       var msg = $('#join-msg', h.root), say = function (text, ok) { if (msg) { msg.textContent = text; msg.className = 'form-msg ' + (ok ? 'ok' : 'no'); } };
-      EOT.copyText(joinUrl(h.pin)).then(function () { say('Đã chép link. Dán vào nhóm lớp để học sinh bấm là vào.', true); }, function () { say('Trình duyệt không cho chép tự động. Thầy cô chép dòng địa chỉ phía trên.', false); });
+      EOT.copyText(joinUrl(h.pin, h.rkey)).then(function () { say('Đã chép link. Dán vào nhóm lớp để học sinh bấm là vào.', true); }, function () { say('Trình duyệt không cho chép tự động. Thầy cô chép dòng địa chỉ phía trên.', false); });
       return true;
     }
     return false;
   }
   function fullBtn() { return '<button type="button" class="btn btn-quiet btn-sm" data-act="full">Toàn màn hình</button>'; }
   function toggleFull(root) { var st = $('#stage', root); try { if (document.fullscreenElement) document.exitFullscreen(); else if (st && st.requestFullscreen) { var r = st.requestFullscreen(); if (r && r.catch) r.catch(function () {}); } } catch (e) { /* giữ nguyên */ } }
-  function lobbyHTML(pin, kind, lang) {
-    var url = joinUrl(pin), local = kind === 'local', qr = local ? '' : qrSvg(url), t = L[lang];
+  function lobbyHTML(pin, kind, lang, key) {
+    var url = joinUrl(pin), local = kind === 'local', qr = local ? '' : qrSvg(joinUrl(pin, key)), t = L[lang];
     /* chưa nối máy chủ thì không hiện mã QR: quét mã lúc này chỉ đưa học sinh tới một phòng không vào được */
     return '<div class="lobby-join' + (local ? ' is-local' : '') + '">' + (local ? relayOff() : '<div class="qr">' + (qr || '<p class="muted small">Không tạo được mã QR. Dùng địa chỉ và mã phòng bên cạnh.</p>') + '</div>') +
       '<div class="lobby-how">' + (local ? '' : '<p class="lobby-scan">' + esc(t.scan) + '</p>') + '<p class="lobby-url">' + esc(t.orOpen) + ' <strong>' + esc(hostName(url)) + '</strong> ' + esc(t.enter) + '</p>' + pinHTML(pin, t) +
@@ -278,7 +362,7 @@
     this.players = {}; this.order = []; this.kicked = {}; this.phase = 'lobby'; this.timers = []; this.net = null; this.kind = 'local'; this.err = ''; this.gameN = 0;
     this.body = hostFrame(root, rich(set.title), '');
     root.onclick = function (e) { h.click(e); }; root.onchange = function (e) { h.change(e); };
-    transport().then(function (tp) { h.kind = tp.kind; return tp.host(h.pin, { players: function (list) { h.onPlayers(list); } }); })
+    openRoom(h)
       .then(function (net) { if (h.dead) { net.close(); return; } h.net = net; h.sync(); h.render(); }, function (er) { h.err = (er && er.message) || 'Không mở được phòng.'; h.render(); });
     this.render(); EOT.track('arena_open', { g: set.game });
   }
@@ -331,7 +415,7 @@
     if (this.err) { b.innerHTML = '<div class="live-msg"><p class="form-msg no">' + esc(this.err) + '</p><button type="button" class="btn btn-line" data-act="exit">Quay lại</button></div>'; return; }
     if (this.phase === 'lobby') {
       var counts = [5, 8, 10].filter(function (n) { return n < h.all.length; }); counts.push(this.all.length);
-      html = '<div class="lobby"><div class="lobby-left">' + lobbyHTML(this.pin, this.kind, this.lang) + '</div>' +
+      html = '<div class="lobby"><div class="lobby-left">' + lobbyHTML(this.pin, this.kind, this.lang, this.rkey) + '</div>' +
         '<div class="lobby-right"><div class="lobby-nova">' + EOT.nova('wave') + '</div><h2 class="lobby-h"><span id="lobby-n">0</span> ' + esc(t('players')) + '</h2><div class="pchips" id="pchips"></div>' +
         '<div class="lobby-opts">' + (this.forms ? '<div class="field" style="flex-basis:100%"><span class="label" id="lb-af">Dạng câu hỏi</span><div class="seg seg-sm" role="group" aria-labelledby="lb-af"><button type="button" class="seg-b' + (this.form === 'quiz' ? ' on' : '') + '" data-form="quiz" aria-pressed="' + (this.form === 'quiz') + '">Trắc nghiệm</button><button type="button" class="seg-b' + (this.form === 'fill' ? ' on' : '') + '" data-form="fill" aria-pressed="' + (this.form === 'fill') + '">Điền từ</button></div></div>' : '') +
         '<div class="field"><span class="label" id="lb-ac">Số câu</span><div class="seg seg-sm" role="group" aria-labelledby="lb-ac">' + counts.map(function (n) { return '<button type="button" class="seg-b' + (o.count === n ? ' on' : '') + '" data-count="' + n + '" aria-pressed="' + (o.count === n) + '">' + n + '</button>'; }).join('') + '</div></div>' +
@@ -474,6 +558,7 @@
 
   /* ═════════ Thảo luận: màn giáo viên ═════════ */
   /* bốn kiểu câu hỏi. cap: số ý mỗi em gửi được; max: số ký tự mỗi ý; words: số từ mỗi ý (Đoạn văn tính theo từ, max là trần ký tự để chặn tin quá lớn) */
+  var UPMAX = 3, RXMAX = 30, RXG = ['★', '✦', '◆'], RXV = ['Hay', 'Đồng ý', 'Em chưa rõ'];
   var DT = {
     poll: { vi: 'Bình chọn', short: 'Chọn một ý, thanh kết quả chạy trực tiếp', ph: 'Ví dụ: Các em hiểu bài hôm nay đến đâu?', show: 'Hiện kết quả', hide: 'Ẩn kết quả' },
     open: { vi: 'Câu hỏi mở', short: 'Mỗi em gửi tối đa 3 ý ngắn', cap: 3, max: 140, ph: 'Ví dụ: Điều em còn thắc mắc về bài hôm nay là gì?', show: 'Hiện câu trả lời', hide: 'Ẩn câu trả lời', note: 'Mỗi học sinh gửi được tối đa 3 ý, mỗi ý 140 ký tự.' },
@@ -484,52 +569,149 @@
     var h = this; this.root = root; this.hooks = hooks || {}; this.pin = newPin(); this.lang = 'vi'; this.round = 0; this.phase = 'setup'; this.type = 'poll';
     this.draft = { prompt: '', options: 'Đã hiểu rõ\nCần thầy cô giảng lại một phần\nChưa hiểu' }; this.votes = {}; this.msgs = []; this.seen = {}; this.wall = false; this.net = null; this.kind = 'local'; this.err = ''; this.count = 0;
     this.hidW = {}; this.pi = 0; this.present = false; this.names = true; this.hideRes = false; this.resp = {};
-    this.body = hostFrame(root, 'Thảo luận', pinChip(this.pin) + '<button type="button" class="btn btn-quiet btn-sm" data-act="present" aria-pressed="false">Trình chiếu</button>' + fullBtn() + '<button type="button" class="btn btn-quiet btn-sm" data-act="exit">Đóng phòng</button>');
+    /* tương tác cùng lúc (09/12/2026): đèn lớp, em đang viết, tán thành, phản ứng, kết quả gửi về điện thoại */
+    this.joined = {}; this.order = []; this.live = []; this.typing = 0; this.byK = {}; this.upv = {}; this.upOld = {}; this.rxSeen = {}; this.rxTot = [0, 0, 0]; this.full = false; this.rev = 0; this.cvNow = ''; this.resSig = null; this.sound = false; this.lastBlip = 0;
+    this.body = hostFrame(root, 'Thảo luận', pinChip(this.pin) + '<button type="button" class="btn btn-quiet btn-sm" data-act="sound" aria-pressed="false">Âm báo: tắt</button><button type="button" class="btn btn-quiet btn-sm" data-act="present" aria-pressed="false">Trình chiếu</button>' + fullBtn() + '<button type="button" class="btn btn-quiet btn-sm" data-act="exit">Đóng phòng</button>');
+    $('#stage', root).insertAdjacentHTML('beforeend', '<div class="ds-hello" id="ds-hello" aria-hidden="true"></div><div class="ds-float" id="ds-float" aria-hidden="true"></div>');
     root.onclick = function (e) { h.click(e); }; root.oninput = function (e) { if (e.target.id === 'ds-prompt') h.draft.prompt = e.target.value; else if (e.target.id === 'ds-options') h.draft.options = e.target.value; };
     root.onchange = function (e) { if (e.target.id === 'ds-names') { h.names = e.target.checked; h.sync(); } else if (e.target.id === 'ds-hide') h.hideRes = e.target.checked; };
-    transport().then(function (tp) { h.kind = tp.kind; return tp.host(h.pin, { players: function (list) { h.onPlayers(list); } }); })
+    openRoom(h)
       .then(function (net) { if (h.dead) { net.close(); return; } h.net = net; h.sync(); h.render(); }, function (er) { h.err = (er && er.message) || 'Không mở được phòng.'; h.render(); });
     this.render(); EOT.track('discuss_open', {});
   }
-  DiscussHost.prototype.destroy = function () { this.dead = true; if (this.net) this.net.close(); document.body.classList.remove('playing'); if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) { /* bỏ qua */ } } };
+  DiscussHost.prototype.destroy = function () { this.dead = true; clearTimeout(this.st); clearTimeout(this.rt); if (this.net) this.net.close(); document.body.classList.remove('playing'); if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) { /* bỏ qua */ } } };
   DiscussHost.prototype.sync = function () {
     if (!this.net) return; var s = { k: 'discuss', ph: this.phase, lang: this.lang, r: this.round, n: this.count, names: this.names };
+    if (this.phase === 'collect' || this.phase === 'closed') {
+      /* để điện thoại biết ý của mình đã tới màn chiếu (ack: 8 ký tự đầu mã người chơi) và lớp đã trả lời tới đâu */
+      s.got = Object.keys(this.resp).length; s.ty = this.typing; s.ack = Object.keys(this.resp).slice(0, 400).map(function (id) { return String(id).slice(0, 8); });
+      s.wall = !!this.wall; if (this.cvNow) s.cv = this.cvNow;
+    }
     if (this.phase === 'collect' || this.phase === 'closed') { s.type = this.type; s.prompt = this.prompt; if (this.type === 'poll') s.options = this.options; else { s.cap = DT[this.type].cap; s.max = DT[this.type].max; if (DT[this.type].words) s.words = DT[this.type].words; } }
     this.net.setState(s);
   };
   DiscussHost.prototype.onPlayers = function (list) {
-    var h = this, changed = false, n = list.filter(function (p) { return p.on; }).length, moved = n !== this.count; this.count = n;
+    var h = this, changed = false, live = list.filter(function (p) { return p.on; }), n = live.length, moved = n !== this.count, ty = 0, up = {}, soft = false; this.count = n; this.live = live;
+    /* ai vừa vào: tên bật lên một lần ở góc màn chiếu */
+    list.forEach(function (p) { if (p.on && !h.joined[p.id]) { h.joined[p.id] = 1; h.order.push(p.id); h.hello(clean(p.state && p.state.nick, 16)); } });
     if (this.phase === 'collect') list.forEach(function (p) {
       var d = p && p.state && p.state.d; if (!d || parseInt(d.r, 10) !== h.round) return; var nick = clean(p.state.nick, 16);
       /* bình chọn: học sinh đổi được lựa chọn tới khi thầy cô đóng nhận câu trả lời */
       if (h.type === 'poll') { var v = parseInt(d.v, 10); if (v >= 0 && v < h.options.length && h.votes[p.id] !== v) { h.votes[p.id] = v; h.resp[p.id] = 1; changed = true; } }
-      else if (Array.isArray(d.m)) d.m.slice(0, DT[h.type].cap).forEach(function (m, k) { var key = p.id + ':' + k, text = cutWords(clean(m, DT[h.type].max), DT[h.type].words); if (text && !h.seen[key] && h.msgs.length < 400) { h.seen[key] = 1; h.resp[p.id] = 1; h.msgs.push({ key: key, text: text, nick: nick, hidden: false, fresh: true }); changed = true; } });
+      else if (Array.isArray(d.m)) d.m.slice(0, DT[h.type].cap).forEach(function (m, k) { var key = p.id + ':' + k, text = cutWords(clean(m, DT[h.type].max), DT[h.type].words); if (text && !h.seen[key] && h.msgs.length < 400) { h.seen[key] = 1; h.resp[p.id] = 1; var msg = { key: key, k6: EOT.hash(key), pid: p.id, text: text, nick: nick, hidden: false, fresh: true }; h.msgs.push(msg); h.byK[msg.k6] = msg; changed = true; } });
     });
-    if (changed) this.paintResults();
-    this.paintCount(); if (moved) this.sync();   /* số người trong phòng đổi thì báo lại cho điện thoại */
+    if (this.phase === 'collect' || this.phase === 'closed') list.forEach(function (p) {
+      var st = p.state || {};
+      if (p.on && h.phase === 'collect' && parseInt(st.ty, 10) === h.round) ty++;
+      /* tán thành: mỗi em tối đa UPMAX ý, không tự tán thành ý của mình */
+      var u = st.up;
+      if (u && parseInt(u.r, 10) === h.round && Array.isArray(u.k)) { var mine = {}; u.k.slice(0, UPMAX).forEach(function (k) { k = String(k); if (!/^[a-z0-9]{1,9}$/.test(k) || mine[k] || !h.byK[k] || h.byK[k].pid === p.id) return; mine[k] = 1; up[k] = (up[k] || 0) + 1; }); }
+      /* phản ứng: điện thoại gửi bộ đếm tăng dần; màn chiếu chỉ thả phần mới tăng */
+      var rx = st.rx;
+      if (rx && parseInt(rx.r, 10) === h.round) { var c = Math.max(0, Math.min(RXMAX, parseInt(rx.n, 10) || 0)), was = h.rxSeen[p.id] || 0, kind = parseInt(rx.t, 10); if (c > was && kind >= 0 && kind < 3) { h.rxSeen[p.id] = c; h.react(kind, Math.min(3, c - was)); } }
+    });
+    var upMoved = Object.keys(up).concat(Object.keys(this.upv)).some(function (k) { return (up[k] || 0) !== (h.upv[k] || 0); });
+    if (upMoved) { this.upOld = this.upv; this.upv = up; }
+    this.typing = ty;   /* số em đang viết đi kèm lần báo kế tiếp, không tự phát riêng */
+    if (changed || upMoved) { this.paintResults(); this.resSoon(); }
+    if (changed) { this.blip(); soft = true; }
+    this.paintCount(); this.paintLights(); this.checkFull();
+    if (moved) this.sync(); else if (soft) this.syncSoon();   /* số người trong phòng đổi thì báo lại cho điện thoại */
+  };
+  /* gom các lần báo về điện thoại: nhiều nhất một tin mỗi 1,5 giây cho mỗi phòng, để một lớp 40 em trả lời dồn dập không đẩy máy chủ chuyển tin tới trần tin mỗi giây */
+  DiscussHost.prototype.syncSoon = function () { var h = this; if (this.st) return; this.st = setTimeout(function () { h.st = 0; if (!h.dead) h.sync(); }, 1500); };
+  DiscussHost.prototype.hello = function (nick) {
+    var box = $('#ds-hello', this.root); if (!box || !nick) return;
+    var el = document.createElement('span'); el.className = 'ds-hi'; el.textContent = '+ ' + nick; box.appendChild(el);
+    while (box.children.length > 3) box.removeChild(box.firstChild);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2600);
+  };
+  /* đèn lớp: mỗi em trong phòng là một đèn không tên. Đèn nhấp nháy khi em đang viết, sáng hẳn khi câu trả lời đã tới.
+     Không tên nên không ai bị nêu là chưa trả lời; cả lớp cùng nhìn một mục tiêu chung là thắp đủ đèn. */
+  DiscussHost.prototype.paintLights = function () {
+    var box = $('#ds-lights', this.root), h = this; if (!box) return;
+    var on = {}; this.live.forEach(function (p) { on[p.id] = p.state || {}; });
+    var ids = this.order.filter(function (id) { return on[id]; }).slice(0, 60), have = {}, done = 0;
+    Array.prototype.slice.call(box.children).forEach(function (el) { if (el.dataset.id && on[el.dataset.id] && ids.indexOf(el.dataset.id) >= 0) have[el.dataset.id] = el; else box.removeChild(el); });
+    ids.forEach(function (id) {
+      var el = have[id], st = h.resp[id] ? 'done' : (h.phase === 'collect' && parseInt(on[id].ty, 10) === h.round ? 'busy' : 'idle');
+      if (!el) { el = document.createElement('i'); el.dataset.id = id; el.className = 'lt new'; box.appendChild(el); }
+      if (el.dataset.st !== st) { var was = el.dataset.st; el.dataset.st = st; el.className = 'lt ' + st + (was ? '' : ' new'); if (st === 'done' && was) kick(el, 'pop'); }
+      if (st === 'done') done++;
+    });
+    if (this.live.length > ids.length) { var more = document.createElement('span'); more.className = 'lt-more'; more.textContent = '+' + (this.live.length - ids.length); box.appendChild(more); }
+    box.setAttribute('aria-label', 'Đèn lớp: ' + done + ' trên ' + ids.length + ' em đã trả lời');
+    var ty = $('#ds-typing', this.root); if (ty) { ty.hidden = !(this.typing > 0 && this.phase === 'collect'); var b = $('b', ty); if (b) b.textContent = this.typing; }
+  };
+  DiscussHost.prototype.blip = function () { if (!this.sound) return; var now = Date.now(); if (now - this.lastBlip < 160) return; this.lastBlip = now; tone(660, 0, 0.12); };
+  /* cả lớp đã trả lời: mừng một lần cho mỗi câu hỏi (từ 3 em trở lên, để không mừng khi lớp còn đang vào) */
+  DiscussHost.prototype.checkFull = function () {
+    var got = Object.keys(this.resp).length;
+    if (this.phase !== 'collect' || this.full || this.count < 3 || got < this.count) return;
+    this.full = true; EOT.confetti(60); EOT.sticker('Cả lớp đã trả lời'); var m = $('#ds-resp', this.root); if (m) m.classList.add('full');
+    if (this.sound) { tone(523, 0, 0.16); tone(659, 0.13, 0.16); tone(784, 0.26, 0.32); }
+  };
+  DiscussHost.prototype.react = function (kind, n) {
+    this.rxTot[kind] += n; this.paintRx();
+    var box = $('#ds-float', this.root); if (!box || REDUCED) return;
+    for (var i = 0; i < n && box.children.length < 14; i++) {
+      var el = document.createElement('span'); el.className = 'ds-fl r' + kind; el.textContent = RXG[kind] + ' ' + RXV[kind];
+      el.style.left = (6 + Math.random() * 76).toFixed(1) + '%'; el.style.animationDelay = (i * 0.14).toFixed(2) + 's'; box.appendChild(el);
+      (function (x) { setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 3000); })(el);
+    }
+  };
+  DiscussHost.prototype.paintRx = function () {
+    var box = $('#ds-rx', this.root), h = this; if (!box) return; var any = this.rxTot[0] + this.rxTot[1] + this.rxTot[2] > 0; box.hidden = !any; if (!any) return;
+    if (!box.children.length) box.innerHTML = RXV.map(function (v, i) { return '<span class="rxc r' + i + '"><i aria-hidden="true">' + RXG[i] + '</i> <b>0</b> ' + esc(v) + '</span>'; }).join('');
+    Array.prototype.forEach.call(box.children, function (el, i) { var b = $('b', el), was = parseInt(b.dataset.v || b.textContent, 10) || 0; el.hidden = !h.rxTot[i]; if (h.rxTot[i] !== was) kick(el, 'bump'); countTo(b, h.rxTot[i]); });
+  };
+  /* kết quả gửi về điện thoại: chỉ khi kết quả đang hiện trên màn chiếu; đoạn văn thì không gửi (dài, thầy cô chiếu từng bài) */
+  DiscussHost.prototype.resVisible = function () { return (this.phase === 'collect' || this.phase === 'closed') && (this.type === 'poll' ? (!this.hideRes || this.wall) : (this.wall && this.type !== 'passage')); };
+  DiscussHost.prototype.shownNotes = function () {
+    var h = this; return this.msgs.filter(function (m) { return !m.hidden; }).map(function (m, i) { return { m: m, i: i }; })
+      .sort(function (a, b) { return ((h.upv[b.m.k6] || 0) - (h.upv[a.m.k6] || 0)) || (a.i - b.i); }).map(function (x) { return x.m; });
+  };
+  DiscussHost.prototype.resSoon = function () { var h = this; if (this.rt) return; this.rt = setTimeout(function () { h.rt = 0; if (!h.dead) h.pushRes(); }, 2000); };
+  DiscussHost.prototype.pushRes = function () {
+    clearTimeout(this.rt); this.rt = 0; if (!this.net || !this.net.setContent) return; var h = this, list = null;
+    if (this.resVisible()) {
+      if (this.type === 'poll') { var c = this.options.map(function () { return 0; }); Object.keys(this.votes).forEach(function (id) { c[h.votes[id]]++; }); list = [['p'].concat(c)]; }
+      else if (this.type === 'cloud') {
+        var g = {}, keys = []; this.msgs.forEach(function (m) { var k = m.text.toLocaleLowerCase('vi'); if (h.hidW[k]) return; if (!g[k]) { g[k] = ['w', m.text, 0]; keys.push(k); } g[k][2]++; });
+        list = keys.map(function (k) { return g[k]; }).sort(function (a, b) { return b[2] - a[2]; }).slice(0, 30);
+      }
+      else list = this.shownNotes().slice(0, 40).map(function (m) { return ['n', m.k6, m.text, h.upv[m.k6] || 0, h.names ? m.nick : '']; });
+      if (!list.length) list = [['e']];
+    }
+    var sig = list ? JSON.stringify(list) : '';
+    if (sig === this.resSig) return; this.resSig = sig;
+    this.cvNow = list ? 'd' + this.round + '.' + (++this.rev) : '';
+    this.net.setContent(this.cvNow, list); this.sync();
   };
   DiscussHost.prototype.paintCount = function () {
-    var c = $('#ds-count', this.root), r = $('#ds-resp', this.root), got = Object.keys(this.resp).length;
-    if (c) c.textContent = this.count; if (r) { countTo($('b', r), got); var of = $('i', r); if (of) of.textContent = Math.max(this.count, got); }
+    var c = $('#ds-count', this.root), r = $('#ds-resp', this.root), got = Object.keys(this.resp).length, bar = $('#ds-bar', this.root), of0 = Math.max(this.count, got);
+    if (c) c.textContent = this.count; if (r) { var rb = $('b', r); if ((parseInt(rb.dataset.v || rb.textContent, 10) || 0) !== got) kick(r, 'bump'); countTo(rb, got); var of = $('i', r); if (of) of.textContent = of0; }
+    if (bar) bar.style.width = (of0 ? Math.round(got / of0 * 100) : 0) + '%';
   };
   DiscussHost.prototype.render = function () {
     var h = this, b = this.body;
     if (this.err) { b.innerHTML = '<div class="live-msg"><p class="form-msg no">' + esc(this.err) + '</p><button type="button" class="btn btn-line" data-act="exit">Quay lại</button></div>'; return; }
     if (this.phase === 'setup') {
-      b.innerHTML = '<div class="lobby"><div class="lobby-left">' + lobbyHTML(this.pin, this.kind, this.lang) + '</div><div class="lobby-right"><h2 class="lobby-h">Đặt câu hỏi cho cả lớp</h2>' +
+      b.innerHTML = '<div class="lobby"><div class="lobby-left">' + lobbyHTML(this.pin, this.kind, this.lang, this.rkey) + '<p class="ds-in"><b id="ds-count">' + this.count + '</b> em đã vào phòng</p><div class="ds-lights" id="ds-lights" role="img" aria-label="Đèn lớp"></div></div><div class="lobby-right"><h2 class="lobby-h">Đặt câu hỏi cho cả lớp</h2>' +
         EOT.ddHTML('dt', 'Kiểu câu hỏi', ['poll', 'open', 'cloud', 'passage'].map(function (k) { return [k, DT[k].vi, DT[k].short]; }), h.type, function (v) { return 'data-type="' + v + '"'; }) +
         '<div class="field"><label class="label" for="ds-prompt">Câu hỏi</label><textarea class="input" id="ds-prompt" rows="2" maxlength="240" placeholder="' + esc(DT[this.type].ph) + '">' + esc(this.draft.prompt) + '</textarea></div>' +
         (this.type === 'poll' ? '<div class="field"><label class="label" for="ds-options">Các lựa chọn, mỗi dòng một ý (2 đến 6)</label><textarea class="input" id="ds-options" rows="4">' + esc(this.draft.options) + '</textarea></div>'
           : '<p class="muted small">' + esc(DT[this.type].note) + ' Câu trả lời được giữ kín cho tới khi thầy cô bấm "' + esc(DT[this.type].show) + '", và thầy cô ẩn được từng mục.</p>') +
         '<label class="check"><input type="checkbox" id="ds-names"' + (this.names ? ' checked' : '') + '><span>Cho học sinh tự đặt tên, tên hiện kèm câu trả lời (bỏ dấu này thì mỗi em nhận một tên ngẫu nhiên)</span></label>' +
         (this.type === 'poll' ? '<label class="check"><input type="checkbox" id="ds-hide"' + (this.hideRes ? ' checked' : '') + '><span>Giữ kín kết quả tới khi thầy cô bấm hiện, để học sinh không chọn theo số đông</span></label>' : '') +
-        '<p class="form-msg" id="ds-msg" aria-live="polite"></p><div class="row"><button type="button" class="btn btn-primary btn-lg" data-act="open"' + (this.net ? '' : ' disabled') + '>Gửi câu hỏi cho lớp</button></div></div></div>'; return;
+        '<p class="form-msg" id="ds-msg" aria-live="polite"></p><div class="row"><button type="button" class="btn btn-primary btn-lg" data-act="open"' + (this.net ? '' : ' disabled') + '>Gửi câu hỏi cho lớp</button></div></div></div>'; this.paintLights(); return;
     }
-    b.innerHTML = '<div class="ds"><div class="ds-main"><p class="eyebrow">' + esc(DT[this.type].vi) + (this.phase === 'closed' ? ' · đã đóng' : '') + '</p><div class="aq-text">' + esc(this.prompt) + '</div><p class="ds-meter" id="ds-resp"><b>0</b>/<i>0</i> <span>đã trả lời</span></p><div id="ds-results"></div>' +
+    b.innerHTML = '<div class="ds"><div class="ds-main"><p class="eyebrow">' + esc(DT[this.type].vi) + (this.phase === 'closed' ? ' · đã đóng' : '') + '</p><div class="aq-text">' + esc(this.prompt) + '</div><div class="ds-pulse"><p class="ds-meter' + (this.full ? ' full' : '') + '" id="ds-resp"><b>0</b>/<i>0</i> <span>đã trả lời</span></p><div class="ds-bar" aria-hidden="true"><i id="ds-bar"></i></div><p class="ds-typing" id="ds-typing" hidden><b>0</b> em đang viết<span class="dots"><i></i><i></i><i></i></span></p></div>' +
+      '<div class="ds-lights" id="ds-lights" role="img" aria-label="Đèn lớp"></div><p class="ds-rx" id="ds-rx" hidden></p><div id="ds-results"></div>' +
       '<div class="row">' + (this.type !== 'poll' || this.hideRes ? '<button type="button" class="btn btn-primary" data-act="wall">' + esc(this.wall ? DT[this.type].hide : DT[this.type].show) + '</button>' : '') +
       (this.phase === 'collect' ? '<button type="button" class="btn btn-line" data-act="close">Đóng nhận câu trả lời</button>' : '') + '<button type="button" class="btn btn-quiet" data-act="new">Câu hỏi mới</button></div></div>' +
-      '<aside class="ds-side">' + (this.kind === 'local' ? '' : '<button type="button" class="qr qr-sm qr-btn" data-act="code" title="Phóng to mã QR" aria-label="Phóng to mã QR">' + qrSvg(joinUrl(this.pin)) + '</button>') + '<p class="pin pin-sm">' + this.pin.split('').map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</p><p class="muted small"><span id="ds-count">' + this.count + '</span> người đang trong phòng</p></aside></div>';
-    this.paintResults(); this.paintCount(); if (this.codeOpen) codeOverlay(this, true);
+      '<aside class="ds-side">' + (this.kind === 'local' ? '' : '<button type="button" class="qr qr-sm qr-btn" data-act="code" title="Phóng to mã QR" aria-label="Phóng to mã QR">' + qrSvg(joinUrl(this.pin, this.rkey)) + '</button>') + '<p class="pin pin-sm">' + this.pin.split('').map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</p><p class="muted small"><span id="ds-count">' + this.count + '</span> người đang trong phòng</p></aside></div>';
+    this.paintResults(); this.paintCount(); this.paintLights(); this.paintRx(); if (this.codeOpen) codeOverlay(this, true);
   };
   DiscussHost.prototype.paintResults = function () {
     var h = this, box = $('#ds-results', this.root); if (!box) return;
@@ -562,7 +744,8 @@
       keys.forEach(function (k) {
         var g = groups[k], lvl = top > 1 ? 1 + Math.round(4 * (g.n - 1) / (top - 1)) : 2, hv = parseInt(EOT.hash(k), 36), el = have[k];
         if (!el) { el = document.createElement('button'); el.type = 'button'; el.dataset.word = k; el.title = 'Bấm để ẩn từ này'; el.style.setProperty('--r', ((hv % 7) - 3) + 'deg'); cloud.insertBefore(el, prev ? prev.nextSibling : cloud.firstChild); }
-        el.className = 'cw s' + lvl + ' k' + (hv % 4); el.innerHTML = esc(g.text) + (g.n > 1 ? '<sup>' + g.n + '</sup>' : ''); prev = el;
+        var grew = el._n !== undefined && g.n > el._n; el._n = g.n;
+        el.className = 'cw s' + lvl + ' k' + (hv % 4); el.innerHTML = esc(g.text) + (g.n > 1 ? '<sup>' + g.n + '</sup>' : ''); prev = el; if (grew) kick(el, 'bump');
       });
       $('#cloud-n', box).textContent = this.msgs.length + ' từ đã nhận · ' + keys.length + ' từ khác nhau';
     } else if (this.type === 'passage' && this.wall) {
@@ -572,17 +755,26 @@
       box.innerHTML = cur ? '<div class="psg"><div class="psg-card' + size + '" id="psg-card">' + esc(cur.text) + (this.names && cur.nick ? '<span class="note-by">' + esc(cur.nick) + '</span>' : '') + '</div><div class="psg-nav"><button type="button" class="btn btn-line" data-act="psg-prev"' + (this.pi ? '' : ' disabled') + '>← Bài trước</button><span class="psg-n" id="psg-n">' + (this.pi + 1) + '/' + list.length + '</span>' +
         '<button type="button" class="btn btn-line" data-act="psg-next"' + (this.pi < list.length - 1 ? '' : ' disabled') + '>Bài sau →</button><button type="button" class="btn btn-quiet btn-sm" data-hide="' + esc(cur.key) + '">Ẩn bài này</button></div></div>' : '<p class="muted">Chưa có đoạn văn nào.</p>';
     } else {
-      var shown = this.msgs.filter(function (m) { return !m.hidden; });
-      box.innerHTML = this.wall ? (shown.length ? '<div class="wall">' + shown.map(function (m, i) { var fresh = m.fresh; m.fresh = false; return '<div class="note' + (fresh ? ' fresh' : '') + '" style="--r:' + ((i * 37) % 7 - 3) + 'deg"><p>' + esc(m.text) + '</p>' + (h.names && m.nick ? '<span class="note-by">' + esc(m.nick) + '</span>' : '') + '<button type="button" class="note-x" data-hide="' + esc(m.key) + '" aria-label="Ẩn thẻ này">Ẩn</button></div>'; }).join('') + '</div>' : '<p class="muted">Chưa có câu trả lời nào.</p>')
-        : '<div class="wall-wait"><div class="wall-n" id="wall-n" data-v="' + this.msgs.length + '">' + this.msgs.length + '</div><p>câu trả lời đã nhận, đang giữ kín</p></div>';
+      if (!this.wall) {
+        if (!$('#wall-n', box)) box.innerHTML = '<div class="wall-wait"><div class="wall-n" id="wall-n">0</div><p>câu trả lời đã nhận, đang giữ kín</p></div>';
+        var wn = $('#wall-n', box); if ((parseInt(wn.dataset.v || wn.textContent, 10) || 0) !== this.msgs.length) kick(wn, 'bump'); countTo(wn, this.msgs.length); return;
+      }
+      var shown = this.type === 'open' ? this.shownNotes() : this.msgs.filter(function (m) { return !m.hidden; }), old = this.upOld || {};
+      box.innerHTML = shown.length ? '<div class="wall">' + shown.map(function (m) {
+        var fresh = m.fresh, v = h.upv[m.k6] || 0, grew = v > (old[m.k6] || 0); m.fresh = false;
+        return '<div class="note' + (fresh ? ' fresh' : '') + (grew ? ' voted' : '') + '" style="--r:' + ((parseInt(m.k6, 36) || 0) % 7 - 3) + 'deg"><p>' + esc(m.text) + '</p>' + (h.names && m.nick ? '<span class="note-by">' + esc(m.nick) + '</span>' : '') +
+          (v ? '<span class="note-up" title="Lượt tán thành"><i aria-hidden="true">★</i> ' + v + '</span>' : '') + '<button type="button" class="note-x" data-hide="' + esc(m.key) + '" aria-label="Ẩn thẻ này">Ẩn</button></div>';
+      }).join('') + '</div>' : '<p class="muted">Chưa có câu trả lời nào.</p>';
+      this.upOld = this.upv;
     }
   };
   DiscussHost.prototype.click = function (e) {
     if (codeClick(this, e)) return;
     var b = e.target.closest('button'); if (!b) return; var a = b.dataset.act;
     if (b.dataset.type) { this.type = b.dataset.type; this.render(); }
-    else if (b.dataset.hide) { this.msgs.forEach(function (m) { if (m.key === b.dataset.hide) m.hidden = true; }); this.paintResults(); }
-    else if (b.dataset.word !== undefined) { this.hidW[b.dataset.word] = 1; this.paintResults(); }
+    else if (b.dataset.hide) { this.msgs.forEach(function (m) { if (m.key === b.dataset.hide) m.hidden = true; }); this.paintResults(); this.pushRes(); }
+    else if (b.dataset.word !== undefined) { this.hidW[b.dataset.word] = 1; this.paintResults(); this.pushRes(); }
+    else if (a === 'sound') { this.sound = !this.sound; b.setAttribute('aria-pressed', String(this.sound)); b.textContent = 'Âm báo: ' + (this.sound ? 'bật' : 'tắt'); if (this.sound) tone(660, 0, 0.12); }
     else if (a === 'psg-prev') { this.pi = Math.max(0, this.pi - 1); this.paintResults(); }
     else if (a === 'psg-next') { this.pi++; this.paintResults(); }
     else if (a === 'present') {
@@ -595,23 +787,29 @@
       var prompt = clean(this.draft.prompt, 240), opts = this.draft.options.split('\n').map(function (x) { return clean(x, 80); }).filter(Boolean).slice(0, 6), msg = $('#ds-msg', this.root);
       if (!prompt) { msg.textContent = 'Thầy cô chưa nhập câu hỏi.'; msg.className = 'form-msg no'; return; }
       if (this.type === 'poll' && opts.length < 2) { msg.textContent = 'Bình chọn cần ít nhất hai lựa chọn.'; msg.className = 'form-msg no'; return; }
-      this.round++; this.prompt = prompt; this.options = opts; this.votes = {}; this.msgs = []; this.seen = {}; this.resp = {}; this.hidW = {}; this.pi = 0; this.wall = false; this.phase = 'collect'; this.sync(); this.render(); EOT.track('discuss_ask', { t: this.type });
+      this.round++; this.prompt = prompt; this.options = opts; this.votes = {}; this.msgs = []; this.seen = {}; this.resp = {}; this.hidW = {}; this.pi = 0; this.wall = false; this.phase = 'collect';
+      this.byK = {}; this.upv = {}; this.upOld = {}; this.rxSeen = {}; this.rxTot = [0, 0, 0]; this.full = false; this.typing = 0; this.resSig = null; this.cvNow = '';
+      this.sync(); this.render(); this.pushRes(); EOT.track('discuss_ask', { t: this.type });
     }
-    else if (a === 'wall') { this.wall = !this.wall; this.render(); }
-    else if (a === 'close') { this.phase = 'closed'; this.sync(); this.render(); }
-    else if (a === 'new') { this.phase = 'setup'; this.draft.prompt = ''; this.sync(); this.render(); }
+    else if (a === 'wall') { this.wall = !this.wall; this.render(); this.sync(); this.pushRes(); }
+    else if (a === 'close') { this.phase = 'closed'; this.typing = 0; this.sync(); this.render(); this.pushRes(); }
+    else if (a === 'new') { this.phase = 'setup'; this.draft.prompt = ''; this.typing = 0; this.sync(); this.render(); this.pushRes(); }
   };
 
   /* ═════════ Màn điện thoại của học sinh ═════════ */
-  function Player(root, pin) {
+  function Player(root, pin, key) {
     var p = this; this.root = root; this.pin = /^\d{6}$/.test(pin || '') ? pin : ''; this.auto = autoNick(); this.mine = ''; this.nick = this.auto; this.host = null; this.net = null; this.a = []; this.d = null; this.err = ''; this.waited = false;
     this.sid = newId(); this.content = null; this.runEnd = 0; this.dmax = 140; this.dwords = 0; this.draft = null; this.lockUntil = 0; this.kind = ''; this.renaming = false;
-    this.asm = assembler(function (v, all) { p.content = { v: v, qs: all.slice(0, 60) }; if (p.host && p.host.ph === 'run') { p.push(); p.render(); } });
+    this.hk = KEY_RE.test(key || '') ? key : ''; this.ty = 0; this.up = null; this.rx = null; this.dres = null; this.acked = false; this.pcKey = ''; this.rxAt = 0; this.needT = 0;
+    this.asm = assembler(function (v, all) {
+      if (String(v).charAt(0) === 'd') { p.dres = { v: v, items: all.slice(0, 60) }; p.pcKey = ''; p.paintClass(); return; }   /* kết quả Thảo luận của lớp */
+      p.content = { v: v, qs: all.slice(0, 60) }; if (p.host && p.host.ph === 'run') { p.push(); p.render(); }
+    });
     document.body.classList.add('playing', 'phone');
     root.onclick = function (e) { p.click(e); }; root.onsubmit = function (e) { e.preventDefault(); p.submit(e); };
     root.oninput = function (e) {
       if (e.target.dataset && e.target.dataset.blank !== undefined && p.fkey) { p.fdraft = { k: p.fkey, v: EOT.fillRead(root, 3) }; return; }   /* chữ đang gõ vào chỗ trống: giữ lại khi màn hình vẽ lại */
-      if (e.target.id !== 'pl-text') return; p.saveDraft(e.target.value); p.paintLeft(e.target.value);
+      if (e.target.id !== 'pl-text') return; p.saveDraft(e.target.value); p.paintLeft(e.target.value); p.typing();
     };
     this.tick = setInterval(function () { var el = $('#pl-clock', root); if (el && p.runEnd) el.textContent = mmss(p.runEnd - Date.now()); p.fillTick(); }, 500);
     if (this.pin) this.connect(); else this.render();
@@ -619,9 +817,10 @@
   /* giữ mã người chơi và câu đã trả lời trong tab này, để lỡ tải lại trang thì vào lại đúng chỗ */
   Player.prototype.restore = function () {
     try { var o = JSON.parse(window.sessionStorage.getItem('eot.live.' + this.pin) || 'null'); if (!o || !okId(o.id) || Date.now() - o.at > 3 * 3600e3) return;
-      this.sid = o.id; this.g = o.g; if (clean(o.auto, 16)) this.auto = clean(o.auto, 16); this.mine = clean(o.mine, 16); this.nick = this.mine || this.auto; if (Array.isArray(o.a)) this.a = o.a.slice(0, 60); if (o.d && typeof o.d === 'object') this.d = o.d; if (o.w && typeof o.w === 'object' && typeof o.w.t === 'string') this.draft = { r: o.w.r, t: o.w.t.slice(0, 3000) }; } catch (e) { /* bắt đầu mới */ }
+      this.sid = o.id; this.g = o.g; if (clean(o.auto, 16)) this.auto = clean(o.auto, 16); this.mine = clean(o.mine, 16); this.nick = this.mine || this.auto; if (Array.isArray(o.a)) this.a = o.a.slice(0, 60); if (o.d && typeof o.d === 'object') this.d = o.d; if (o.w && typeof o.w === 'object' && typeof o.w.t === 'string') this.draft = { r: o.w.r, t: o.w.t.slice(0, 3000) };
+      if (!this.hk && KEY_RE.test(o.hk || '')) this.hk = o.hk; if (o.u && typeof o.u === 'object' && Array.isArray(o.u.k)) this.up = { r: o.u.r, k: o.u.k.slice(0, UPMAX).map(String) }; if (o.x && typeof o.x === 'object') this.rx = { r: o.x.r, t: parseInt(o.x.t, 10) || 0, n: Math.min(RXMAX, parseInt(o.x.n, 10) || 0) }; } catch (e) { /* bắt đầu mới */ }
   };
-  Player.prototype.keep = function () { try { window.sessionStorage.setItem('eot.live.' + this.pin, JSON.stringify({ id: this.sid, g: this.g, auto: this.auto, mine: this.mine, a: this.a, d: this.d, w: this.draft, at: Date.now() })); } catch (e) { /* không lưu được thì thôi */ } };
+  Player.prototype.keep = function () { try { window.sessionStorage.setItem('eot.live.' + this.pin, JSON.stringify({ id: this.sid, g: this.g, auto: this.auto, mine: this.mine, a: this.a, d: this.d, w: this.draft, hk: this.hk, u: this.up, x: this.rx, at: Date.now() })); } catch (e) { /* không lưu được thì thôi */ } };
   /* phần đang gõ dở ở Thảo luận: giữ lại khi màn hình vẽ lại (thầy cô đổi ngôn ngữ, bật tắt đặt tên, em đổi tên) và khi lỡ tải lại trang */
   Player.prototype.saveDraft = function (v) {
     var p = this, s = this.host; if (!s || s.k !== 'discuss') return;
@@ -635,17 +834,18 @@
     c.textContent = n; c.parentNode.classList.toggle('over', over); if (msg) msg.textContent = over ? this.t('tooLong').replace('{n}', this.dwords) : '';
   };
   Player.prototype.t = function (k) { return L[(this.host && this.host.lang === 'en') ? 'en' : 'vi'][k]; };
-  Player.prototype.destroy = function () { this.dead = true; clearTimeout(this.wt); clearTimeout(this.dt); clearInterval(this.tick); if (this.net) this.net.close(); document.body.classList.remove('playing', 'phone'); };
+  Player.prototype.destroy = function () { this.dead = true; clearTimeout(this.wt); clearTimeout(this.dt); clearTimeout(this.tyT); clearTimeout(this.needTm); clearInterval(this.tick); if (this.net) this.net.close(); document.body.classList.remove('playing', 'phone'); };
   Player.prototype.connect = function () {
     var p = this; this.restore();
     if (this._typed !== undefined) { if (this._typed) this.mine = this._typed; this._typed = undefined; this.nick = this.mine || this.auto; }   /* tên vừa gõ ở màn nhập mã */
     this.render();
     this.wt = setTimeout(function () { p.waited = true; if (!p.host) p.render(); }, 6000);
-    transport().then(function (tp) { p.kind = tp.kind; if (p.waited && !p.host) p.render(); return tp.join(p.pin, { host: function (s) { p.onHost(s); }, part: function (m) { p.asm(m); } }, { id: p.sid }); }).then(function (net) { if (p.dead) { net.close(); return; } p.net = net; p.push(); }, function (er) { p.err = (er && er.message) || 'Không vào được phòng.'; p.render(); });
+    transport().then(function (tp) { p.kind = tp.kind; if (p.waited && !p.host) p.render(); return tp.join(p.pin, { host: function (s) { p.onHost(s); }, part: function (m) { p.asm(m); } }, { id: p.sid, key: p.hk }); }).then(function (net) { if (p.dead) { net.close(); return; } p.net = net; p.push(); }, function (er) { p.err = (er && er.message) || 'Không vào được phòng.'; p.render(); });
   };
   Player.prototype.push = function () {
     if (!this.net) return; var s = { nick: this.nick }, h = this.host; if (this.a.length) s.a = this.a; if (this.d) s.d = this.d;
     if (h && h.k === 'arena' && h.ph === 'run' && h.cv && !(this.content && this.content.v === h.cv)) s.need = h.cv;
+    if (h && h.k === 'discuss') { if (this.ty && this.ty === h.r) s.ty = h.r; if (this.up && this.up.r === h.r) s.up = this.up; if (this.rx && this.rx.r === h.r) s.rx = this.rx; if (h.cv && !(this.dres && this.dres.v === h.cv)) s.need = h.cv; }
     this.net.setState(s); this.keep();
   };
   Player.prototype.onHost = function (s) {
@@ -666,8 +866,11 @@
     /* sang câu hỏi mới mới xoá câu trả lời cũ; tải lại trang giữa chừng thì giữ nguyên phần đã gửi */
     if (s.k === 'discuss' && this.d && this.d.r !== s.r) { this.d = null; this.keep(); }
     if (s.k === 'discuss' && this.draft && this.draft.r !== s.r) { this.draft = null; this.keep(); }
+    if (s.k === 'discuss' && this.dr !== s.r) { this.dr = s.r; if (this.up && this.up.r !== s.r) this.up = null; if (this.rx && this.rx.r !== s.r) this.rx = null; this.ty = 0; this.dres = null; this.acked = false; this.pcKey = ''; }
+    /* kết quả của lớp đã đổi mà máy này chưa nhận đủ: xin phát lại sau một nhịp */
+    if (s.k === 'discuss' && s.cv && !(this.dres && this.dres.v === s.cv) && Date.now() - this.needT > 3000) { var p0 = this; this.needT = Date.now(); clearTimeout(this.needTm); this.needTm = setTimeout(function () { var hs = p0.host; if (!p0.dead && hs && hs.cv && !(p0.dres && p0.dres.v === hs.cv)) p0.push(); }, 1100); }
     if (!s.names) this.renaming = false;
-    var key = [s.k, s.ph, s.qi, s.r, s.lang, s.names, (s.kicked || []).length, s.ans, s.cv, s.type].join('|');
+    var key = [s.k, s.ph, s.qi, s.r, s.lang, s.names, (s.kicked || []).length, s.ans, s.k === 'discuss' ? '' : s.cv, s.type].join('|');
     if (key !== this.key) { this.key = key; this.render(); if (s.k === 'arena' && s.ph === 'reveal') this.cheer(); } else this.paintLive();
   };
   Player.prototype.me = function () { var id = this.net ? this.net.id() : ''; return { id: id, sc: (this.host && this.host.sc && this.host.sc[id]) || null, kicked: !!(this.host && Array.isArray(this.host.kicked) && this.host.kicked.indexOf(id) >= 0) }; };
@@ -695,7 +898,51 @@
     var left = this.qEnd - Date.now(); if (el) el.textContent = Math.max(0, Math.ceil(left / 1000));
     if (left <= 700 && !this.a[s.qi] && $('#fill-form', this.root)) this.fillSend(true);
   };
-  Player.prototype.paintLive = function () { var n = $('#pl-n', this.root); if (n && this.host) n.textContent = this.host.n || 0; };
+  Player.prototype.paintLive = function () { var n = $('#pl-n', this.root); if (n && this.host) n.textContent = this.host.n || 0; this.paintClass(); };
+  /* em đang gõ: báo một lần khi bắt đầu, tự tắt sau 5 giây ngừng gõ (màn chiếu đếm "n em đang viết") */
+  Player.prototype.typing = function () {
+    var p = this, s = this.host; if (!s || s.k !== 'discuss' || s.ph !== 'collect') return;
+    clearTimeout(this.tyT); this.tyT = setTimeout(function () { if (!p.dead && p.ty) { p.ty = 0; p.push(); } }, 5000);
+    if (this.ty !== s.r) { this.ty = s.r; this.push(); }
+  };
+  /* phần "cả lớp" dưới câu trả lời của em: ý đã lên màn chiếu chưa, lớp trả lời tới đâu, kết quả khi thầy cô cho hiện, tán thành, phản ứng.
+     Vẽ riêng trong một khung, không đụng tới ô đang gõ. */
+  Player.prototype.paintClass = function () {
+    var box = $('#pl-class', this.root), s = this.host; if (!box || !s || s.k !== 'discuss') return;
+    var p = this, t = function (k) { return p.t(k); }, me = String(this.net ? this.net.id() : ''), mine = this.d && this.d.r === s.r ? this.d : null;
+    var answered = !!mine && (mine.v !== undefined || (Array.isArray(mine.m) && mine.m.length > 0));
+    var ack = answered && !!me && Array.isArray(s.ack) && s.ack.indexOf(me.slice(0, 8)) >= 0;
+    var got = Math.max(0, parseInt(s.got, 10) || 0), n = Math.max(got, parseInt(s.n, 10) || 0), ty = s.ph === 'collect' ? Math.max(0, parseInt(s.ty, 10) || 0) : 0;
+    var res = s.cv && this.dres && this.dres.v === s.cv ? this.dres.items : null, see = !!res && (s.type !== 'poll' || answered || s.ph === 'closed');
+    var key = [s.r, s.ph, answered, ack, got, n, ty, see ? s.cv : '', s.wall, JSON.stringify(this.up || 0), s.lang, s.type].join('|'); if (key === this.pcKey) return; this.pcKey = key;
+    var h = '';
+    if (answered) h += '<p class="pl-ack' + (ack ? ' on' : '') + '" id="pl-ack">' + (ack ? '<span class="pl-tick" aria-hidden="true">✓</span>' + esc(t('onScreen')) : esc(t('sending')) + '<span class="dots"><i></i><i></i><i></i></span>') + '</p>';
+    h += '<div class="pl-meter"><div class="pl-bar" aria-hidden="true"><i style="width:' + (n ? Math.round(got / n * 100) : 0) + '%"></i></div><p class="muted small"><b>' + got + '</b>/' + n + ' ' + esc(t('classGot')) + (ty ? ' · ' + ty + ' ' + esc(t('typingN')) : '') + '</p></div>';
+    if (see) h += '<section class="pl-res" aria-label="' + esc(t('classRes')) + '"><h2 class="pl-res-h">' + esc(t('classRes')) + '</h2>' + this.resHTML(s, res, mine, me, t) + '</section>';
+    else if (s.type === 'passage' && s.wall) h += '<p class="muted small">' + esc(t('psgShown')) + '</p>';
+    h += '<div class="pl-rx" role="group" aria-label="' + esc(t('react')) + '"><p class="muted small">' + esc(t('react')) + '</p><div class="pl-rx-row">' + [0, 1, 2].map(function (i) { return '<button type="button" class="pl-rxb r' + i + '" data-rx="' + i + '"><i aria-hidden="true">' + RXG[i] + '</i> ' + esc(t('rx' + i)) + '</button>'; }).join('') + '</div></div>';
+    box.innerHTML = h;
+    if (ack && !this.acked) { this.acked = true; buzz(); }
+  };
+  Player.prototype.resHTML = function (s, items, mine, me, t) {
+    var p = this, first = items[0];
+    if (!Array.isArray(first) || first[0] === 'e') return '<p class="muted small">' + esc(t('noIdeas')) + '</p>';
+    if (first[0] === 'p') {
+      var opts = Array.isArray(s.options) ? s.options.slice(0, 6) : [], c = opts.map(function (_, i) { return Math.max(0, parseInt(first[i + 1], 10) || 0); }), total = c.reduce(function (a, b) { return a + b; }, 0), top = Math.max.apply(null, c.concat([0]));
+      return '<ul class="pl-poll">' + opts.map(function (o, i) { var pct = total ? Math.round(c[i] / total * 100) : 0; return '<li class="' + (total && c[i] === top ? 'lead' : '') + (mine && mine.v === i ? ' me' : '') + '"><span class="pp-t">' + esc(clean(o, 80)) + '</span><span class="pp-bar"><i style="width:' + pct + '%"></i></span><span class="pp-n">' + c[i] + ' · ' + pct + '%</span></li>'; }).join('') + '</ul>';
+    }
+    if (first[0] === 'w') {
+      var max = 1; items.forEach(function (x) { var k = parseInt(x[2], 10) || 0; if (k > max) max = k; });
+      return '<p class="pl-cloud">' + items.filter(function (x) { return Array.isArray(x) && x[0] === 'w'; }).slice(0, 30).map(function (x) { var k = Math.max(1, parseInt(x[2], 10) || 1), lvl = max > 1 ? 1 + Math.round(2 * (k - 1) / (max - 1)) : 1; return '<span class="pc s' + lvl + '">' + esc(clean(x[1], 24)) + (k > 1 ? '<sup>' + k + '</sup>' : '') + '</span>'; }).join(' ') + '</p>';
+    }
+    var own = {}, i; for (i = 0; i < 3; i++) own[EOT.hash(me + ':' + i)] = 1;
+    var picked = this.up && this.up.r === s.r ? this.up.k : [], left = UPMAX - picked.length;
+    return '<ul class="pl-notes">' + items.filter(function (x) { return Array.isArray(x) && x[0] === 'n'; }).slice(0, 40).map(function (x) {
+      var k = String(x[1]), v = Math.max(0, parseInt(x[3], 10) || 0), on = picked.indexOf(k) >= 0, nick = clean(x[4], 16);
+      return '<li class="' + (own[k] ? 'own' : '') + '"><p>' + esc(clean(x[2], 140)) + '</p><div class="pn-foot">' + (nick ? '<span class="pn-by">' + esc(nick) + '</span>' : '') +
+        (own[k] ? '<span class="pn-own">' + esc(t('yours')) + (v ? ' · ★ ' + v : '') + '</span>' : '<button type="button" class="pn-up' + (on ? ' on' : '') + '" data-up="' + esc(k) + '" aria-pressed="' + on + '"' + (!on && left <= 0 ? ' disabled' : '') + '><i aria-hidden="true">★</i> ' + esc(t(on ? 'agreed' : 'agree')) + (v ? ' · ' + v : '') + '</button>') + '</div></li>';
+    }).join('') + '</ul><p class="muted small">' + esc(t('agreeLeft').replace('{n}', Math.max(0, left))) + '</p>';
+  };
   Player.prototype.inRoom = function () { var s = this.host; return !!(this.pin && s && s.ph !== 'ended' && !this.me().kicked); };
   Player.prototype.canRename = function () { var s = this.host; return !!(s && s.names && s.ph !== 'ended'); };
   Player.prototype.frame = function (inner, pose) {
@@ -764,6 +1011,11 @@
     if (fin && sc2 && sc2[1] <= 3) EOT.confetti(40);
   };
   Player.prototype.renderDiscuss = function (s, t) {
+    this.renderDiscussMain(s, t); if (s.ph === 'setup') return;
+    var body = $('.phone-body', this.root); if (!body) return;
+    var box = document.createElement('div'); box.className = 'pl-class'; box.id = 'pl-class'; body.appendChild(box); this.pcKey = ''; this.paintClass();
+  };
+  Player.prototype.renderDiscussMain = function (s, t) {
     var mine = this.d && this.d.r === s.r ? this.d : null, prompt = '<div class="pq-text">' + esc(clean(s.prompt, 240)) + '</div>';
     if (s.ph === 'setup') { this.frame('<h1>' + esc(t('youAre')) + ' <span class="hl">' + esc(this.nick) + '</span></h1>' + (s.names && !this.renaming ? this.nameForm(t) : '') + '<p class="phone-wait">' + esc(t('waiting')) + '<span class="dots"><i></i><i></i><i></i></span></p><p class="muted small"><span id="pl-n">' + (s.n || 0) + '</span> ' + esc(t('players')) + '</p>', 'wave'); return; }
     if (s.type === 'poll') {
@@ -798,14 +1050,25 @@
       if (at < n) { this.a[at] = [+b.dataset.pick, 0]; this.push(); this.render(); }
     }
     else if (b.dataset.pick !== undefined && s && s.ph === 'question' && !this.a[s.qi]) { this.a[s.qi] = [+b.dataset.pick, Math.max(0, Date.now() - (this.shownAt || Date.now()))]; for (var i = 0; i < this.a.length; i++) if (this.a[i] === undefined) this.a[i] = null; this.push(); this.render(); }
+    else if (b.dataset.up !== undefined && s && s.k === 'discuss') {
+      /* tán thành ý của bạn: tối đa UPMAX ý mỗi câu hỏi, chạm lần nữa để rút lại */
+      var ks = this.up && this.up.r === s.r ? this.up.k.slice() : [], at2 = ks.indexOf(b.dataset.up);
+      if (at2 >= 0) ks.splice(at2, 1); else if (ks.length < UPMAX) ks.push(b.dataset.up); else return;
+      this.up = { r: s.r, k: ks }; this.push(); this.pcKey = ''; this.paintClass(); buzz();
+    }
+    else if (b.dataset.rx !== undefined && s && s.k === 'discuss' && (s.ph === 'collect' || s.ph === 'closed')) {
+      /* phản ứng lên màn chiếu: mỗi 1,2 giây một lần, tối đa RXMAX lần mỗi câu hỏi */
+      var now = Date.now(), cur = this.rx && this.rx.r === s.r ? this.rx.n : 0; if (now - this.rxAt < 1200 || cur >= RXMAX) return;
+      this.rxAt = now; this.rx = { r: s.r, t: +b.dataset.rx, n: cur + 1 }; this.push(); kick(b, 'sent'); buzz();
+    }
     else if (b.dataset.vote !== undefined && s && s.ph === 'collect') { if (this.d && this.d.r === s.r && this.d.v === +b.dataset.vote) return; this.d = { r: s.r, v: +b.dataset.vote }; this.push(); this.render(); buzz(); EOT.sticker(this.t('voted')); }
   };
   Player.prototype.submit = function (e) {
     var id = e.target.id, s = this.host;
-    if (id === 'join-form') { var v = ($('#join-pin', this.root).value || '').replace(/\D/g, ''); if (v.length !== 6) { $('#join-msg', this.root).textContent = this.t('pin6'); return; } this._typed = clean($('#join-name', this.root).value, 16); this.pin = v; this.connect(); }
+    if (id === 'join-form') { var v = ($('#join-pin', this.root).value || '').replace(/\D/g, ''); if (v.length !== 6) { $('#join-msg', this.root).textContent = this.t('pin6'); return; } this._typed = clean($('#join-name', this.root).value, 16); this.pin = v; this.hk = ''; this.connect(); }   /* gõ mã bằng tay: không có khoá phòng */
     else if (id === 'name-form') { var n = clean($('#pl-name', this.root).value, 16); if (n && this.canRename()) { this.mine = n; this.nick = n; this.renaming = false; this.push(); this.render(); buzz(); } }
     else if (id === 'fill-form') this.fillSend(false);
-    else if (id === 'idea-form' && s && s.ph === 'collect') { var text = clean($('#pl-text', this.root).value, this.dmax || 140); if (!text) return; if (this.dwords && wordsOf(text) > this.dwords) { this.paintLeft(text); return; } var m = this.d && this.d.r === s.r && Array.isArray(this.d.m) ? this.d.m.slice() : []; if (m.length >= (this.dcap || 3)) return; m.push(text); this.d = { r: s.r, m: m }; this.draft = null; clearTimeout(this.dt); this.push(); this.render(); buzz(); EOT.sticker(this.t('sent')); }
+    else if (id === 'idea-form' && s && s.ph === 'collect') { var text = clean($('#pl-text', this.root).value, this.dmax || 140); if (!text) return; if (this.dwords && wordsOf(text) > this.dwords) { this.paintLeft(text); return; } var m = this.d && this.d.r === s.r && Array.isArray(this.d.m) ? this.d.m.slice() : []; if (m.length >= (this.dcap || 3)) return; m.push(text); this.d = { r: s.r, m: m }; this.draft = null; clearTimeout(this.dt); clearTimeout(this.tyT); this.ty = 0; this.acked = false; this.push(); this.render(); buzz(); EOT.sticker(this.t('sent')); }
   };
 
   EOT.ArenaHost = ArenaHost; EOT.DiscussHost = DiscussHost; EOT.LivePlayer = Player;

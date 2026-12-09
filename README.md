@@ -10,6 +10,7 @@ Trạng thái: **bản dùng thử**. Thư viện là bản nháp, chờ Bộ ph
 - Thẻ ghi nhớ (lật thẻ, học, gõ đáp án) cho mọi bộ đề; mặt sau thẻ có thể kèm định nghĩa và câu ví dụ tiếng Anh.
 - Bài kiểm tra tự làm, hai cách: Luyện tập (báo đúng sai ngay) và Kiểm tra (đi lại giữa các câu, đổi đáp án, đánh dấu, tính giờ, nộp bài rồi xem lại đáp án và giải thích).
 - Đấu trường và Thảo luận bằng điện thoại qua máy chủ chuyển tin (xem phần Cấu hình). Học sinh quét mã QR, bấm link, hoặc mở trang rồi bấm "Vào phòng" và nhập mã 6 số.
+- Thảo luận, khi cả lớp tương tác cùng lúc: "đèn lớp" trên màn chiếu (mỗi em một đèn không tên, nhấp nháy khi đang viết, sáng khi đã gửi), tên bật lên khi một em vào phòng, mừng khi cả lớp đã trả lời. Điện thoại báo "ý của em đã lên màn chiếu", cho xem kết quả của lớp sau khi thầy cô bấm hiện, tán thành ý của bạn (tối đa 3 ý mỗi câu hỏi) và gửi ba nhãn phản ứng (Hay, Đồng ý, Em chưa rõ). Âm báo tắt theo mặc định, chỉ bật được trên màn giáo viên.
 - Lộ trình đánh số, thư viện có ô tìm và sắp xếp:
   - Lớp 6–9 theo Chương trình GDPT 2018: 27 bộ.
   - Collocation B2 theo 20 chủ đề, dùng cho IELTS: 200 cụm từ, 44 bộ.
@@ -42,6 +43,12 @@ relay: { type: 'supabase', url: 'https://<mã dự án>.supabase.co', key: '<kho
 ```
 
 Chỉ dùng khoá công khai (publishable). Không đặt khoá secret hay service_role vào repo này.
+
+Thư viện kết nối (`@supabase/supabase-js` 2.120.0) nằm trong `js/vendor/`, không tải từ CDN lúc mở phòng; xem `js/vendor/README.md` khi cần đổi phiên bản.
+
+Chữ ký phòng: mỗi phòng mở trên máy chủ chuyển tin có một cặp khoá ECDSA P-256 tạo ngay trên máy giáo viên. Mọi tin phát xuống đều được ký; khoá công khai nằm trong mã QR và link vào phòng (`#join-<mã>.<khoá>`). Điện thoại vào bằng mã QR hoặc link bỏ qua tin không có chữ ký đúng và tin cũ phát lại. Hai giới hạn: em tự gõ mã 6 số thì không có khoá nên không được bảo vệ; chữ ký không che nội dung, kênh gửi lên vẫn là kênh công khai với ai biết mã phòng.
+
+Sức chứa: gói miễn phí của Supabase có trần số kết nối cùng lúc. Khi chạm trần, màn giáo viên và điện thoại hiện "Phòng đang đầy" thay cho lỗi mạng chung chung.
 
 ## Dữ liệu
 
