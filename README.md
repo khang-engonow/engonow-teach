@@ -10,6 +10,7 @@ Trạng thái: **bản dùng thử**. Thư viện là bản nháp, chờ Bộ ph
 - Thẻ ghi nhớ (lật thẻ, học, gõ đáp án) cho mọi bộ đề; mặt sau thẻ có thể kèm định nghĩa và câu ví dụ tiếng Anh.
 - Bài kiểm tra tự làm, hai cách: Luyện tập (báo đúng sai ngay) và Kiểm tra (đi lại giữa các câu, đổi đáp án, đánh dấu, tính giờ, nộp bài rồi xem lại đáp án và giải thích).
 - Đấu trường và Thảo luận bằng điện thoại qua máy chủ chuyển tin (xem phần Cấu hình). Học sinh quét mã QR, bấm link, hoặc mở trang rồi bấm "Vào phòng" và nhập mã 6 số.
+- Đấu trường có **mục tiêu chung của lớp** ("Lớp cùng thắng"): giáo viên chọn mốc 60, 70 hoặc 80% câu đúng của cả lớp (mặc định 70%). Thanh tiến độ hiện sau mỗi câu; bảng xếp hạng top 10 chỉ hiện ở giữa trận và cuối trận; cuối trận có mục "Tiến bộ nhất". Em đang nối mạng mà không trả lời tính là chưa đúng; em rớt mạng không tính vào câu đó.
 - Thảo luận, khi cả lớp tương tác cùng lúc: "đèn lớp" trên màn chiếu (mỗi em một đèn không tên, nhấp nháy khi đang viết, sáng khi đã gửi), tên bật lên khi một em vào phòng, mừng khi cả lớp đã trả lời. Điện thoại báo "ý của em đã lên màn chiếu", cho xem kết quả của lớp sau khi thầy cô bấm hiện, tán thành ý của bạn (tối đa 3 ý mỗi câu hỏi) và gửi ba nhãn phản ứng (Hay, Đồng ý, Em chưa rõ). Âm báo tắt theo mặc định, chỉ bật được trên màn giáo viên.
 - Lộ trình đánh số, thư viện có ô tìm và sắp xếp:
   - Lớp 6–9 theo Chương trình GDPT 2018: 27 bộ.
@@ -57,7 +58,7 @@ Sức chứa: gói miễn phí của Supabase có trần số kết nối cùng 
 - Vàng `#C9A24B`: chỉ cho thành tích (sao, huy hiệu, pháo giấy).
 - Đúng và sai luôn kèm chữ hoặc hình, không chỉ báo bằng màu.
 
-Kiểu của thẻ bộ đề, nút "Xem thêm" và menu trên điện thoại nằm trong `css/ux.css`.
+Kiểu của thẻ bộ đề, nút "Xem thêm" và menu trên điện thoại nằm trong `css/ux.css`. Kiểu của mục tiêu lớp và bảng top 10 nằm trong `css/goal.css`.
 
 ## Dữ liệu
 

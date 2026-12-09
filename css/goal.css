@@ -1,0 +1,65 @@
+/* Mục tiêu chung của lớp và top 10 trong Đấu trường (đợt 2a, 09/12/2026).
+   Quy tắc màu: thanh và số dùng garnet và mực; vàng chỉ xuất hiện khi lớp đạt mốc hoặc một em được ghi nhận tiến bộ. */
+
+/* ── màn giáo viên ── */
+.goal { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+.goal-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 18px; }
+.goal-h { font: 700 1.1rem/1.2 var(--display); }
+.goal-v { font-weight: 600; color: var(--muted); }
+.goal-v strong { font: 700 1.6rem/1 var(--display); color: var(--garnet); font-variant-numeric: tabular-nums; }
+.goal-c { font-variant-numeric: tabular-nums; }
+.goal-track { position: relative; height: 18px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); }
+.goal-track i { display: block; height: 100%; max-width: 100%; border-radius: 999px; background: var(--garnet); animation: grow .7s cubic-bezier(.2, .9, .3, 1) both; }
+.goal-mark { position: absolute; top: -7px; bottom: -7px; width: 0; border-left: 3px solid var(--ink); }
+.goal-msg { margin: 0; font-weight: 700; }
+.goal.miss .goal-msg { color: var(--muted); }
+.goal.won { background: var(--cream); box-shadow: 5px 5px 0 var(--gold); }
+.goal.won .goal-msg { font: 700 1.35rem/1.2 var(--display); }
+.goal-star { color: var(--gold); }
+
+/* trên màn đáp án, thanh nằm gọn một hàng để không đẩy nút ra khỏi màn chiếu */
+.aq .goal { flex-direction: row; align-items: center; gap: 16px; padding: 8px 14px; }
+.aq .goal-top { flex: 0 0 auto; flex-wrap: nowrap; gap: 16px; }
+.aq .goal-track { flex: 1 1 auto; min-width: 80px; }
+
+/* bảng giữa trận: từ 6 em trở lên thì chia hai cột để 10 em vừa một màn chiếu */
+.lb-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 8px 16px; }
+.lb-two li { grid-template-columns: 2em minmax(0, 1fr) auto; padding: 8px 12px; font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.lb-two .lb-bar { display: none; }
+
+/* màn chung cuộc: mục tiêu của lớp nằm một hàng trên cùng, trải hết hai cột; hạng 4 đến 10 chia hai cột để cả màn vừa máy chiếu */
+.afinal > .goal { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center; gap: 6px 20px; padding: 10px 16px; }
+.afinal > .goal .goal-top { gap: 4px 20px; }
+.afinal .lb-rest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; }
+.afinal .lb-rest li { grid-template-columns: 1.6em minmax(0, 1fr) auto; }
+.afinal .lb-rest li:first-child { background: var(--paper); box-shadow: none; }
+/* lớp đông thì cột trái dài hơn màn chiếu: hàng nút luôn nằm trong tầm mắt */
+.afinal-acts { position: sticky; bottom: 0; z-index: 2; padding: 10px 0 8px; background: var(--paper); border-top: 2px solid var(--line); }
+
+/* tiến bộ nhất */
+.lb-up { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; padding: 8px 14px; border: 2px dashed var(--ink); border-radius: 14px; }
+.lb-up-h { margin: 0; font: 700 1.05rem/1.2 var(--display); }
+.lb-up-h span { color: var(--gold); }
+.lb-up ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.lb-up li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.lb-up-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ── điện thoại ── */
+.pl-goal { margin: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); font-weight: 600; text-align: left; }
+.pl-goal b { color: var(--garnet); font-variant-numeric: tabular-nums; }
+.pl-goal > strong { font: 700 1.1rem/1.2 var(--display); }
+.pl-goal.won { background: var(--cream); box-shadow: 4px 4px 0 var(--gold); }
+.pl-goal.won > strong span { color: var(--gold); }
+.pl-goal-track { position: relative; display: block; height: 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); }
+.pl-goal-track i { display: block; height: 100%; max-width: 100%; border-radius: 999px; background: var(--garnet); }
+.pl-goal-track b { position: absolute; top: -5px; bottom: -5px; width: 0; border-left: 3px solid var(--ink); }
+.pl-up { margin: 0; padding: 8px 12px; border: 2px dashed var(--ink); border-radius: 12px; font-weight: 700; text-align: left; }
+.pl-up span { color: var(--gold); }
+
+@media (max-width: 760px) {
+  .aq .goal { flex-direction: column; align-items: stretch; gap: 8px; }
+  .aq .goal-top { flex-wrap: wrap; }
+  .lb-two { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .afinal > .goal { grid-template-columns: minmax(0, 1fr); }
+  .afinal .lb-rest { grid-template-columns: minmax(0, 1fr); }
+}
