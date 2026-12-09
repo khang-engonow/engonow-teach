@@ -301,7 +301,7 @@
     if (!this.fixing) {
       this.firstScore = { sc: sc, n: n, ms: this.ms }; this.filter = 'all';
       this.sheet = this.qs.map(function (q, i) { return { q: q, mine: qDone(q, x.ans[i]) ? x.ans[i] : (q.fill ? [] : -1), flag: !!x.flag[i] }; });
-      EOT.track('exam_finish', { n: n, p: Math.round(sc / n * 10), m: this.run });
+      EOT.track('exam_finish', { n: n, m: this.run });   /* không gửi điểm: trang Dữ liệu cam kết kết quả bài kiểm tra chỉ nằm trên máy người học */
     }
     Array.prototype.forEach.call(document.querySelectorAll('.stk'), function (el) { if (el.parentNode) el.parentNode.removeChild(el); });   /* nhãn khen của câu cuối không che màn kết quả */
     this.render(); if (!this.fixing && sc / n >= .8) EOT.confetti(sc === n ? 70 : 40);

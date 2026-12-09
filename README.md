@@ -64,6 +64,13 @@ Kiểu của thẻ bộ đề, nút "Xem thêm" và menu trên điện thoại n
 
 Trang không yêu cầu đăng nhập và không thu dữ liệu học sinh. Bộ đề giáo viên tự soạn và tiến độ học lưu trong trình duyệt trên máy của người dùng.
 
+Từ 09/12/2026 trang gửi hai loại tin tới một địa chỉ `/exec` của Google Apps Script (`logEndpoint`, `leadEndpoint` trong `js/config.js`), ghi vào bảng tính "Engonow Teach · Lượt dùng và email" trong tài khoản engonow@gmail.com:
+
+- **Lượt dùng ẩn danh:** tên sự kiện, số tuần và vài con số (loại trò chơi, số đội, số câu, số máy đang chơi, chế độ). Không có tên, email, mã máy, nội dung bộ đề, câu trả lời hay điểm.
+- **Email đăng ký nhận bộ đề mới:** chỉ khi giáo viên tự điền và đánh dấu đồng ý; kèm môn, câu đồng ý và thời điểm.
+
+Để hai địa chỉ rỗng thì trang không gửi gì. Trang `#privacy` phải luôn khớp với những gì trang thật sự gửi; bộ kiểm `test_log.py` giữ điều này.
+
 ## Bản quyền
 
 © 2026 Công ty TNHH Đầu tư Giáo dục Quốc tế EngoNow. Bảo lưu mọi quyền. Tên ENGONOW, logo và linh vật NOVA là tài sản của Engonow; nội dung thư viện không được dùng lại cho mục đích thương mại khi chưa có văn bản đồng ý.
