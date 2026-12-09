@@ -1,0 +1,29 @@
+/* Engonow Teach — ba sửa trải nghiệm (09/12/2026): thẻ bộ đề một nút chính, danh sách 12 bộ mỗi lần, nút Menu trên điện thoại. */
+
+/* ── thẻ bộ đề: nút chính và nút thả xuống "Thêm" ── */
+.set { position: relative; }
+.set .set-actions { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 10px; margin-top: auto; padding-top: 12px; }
+.set .set-actions > .btn-primary { flex: 1 1 auto; min-height: 44px; }
+.set-dd { flex: none; }
+.set-dd > .dd-btn { min-width: 0; min-height: 44px; font-weight: 700; }
+.set-dd > .dd-menu { left: auto; right: 0; min-width: 232px; }
+.dd-opt.dd-danger strong { color: var(--garnet-deep); }
+/* thẻ đang mở nút thả xuống phải nằm trên các thẻ sau nó */
+.set:focus-within { z-index: 5; }
+.set:has(.dd[open]) { z-index: 6; transform: none; }
+
+/* ── xem thêm ── */
+.more-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; padding-top: 16px; border-top: 2px dashed var(--line); }
+
+/* ── điện thoại: nút Menu ── */
+.nav-toggle { display: none; }
+@media (max-width: 760px) {
+  .head-in { flex-wrap: wrap; gap: 8px 10px; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; order: 3; min-height: 40px; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); box-shadow: 2px 2px 0 var(--sh); font: 700 .95rem/1 var(--body); color: var(--ink); cursor: pointer; }
+  .nav-toggle:focus-visible { outline: 3px solid var(--garnet); outline-offset: 2px; }
+  .nav { order: 2; margin-left: auto; }
+  .nav a:not(.nav-join) { display: none; }
+  .site-head.nav-open .nav { order: 4; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 2px; margin-left: 0; padding-top: 8px; border-top: 2px dashed var(--line); }
+  .site-head.nav-open .nav a:not(.nav-join) { display: block; padding: 12px 10px; font-size: 1rem; }
+  .site-head.nav-open .nav a.nav-join { align-self: flex-start; margin-bottom: 4px; }
+}

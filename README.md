@@ -50,6 +50,15 @@ Chữ ký phòng: mỗi phòng mở trên máy chủ chuyển tin có một cặ
 
 Sức chứa: gói miễn phí của Supabase có trần số kết nối cùng lúc. Khi chạm trần, màn giáo viên và điện thoại hiện "Phòng đang đầy" thay cho lỗi mạng chung chung.
 
+## Quy tắc màu
+
+- Garnet `#BA3638`, garnet đậm `#8E2728`, màu mực `#1F2937`, kem `#FFF7F2`, xám `#6C757D`: mọi thứ còn lại, kể cả thanh bình chọn và bốn ô đáp án.
+- Xanh `#2D6FE0`: chỉ ở NOVA.
+- Vàng `#C9A24B`: chỉ cho thành tích (sao, huy hiệu, pháo giấy).
+- Đúng và sai luôn kèm chữ hoặc hình, không chỉ báo bằng màu.
+
+Kiểu của thẻ bộ đề, nút "Xem thêm" và menu trên điện thoại nằm trong `css/ux.css`.
+
 ## Dữ liệu
 
 Trang không yêu cầu đăng nhập và không thu dữ liệu học sinh. Bộ đề giáo viên tự soạn và tiến độ học lưu trong trình duyệt trên máy của người dùng.

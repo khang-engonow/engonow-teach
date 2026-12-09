@@ -54,7 +54,7 @@ h1 mark, .hl { white-space: nowrap; color: inherit; background: linear-gradient(
 .hero-demo { position: relative; box-shadow: 6px 6px 0 var(--sh); }
 .live-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .live-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; box-shadow: 6px 6px 0 var(--garnet); align-items: flex-start; }
-.live-card.alt { box-shadow: 6px 6px 0 var(--blue); }
+.live-card.alt { box-shadow: 6px 6px 0 var(--ink); }
 .live-card h3 { font-size: 1.35rem; }
 .live-card .btn { margin-top: auto; }
 .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -116,7 +116,7 @@ h1 mark, .hl { white-space: nowrap; color: inherit; background: linear-gradient(
 .team { border: 2px solid var(--ink); background: var(--paper); box-shadow: 3px 3px 0 var(--sh); }
 .team.on { background: var(--cream); box-shadow: 3px 3px 0 var(--garnet); transform: translate(-1px, -2px) rotate(-1deg); border-color: var(--ink); }
 .chip { border: 2px solid var(--ink); }
-.chip-3 { border-color: var(--ink); } .chip-5 { border-color: var(--ink); background: var(--blue); color: #fff; }
+.chip-3 { border-color: var(--ink); } .chip-5 { border-color: var(--ink); background: var(--garnet-deep); color: #fff; }
 .pcard-back { border: 2.5px solid var(--ink); box-shadow: inset 0 0 0 5px var(--garnet), inset 0 0 0 7px rgba(255, 255, 255, .5); }
 .pcard-front { border: 2.5px solid var(--ink); box-shadow: inset 0 0 0 4px var(--cream); }
 .pcard { filter: drop-shadow(4px 4px 0 var(--sh)); transition: transform .12s ease; }
@@ -165,7 +165,7 @@ button.bcell:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow:
 .aopt:nth-child(2) { animation-delay: .05s; } .aopt:nth-child(3) { animation-delay: .1s; } .aopt:nth-child(4) { animation-delay: .15s; }
 button.aopt { cursor: pointer; width: 100%; }
 button.aopt:active:not([disabled]) { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--sh); }
-.aopt.c0 { background: var(--garnet); } .aopt.c1 { background: var(--ink); } .aopt.c2 { background: var(--gold); color: var(--ink); } .aopt.c3 { background: var(--blue); }
+.aopt.c0 { background: var(--garnet); } .aopt.c1 { background: var(--ink); } .aopt.c2 { background: var(--cream); color: var(--ink); } .aopt.c3 { background: var(--muted); }
 .aopt-s { font-size: 1.1em; opacity: .9; } .aopt-l { font: 700 1em/1 var(--display); background: rgba(255, 255, 255, .22); border-radius: 8px; padding: 5px 9px; }
 .aopt.c2 .aopt-l { background: rgba(31, 41, 55, .14); }
 .aopt-t { flex: 1; min-width: 0; overflow-wrap: anywhere; } .aopt .katex { color: inherit; }
@@ -227,7 +227,7 @@ button.aopt:active:not([disabled]) { transform: translate(3px, 3px); box-shadow:
 .poll { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .poll li { display: grid; grid-template-columns: minmax(8em, 1.1fr) minmax(0, 1.6fr) 7.5em; gap: 12px; align-items: center; font-size: clamp(1rem, 1.8vw, 1.5rem); }
 .poll-t { font-weight: 700; overflow-wrap: anywhere; } .poll-bar { height: 30px; border: 2.5px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--paper); box-shadow: 3px 3px 0 var(--sh); }
-.poll-bar i { display: block; height: 100%; background: var(--garnet); transition: width .5s cubic-bezier(.2, .9, .3, 1); } .poll li:nth-child(2n) .poll-bar i { background: var(--blue); } .poll li:nth-child(3n) .poll-bar i { background: var(--gold); }
+.poll-bar i { display: block; height: 100%; background: var(--garnet); transition: width .5s cubic-bezier(.2, .9, .3, 1); } .poll li:nth-child(3n+2) .poll-bar i { background: var(--garnet-deep); } .poll li:nth-child(3n) .poll-bar i { background: var(--ink); }   /* dữ liệu: garnet, garnet đậm, màu mực */
 .poll-n { font: 700 1em/1 var(--display); font-variant-numeric: tabular-nums; text-align: right; }
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; padding: 6px; }
 .note { position: relative; padding: 14px 14px 34px; background: var(--cream); transform: rotate(var(--r, 0deg)); font-size: clamp(1rem, 1.5vw, 1.3rem); font-weight: 500; overflow-wrap: anywhere; animation: pop .35s cubic-bezier(.2, 1.5, .4, 1) both; }

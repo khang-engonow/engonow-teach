@@ -4,7 +4,7 @@
   var EOT = window.EOT, esc = EOT.esc, rich = EOT.rich, $ = EOT.$, $$ = EOT.$$, GAMES = EOT.GAMES, SUBJECTS = EOT.SUBJECTS;
   var LIB = window.EOT_LIBRARY || [], TRACKS = window.EOT_TRACKS || [];
   var ROUTES = ['home', 'library', 'mysets', 'editor', 'play', 'wheel', 'arena', 'discuss', 'join', 'about', 'privacy', 'study', 'exam', 'assign', 'path'];
-  var state = { route: '', playSet: null, liveSet: null, studySet: null, examSet: null, assignSet: null, back: 'library', joinPin: '', session: null, from: '', filter: { subject: 'all', grade: 'all', game: 'all', track: 'all', q: '', sort: 'path', ptrack: 'col' }, edit: null, demo: null };
+  var state = { route: '', playSet: null, liveSet: null, studySet: null, examSet: null, assignSet: null, back: 'library', joinPin: '', session: null, from: '', filter: { subject: 'all', grade: 'all', game: 'all', track: 'all', q: '', sort: 'path', ptrack: 'col' }, edit: null, demo: null, shown: { lib: 12, pick: 12 } };   /* shown: số thẻ bộ đề đang hiện ở Thư viện và ở trang chọn bộ đề của Đấu trường */
   var view;
 
   function toast(msg, kind) {
@@ -50,8 +50,9 @@
   function paintLib() {
     var box = $('#lib-list'), cnt = $('#lib-count'); if (!box) return;
     var list = libList(), q = (state.filter.q || '').trim();
-    if (cnt) cnt.textContent = 'Đang hiện ' + list.length + ' trong ' + LIB.length + ' bộ đề' + (q ? ' có "' + q + '".' : '.');
-    box.innerHTML = list.length ? '<div class="sets">' + list.map(function (s) { return setCard(s, false); }).join('') + '</div>'
+    var n = Math.min(list.length, state.shown.lib);
+    if (cnt) cnt.textContent = (q ? 'Có ' + list.length + ' trong ' + LIB.length + ' bộ đề có "' + q + '"' : (list.length === LIB.length ? 'Thư viện có ' + LIB.length + ' bộ đề' : 'Có ' + list.length + ' trong ' + LIB.length + ' bộ đề khớp bộ lọc')) + (n < list.length ? ', đang hiện ' + n + '.' : '.');
+    box.innerHTML = list.length ? '<div class="sets">' + list.slice(0, n).map(function (s) { return setCard(s, false); }).join('') + '</div>' + moreRow('lib', n, list.length)
       : '<p class="empty">Chưa có bộ đề nào khớp. Thầy cô thử từ khác, đổi bộ lọc, hoặc <a href="#editor">tự soạn một bộ</a>.</p>';
   }
   function actBtns(s) {
@@ -171,7 +172,7 @@
     book: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-11-4-17-2v27c6-2 12-2 17 2 5-4 11-4 17-2V10c-6-2-12-2-17 2z"/><path d="M24 12v27"/></svg>'
   };
   function heroDiagram() {
-    var INK = '#1F2937', COL = ['#BA3638', '#1F2937', '#C9A24B', '#2D6FE0'], OPTS = ['go', 'going', 'goes', 'went'], POS = [[46, 118], [268, 118], [46, 176], [268, 176]];
+    var INK = '#1F2937', COL = ['#BA3638', '#1F2937', '#FFF7F2', '#6C757D'], OPTS = ['go', 'going', 'goes', 'went'], POS = [[46, 118], [268, 118], [46, 176], [268, 176]];
     var tiles = OPTS.map(function (o, i) {
       var x = POS[i][0], y = POS[i][1];
       return '<g class="hd-tile' + (i === 2 ? ' hd-key' : ' hd-other') + '"><rect x="' + x + '" y="' + y + '" width="206" height="46" rx="11" fill="' + COL[i] + '" stroke="' + INK + '" stroke-width="3"/>' +
@@ -269,18 +270,26 @@
     return '<div class="field"><span class="label" id="lb-f-' + name + '">' + label + '</span><div class="seg" role="group" aria-labelledby="lb-f-' + name + '">' + opts.map(function (o) {
       return '<button type="button" class="seg-b' + (String(cur) === String(o[0]) ? ' on' : '') + '" data-filter="' + name + '" data-val="' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
   }
-  function setCard(s, mine) {
+  /* hiện 12 bộ mỗi lần (09/12/2026): trang 122 thẻ dài khoảng 50 màn hình điện thoại */
+  /* đổi bộ lọc hay từ tìm thì về lại 12 bộ đầu; đã bấm "Hiện tất cả" thì giữ nguyên lựa chọn đó trong lần mở trang này */
+  function resetShown() { if (state.shown.lib < 1e4) state.shown.lib = 12; }
+  function moreRow(key, n, total) {
+    if (n >= total) return '';
+    return '<div class="more-row"><button type="button" class="btn btn-line" data-more="' + key + '">Xem thêm ' + Math.min(12, total - n) + ' bộ</button>' +
+      '<button type="button" class="btn btn-quiet" data-more="' + key + '" data-all="1" id="' + key + '-all">Hiện tất cả ' + total + ' bộ</button><span class="muted small">Đang hiện ' + n + '/' + total + '</span></div>';
+  }
+  /* thẻ bộ đề (09/12/2026): một nút chính, các cách dùng còn lại nằm trong nút thả xuống "Thêm".
+     lead = 'arena' ở trang chọn bộ đề của Đấu trường: nút chính là "Mở đấu trường". */
+  function setCard(s, mine, lead) {
+    var id = esc(s.id), arena = EOT.canArena(s), top = lead === 'arena' && arena ? ['arena', 'Mở đấu trường'] : ['play', 'Chơi'];
+    function it(act, name, note, cls) { return '<button type="button" class="dd-opt' + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-id="' + id + '"><strong>' + name + '</strong>' + (note ? '<small>' + note + '</small>' : '') + '</button>'; }
+    var items = (top[0] === 'arena' ? it('play', 'Chơi trên màn chiếu', 'Cả lớp chơi theo đội') : (arena ? it('arena', 'Đấu trường', 'Học sinh trả lời bằng điện thoại') : '')) +
+      (s.nocopy ? '' : it('study', 'Thẻ ghi nhớ', 'Lật thẻ, tự ôn')) + (arena ? it('exam', 'Kiểm tra', 'Bài tự làm, có chấm điểm') : '') + it('assign', 'Giao bài', 'Link và mã QR cho học sinh') +
+      (mine ? it('edit', 'Sửa') + it('code', 'Sao chép mã', 'Gửi cho đồng nghiệp') + (EOT.CONFIG.env === 'web' ? it('link', 'Sao chép link') : '') + it('file', 'Xuất file') + it('del', 'Xoá', '', 'dd-stay dd-danger')
+        : (s.nocopy ? '' : it('copy', 'Sao chép để sửa', 'Thành bộ đề của thầy cô')));
     return '<article class="set"><p class="set-game">' + (codeOf(s) ? '<span class="set-no">' + esc(codeOf(s)) + '</span>' : '') + esc(GAMES[s.game].vi) + '</p><h3 class="set-title">' + rich(s.title) + '</h3><p class="muted small">' + metaLine(s) + '</p><p class="muted small">' + esc(EOT.countLabel(s)) + '</p>' +
-      '<div class="set-actions"><button type="button" class="btn btn-primary btn-sm" data-act="play" data-id="' + esc(s.id) + '">Chơi</button>' +
-      (EOT.canArena(s) ? '<button type="button" class="btn btn-line btn-sm" data-act="arena" data-id="' + esc(s.id) + '">Đấu trường</button>' : '') +
-      (mine
-        ? '<button type="button" class="btn btn-line btn-sm" data-act="edit" data-id="' + esc(s.id) + '">Sửa</button><button type="button" class="btn btn-quiet btn-sm" data-act="code" data-id="' + esc(s.id) + '">Sao chép mã</button>' +
-          (EOT.CONFIG.env === 'web' ? '<button type="button" class="btn btn-quiet btn-sm" data-act="link" data-id="' + esc(s.id) + '">Sao chép link</button>' : '') +
-          '<button type="button" class="btn btn-quiet btn-sm" data-act="file" data-id="' + esc(s.id) + '">Xuất file</button><button type="button" class="btn btn-quiet btn-sm btn-danger" data-act="del" data-id="' + esc(s.id) + '">Xoá</button>'
-        : (s.nocopy ? '' : '<button type="button" class="btn btn-line btn-sm" data-act="copy" data-id="' + esc(s.id) + '">Sao chép để sửa</button>')) + '</div>' +
-      '<div class="set-study">' + (s.nocopy ? '' : '<button type="button" class="btn btn-line btn-sm" data-act="study" data-id="' + esc(s.id) + '">Thẻ ghi nhớ</button>') +
-        (EOT.canArena(s) ? '<button type="button" class="btn btn-line btn-sm" data-act="exam" data-id="' + esc(s.id) + '">Kiểm tra</button>' : '') +
-        '<button type="button" class="btn btn-quiet btn-sm" data-act="assign" data-id="' + esc(s.id) + '">Giao bài</button></div></article>';
+      '<div class="set-actions"><button type="button" class="btn btn-primary" data-act="' + top[0] + '" data-id="' + id + '">' + top[1] + '</button>' +
+      '<details class="dd set-dd"><summary class="dd-btn" aria-label="Thêm cách dùng bộ đề ' + esc(EOT.plain(s.title)) + '">Thêm</summary><div class="dd-menu" role="group" aria-label="Cách dùng khác">' + items + '</div></details></div></article>';
   }
   function viewLibrary() {
     var f = state.filter;
@@ -312,15 +321,22 @@
   function importSet(obj) { var s = EOT.cleanSet(obj); s.id = EOT.uid(); EOT.Mine.save(s); return s; }
   function bindSets() {
     var qi = $('#lib-q'), so = $('#lib-sort');
-    if (qi) { paintLib(); qi.oninput = function () { state.filter.q = qi.value; paintLib(); }; }
-    if (so) so.onchange = function () { state.filter.sort = so.value; paintLib(); };
+    if (qi) { paintLib(); qi.oninput = function () { state.filter.q = qi.value; resetShown(); paintLib(); }; }
+    if (so) so.onchange = function () { state.filter.sort = so.value; resetShown(); paintLib(); };
     view.onclick = function (e) {
       var b = e.target.closest('button,[data-new]'); if (!b) return;
       state.from = state.route;
       if (b.dataset && b.dataset.done) { var dn = EOT.sget('eot.path.v1', {}) || {}; if (dn[b.dataset.done]) delete dn[b.dataset.done]; else { dn[b.dataset.done] = 1; EOT.novaFx('ok', 'Xong một bài!'); } EOT.sset('eot.path.v1', dn); var y = window.scrollY; render(); window.scrollTo(0, y); return; }
       if (b.dataset && b.dataset.new) { state.edit = null; return; }
       if (b.dataset.template) { downloadTemplate(); return; }
-      if (b.dataset.filter) { state.filter[b.dataset.filter] = b.dataset.val; if (b.dataset.filter === 'track' && b.dataset.val !== 'all' && b.dataset.val !== 'gdpt') state.filter.grade = 'all'; var y2 = window.scrollY; render(); window.scrollTo(0, y2); return; }
+      if (b.dataset.more) {
+        /* xem thêm: giữ nguyên chỗ đang đọc, đưa con trỏ bàn phím tới thẻ mới đầu tiên */
+        var mk = b.dataset.more, was = state.shown[mk], y3 = window.scrollY; state.shown[mk] = b.dataset.all ? 1e4 : was + 12;
+        if (mk === 'lib') paintLib(); else render();
+        window.scrollTo(0, y3); var nx = $$('#' + (mk === 'lib' ? 'lib-list' : 'pick-list') + ' .set')[was], fb = nx && $('button', nx); if (fb) { try { fb.focus({ preventScroll: true }); } catch (er0) { /* thôi */ } }
+        return;
+      }
+      if (b.dataset.filter) { resetShown(); state.filter[b.dataset.filter] = b.dataset.val; if (b.dataset.filter === 'track' && b.dataset.val !== 'all' && b.dataset.val !== 'gdpt') state.filter.grade = 'all'; var y2 = window.scrollY; render(); window.scrollTo(0, y2); return; }
       if (b.id === 'imp-go') {
         try { var s = EOT.decodeSet($('#imp-code').value); s.id = EOT.uid(); EOT.Mine.save(s); toast('Đã thêm bộ đề "' + EOT.plain(s.title) + '".', 'ok'); render(); }
         catch (er) { toast(er.message, 'no'); }
@@ -344,7 +360,7 @@
       }
       else if (act === 'del') {
         if (b.dataset.sure) { EOT.Mine.remove(id); toast('Đã xoá bộ đề.', 'ok'); render(); }
-        else { b.dataset.sure = '1'; b.textContent = 'Bấm lần nữa để xoá hẳn'; setTimeout(function () { if (document.body.contains(b)) { delete b.dataset.sure; b.textContent = 'Xoá'; } }, 4000); }
+        else { var lab = $('strong', b) || b; b.dataset.sure = '1'; lab.textContent = 'Bấm lần nữa để xoá hẳn'; setTimeout(function () { if (document.body.contains(b)) { delete b.dataset.sure; lab.textContent = 'Xoá'; } }, 4000); }   /* đổi chữ trong nhãn, không thay phần tử: nút thả xuống cần biết lần bấm nằm trong nó */
       }
     };
     var file = $('#imp-file'); if (file) file.onchange = function () {
@@ -435,8 +451,8 @@
     var mine = EOT.Mine.all().filter(EOT.canArena), lib = LIB.filter(EOT.canArena);
     return '<section class="wrap page"><div class="pick-head"><div><p class="eyebrow">Đấu trường</p><h1>Chọn bộ đề để mở đấu trường</h1>' +
       '<p class="lead">Dùng được bộ Trắc nghiệm, Điền từ, Lật thẻ và Phân loại. Học sinh quét mã QR trên màn chiếu và trả lời bằng điện thoại.</p></div><div class="pick-nova">' + EOT.nova('cheer') + '</div></div>' +
-      (mine.length ? '<h2>Bộ đề của tôi</h2><div class="sets">' + mine.map(function (s) { return setCard(s, false); }).join('') + '</div>' : '') +
-      '<h2>Thư viện</h2><div class="sets">' + lib.map(function (s) { return setCard(s, false); }).join('') + '</div></section>';
+      (mine.length ? '<h2>Bộ đề của tôi</h2><div class="sets">' + mine.map(function (s) { return setCard(s, false, 'arena'); }).join('') + '</div>' : '') +
+      '<h2>Thư viện</h2><div id="pick-list"><div class="sets">' + lib.slice(0, state.shown.pick).map(function (s) { return setCard(s, false, 'arena'); }).join('') + '</div>' + moreRow('pick', Math.min(lib.length, state.shown.pick), lib.length) + '</div></section>';
   }
 
   /* ───────── Giao bài cho học sinh: link và mã QR, không cần tài khoản ───────── */
@@ -558,6 +574,14 @@
     view = $('#view');
     if (EOT.CONFIG.mode !== 'review') { var bar = $('#review-bar'); if (bar) bar.hidden = true; }
     window.addEventListener('hashchange', render);
+    /* điện thoại: thanh điều hướng gom vào nút Menu; chọn xong một mục thì tự đóng */
+    var nt = $('#nav-toggle'), hd = $('.site-head');
+    function navOpen(on) { if (!nt || !hd) return; hd.classList.toggle('nav-open', on); nt.setAttribute('aria-expanded', String(on)); nt.textContent = on ? 'Đóng' : 'Menu'; }
+    if (nt) {
+      nt.addEventListener('click', function () { navOpen(!hd.classList.contains('nav-open')); });
+      $('#nav').addEventListener('click', function (e) { if (e.target.closest('a')) navOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hd.classList.contains('nav-open')) { navOpen(false); nt.focus(); } });
+    }
     document.addEventListener('click', function (e) { var a = e.target.closest('a[data-new]'); if (!a) return; state.edit = null; if (state.route === 'editor') { e.preventDefault(); render(); } });
     render();
     EOT.track('visit', {});

@@ -72,7 +72,7 @@
     novaFx((n || 46) >= 40 ? 'win' : 'ok', '', true);
     if (REDUCED) return;
     var host = document.fullscreenElement || document.body, box = document.createElement('div'); box.className = 'fx'; box.setAttribute('aria-hidden', 'true');
-    var cols = ['#BA3638', '#FFF7F2', '#C9A24B', '#2D6FE0', '#1F2937', '#FF7F4A'], i, el, html = '';
+    var cols = ['#BA3638', '#FFF7F2', '#C9A24B', '#8E2728', '#1F2937', '#F6E3E0'],   /* vàng chỉ dùng cho thành tích; xanh chỉ dành cho NOVA */ i, el, html = '';
     for (i = 0; i < (n || 46); i++) {
       html += '<i class="cf s' + (i % 3) + '" style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + cols[i % cols.length] + ';--dx:' + ((Math.random() - .5) * 220).toFixed(0) + 'px;--rot:' + (Math.random() * 720 - 360).toFixed(0) + 'deg;animation-delay:' + (Math.random() * .35).toFixed(2) + 's;animation-duration:' + (1.5 + Math.random() * 1.1).toFixed(2) + 's"></i>';
     }

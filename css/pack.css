@@ -38,7 +38,7 @@
 
 /* ───────── đoạn văn đi kèm câu hỏi, phần gạch chân ───────── */
 .ctx { display: block; text-align: left; font: 400 .98rem/1.6 var(--body, "Be Vietnam Pro", system-ui, sans-serif); color: var(--ink); background: var(--cream); border: 2px solid var(--ink); border-left: 8px solid var(--garnet); border-radius: 12px; padding: 12px 16px; margin: 0 0 14px; max-height: 42vh; overflow: auto; -webkit-overflow-scrolling: touch; letter-spacing: 0; text-transform: none; white-space: normal; }
-.ctx:focus-visible { outline: 3px solid #2D6FE0; outline-offset: 2px; }
+.ctx:focus-visible { outline: 3px solid var(--garnet); outline-offset: 2px; }
 .stage:fullscreen .ctx, .stage.present .ctx { font-size: 1.15rem; max-height: 48vh; }
 .fcard .ctx, .set-title .ctx { display: none; }
 u.ul { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: var(--garnet); font-weight: 600; }

@@ -161,10 +161,10 @@ main { flex: 1 0 auto; }
 .chip { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex: none; border-radius: 50%; font: 700 1.05rem/1 var(--display); border: 2px solid transparent; }
 .chip-0 { background: var(--garnet); color: #fff; }
 .chip-1 { background: var(--ink); color: #fff; }
-.chip-2 { background: var(--gold); color: var(--ink); }
+.chip-2 { background: var(--tint); color: var(--ink); }
 .chip-3 { background: var(--paper); color: var(--garnet); border-color: var(--garnet); }
 .chip-4 { background: var(--paper); color: var(--ink); border-color: var(--ink); }
-.chip-5 { background: var(--cream); color: var(--ink); border-color: var(--gold); }
+.chip-5 { background: var(--cream); color: var(--ink); border-color: var(--ink); }
 
 /* ── thiết lập trước khi chơi ── */
 .setup { padding-top: 44px; display: flex; flex-direction: column; gap: 20px; max-width: 860px; }

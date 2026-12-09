@@ -53,7 +53,7 @@
 /* ── giao bài cho học sinh ── */
 .assign-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 .assign-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 2px solid var(--ink); border-radius: var(--rr); box-shadow: 5px 5px 0 var(--sh); background: var(--paper); align-items: flex-start; }
-.assign-card:nth-child(2) { box-shadow: 5px 5px 0 var(--garnet); } .assign-card:nth-child(3) { box-shadow: 5px 5px 0 var(--blue); }
+.assign-card:nth-child(2) { box-shadow: 5px 5px 0 var(--garnet); } .assign-card:nth-child(3) { box-shadow: 5px 5px 0 var(--ink); }
 .assign-card .qr { width: 100%; max-width: 230px; }
 .assign-link { width: 100%; font: 500 .85rem/1.4 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; background: var(--cream); border: 2px dashed var(--ink); border-radius: 10px; padding: 8px 10px; max-height: 6.2em; overflow: auto; }
 .assign-card .btn { margin-top: auto; }
@@ -61,7 +61,7 @@
 /* ── trang chủ: bốn thẻ cách dùng ── */
 .live-cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .live-cards.four .live-card { padding: 18px; } .live-cards.four .live-card h3 { font-size: 1.15rem; }
-.live-cards.four .live-card:nth-child(3) { box-shadow: 6px 6px 0 var(--gold); } .live-cards.four .live-card:nth-child(4) { box-shadow: 6px 6px 0 var(--ok); }
+.live-cards.four .live-card:nth-child(3) { box-shadow: 6px 6px 0 var(--garnet-deep); } .live-cards.four .live-card:nth-child(4) { box-shadow: 6px 6px 0 var(--ok); }
 .live-cards.four .live-card:nth-child(3) { animation-delay: .1s; } .live-cards.four .live-card:nth-child(4) { animation-delay: .15s; }
 
 /* ── đấu trường, nhịp mỗi em tự làm: bảng tiến độ ── */
@@ -84,7 +84,7 @@
 .cw:hover { background: var(--cream); text-decoration: line-through; }
 .cw sup { font: 700 .34em/1 var(--body); color: var(--muted); margin-left: 3px; vertical-align: super; }
 .cw.s1 { font-size: clamp(1rem, 1.8vw, 1.5rem); } .cw.s2 { font-size: clamp(1.4rem, 2.8vw, 2.4rem); } .cw.s3 { font-size: clamp(1.9rem, 4vw, 3.4rem); } .cw.s4 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); } .cw.s5 { font-size: clamp(3rem, 7vw, 6rem); }
-.cw.k0 { color: var(--garnet); } .cw.k1 { color: var(--ink); } .cw.k2 { color: var(--blue); } .cw.k3 { color: #8A6A1F; }
+.cw.k0 { color: var(--garnet); } .cw.k1 { color: var(--ink); } .cw.k2 { color: var(--garnet-deep); } .cw.k3 { color: var(--muted); }
 .cw.s4, .cw.s5 { text-shadow: 3px 3px 0 var(--tint); }
 
 /* ── thảo luận: đoạn văn, chiếu từng bài ── */

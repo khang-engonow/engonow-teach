@@ -440,7 +440,7 @@
   if (document.addEventListener) {
     /* bấm ra ngoài hoặc chọn xong thì đóng; Esc đóng và trả con trỏ về nút */
     document.addEventListener('click', function (e) {
-      var inside = e.target.closest ? e.target.closest('.dd') : null, picked = e.target.closest ? e.target.closest('.dd-opt') : null;
+      var inside = e.target.closest ? e.target.closest('.dd') : null, picked = e.target.closest ? e.target.closest('.dd-opt:not(.dd-stay)') : null;   /* .dd-stay: mục cần bấm hai lần (Xoá) thì giữ nút mở */
       $$('.dd[open]').forEach(function (d) { if (d !== inside || picked) d.removeAttribute('open'); });
     });
     document.addEventListener('keydown', function (e) {
