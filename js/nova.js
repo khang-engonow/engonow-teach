@@ -10,9 +10,9 @@
   var POSES = { wave: 1, cheer: 1, think: 1, win: 1, run: 1, point: 1 };
   function nova(pose, label) {
     pose = POSES[pose] ? pose : 'wave';
-    return '<img class="nova nova-img" src="assets/nova/' + pose + '.webp" width="320" height="320" decoding="async" alt="' + (label ? EOT.esc(label) : '') + '"' + (label ? '' : ' aria-hidden="true"') + '>';
+    return '<img class="nova nova-img" src="' + EOT.asset('assets/nova/' + pose + '.webp') + '" width="320" height="320" decoding="async" alt="' + (label ? EOT.esc(label) : '') + '"' + (label ? '' : ' aria-hidden="true"') + '>';
   }
-  try { ['cheer', 'think', 'wave', 'win'].forEach(function (p) { var im = new Image(); im.src = 'assets/nova/' + p + '.webp'; }); } catch (e) { /* tải trước không được thì hình vẫn tải khi cần */ }
+  try { ['cheer', 'think', 'wave', 'win'].forEach(function (p) { var im = new Image(); im.src = EOT.asset('assets/nova/' + p + '.webp'); }); } catch (e) { /* tải trước không được thì hình vẫn tải khi cần */ }
   function novaSvg(pose, label) {
     pose = pose || 'idle'; var id = 'nv' + (++seq), fur = 'url(#' + id + 'f)', blue = 'url(#' + id + 'b)';
     var o = ' stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"';
@@ -109,6 +109,6 @@
     host.appendChild(el); fxEl = el;
     fxT = setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); if (fxEl === el) fxEl = null; }, kind === 'win' ? 2650 : (kind === 'start' ? 1950 : 1400));
   }
-  try { document.documentElement.style.setProperty('--nova-head', 'url("' + new URL('assets/nova/run.webp', document.baseURI).href + '")'); } catch (e) { /* không có hình thì thanh tiến độ vẫn chạy */ }
+  try { document.documentElement.style.setProperty('--nova-head', 'url("' + new URL(EOT.asset('assets/nova/run.webp'), document.baseURI).href + '")'); } catch (e) { /* không có hình thì thanh tiến độ vẫn chạy */ }
   EOT.nova = nova; EOT.confetti = confetti; EOT.sticker = sticker; EOT.novaFx = novaFx; EOT.novaSvg = novaSvg;
 })();

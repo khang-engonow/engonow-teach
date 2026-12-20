@@ -62,11 +62,14 @@
     this.body = frame(root, 'cards', rich(set.title));
     root.onclick = function (e) { s.click(e); }; root.onsubmit = function (e) { e.preventDefault(); if (e.target.id === 'wr-form') s.checkWrite(); };
     document.addEventListener('keydown', this._key = function (e) { s.key(e); });
+    this.offSwipe = EOT.cardSwipe(root, '#fcard', function (direction) {
+      if (s.mode === 'flip' && !s.over && s.i + direction >= 0 && s.i + direction < s.deck.length) s.step(direction);
+    });
     this.begin('flip'); EOT.track('study_open', { g: set.game });
   }
   Study.prototype.t = function (k) { return T[this.lang][k] || T.vi[k] || k; };
   Study.prototype.later = function (fn, ms) { var id = setTimeout(fn, REDUCED ? Math.min(ms, 200) : ms); this.timers.push(id); };
-  Study.prototype.destroy = function () { this.dead = true; this.timers.forEach(clearTimeout); document.removeEventListener('keydown', this._key); leave(); };
+  Study.prototype.destroy = function () { this.dead = true; this.timers.forEach(clearTimeout); document.removeEventListener('keydown', this._key); if (this.offSwipe) this.offSwipe(); leave(); };
   Study.prototype.q = function (c) { return this.swap ? c.b : c.f; };
   Study.prototype.a = function (c) { return this.swap ? c.f : c.b; };
   /* phần thêm ở mặt sau thẻ: định nghĩa tiếng Anh, câu ví dụ (gạch chân thuật ngữ nếu có trong câu), ghi chú */
@@ -99,7 +102,7 @@
     if (mode === 'learn' && !this.canLearn()) mode = 'flip'; if (mode === 'write' && !this.canWrite()) mode = 'flip';
     this.mode = mode; this.over = false; this.streak = 0; this.missed = {}; this.first = 0;
     var pool = only && only.length ? only : this.idx();
-    if (mode === 'flip') { this.deck = this.shuf ? shuffle(pool) : pool.slice(); this.i = 0; this.up = false; }
+    if (mode === 'flip') { this.repeated = new Set(); this.deck = this.shuf ? shuffle(pool) : pool.slice(); this.i = 0; this.up = false; }
     else {
       var q = this.unknown(pool); if (!q.length) q = pool.slice();
       if (mode === 'write') q = q.filter(function (i) { return s.typeable(i); });
@@ -145,7 +148,7 @@
     if (this.over) return this.renderDone();
     if (this.mode === 'flip') {
       c = this.cards[this.deck[this.i]]; var isKnown = !!this.known[c.id];
-      b.innerHTML = '<div class="fc"><button type="button" class="fcard' + (this.up ? ' up' : '') + '" id="fcard" aria-label="' + esc(t('flip')) + '"><span class="fcard-in">' +
+      b.innerHTML = '<div class="fc"><button type="button" class="fcard' + (this.up ? ' up' : '') + '" id="fcard" aria-label="' + esc((this.up ? this.a(c) : this.q(c)) + '. ' + t('flip')) + '" aria-pressed="' + this.up + '"><span class="fcard-in">' +
           '<span class="fcard-face fcard-f' + sizeCls(this.q(c)) + '">' + rich(this.q(c)) + '</span><span class="fcard-face fcard-b' + (this.extra(c) ? ' has-more long' : sizeCls(this.a(c))) + '">' + (this.extra(c) ? '<span class="fc-stack"><span class="fc-mean">' + rich(this.a(c)) + '</span>' + this.extra(c) + '</span>' : rich(this.a(c))) + '</span></span>' +
           (isKnown ? '<span class="fcard-tag">' + esc(t('known')) + '</span>' : '') + '</button>' +
         '<p class="muted small fc-hint">' + esc(t('tapFlip')) + '</p>' +
@@ -191,10 +194,26 @@
     if (all && !this.celebrated) { this.celebrated = true; EOT.confetti(50); }
     EOT.track('study_round', { m: this.mode });
   };
-  Study.prototype.flipCard = function () { if (this.over || this.mode !== 'flip') return; this.up = !this.up; var el = $('#fcard', this.root); if (el) el.classList.toggle('up', this.up); };
+  Study.prototype.flipCard = function () {
+    if (this.over || this.mode !== 'flip') return;
+    this.up = !this.up;
+    var el = $('#fcard', this.root);
+    if (el) {
+      el.classList.toggle('up', this.up);
+      el.setAttribute('aria-pressed', String(this.up));
+      el.setAttribute('aria-label', (this.up ? $('.fcard-b',el) : $('.fcard-f',el)).textContent + '. ' + this.t('flip'));
+    }
+  };
   Study.prototype.step = function (d, markAs) {
     if (this.over || this.mode !== 'flip') return;
-    if (markAs !== undefined) this.mark(this.deck[this.i], markAs);
+    if (markAs !== undefined) {
+      var id = this.deck[this.i];
+      this.mark(id, markAs);
+      if (!markAs && !this.repeated.has(id) && this.deck.indexOf(id, this.i+1) < 0) {
+        this.deck.splice(this.i + 3, 0, id);
+        this.repeated.add(id);
+      }
+    }
     var ni = this.i + d; if (ni < 0) return;
     if (ni >= this.deck.length) { this.over = true; this.render(); return; }
     this.i = ni; this.up = false; this.render(); var el = $('#fcard', this.root); if (el) el.focus({ preventScroll: true });

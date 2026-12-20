@@ -1,0 +1,203 @@
+/* Engonow Teach v2 — ELSA Sleek + Duolingo Tactile + Remotion 3D Motion
+   Tuân thủ quyết định màu 09/12/2026: KHÔNG dùng --blue / #2D6FE0 ở tệp này (xanh chỉ ở .nvx-sp của NOVA). */
+
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-card: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sleek: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Chuyển vỏ Garnet Pop (viền mực dày, bóng cứng) sang Swiss-academic ELSA Sleek */
+main .card, main .set, main .path-card, main .aq, main .lobby,
+main .afinal-main, main .afinal-side, main .aboard, main .arun {
+  border-width: 1px;
+  border-color: rgba(31, 41, 55, 0.13);
+  box-shadow: 0 6px 20px rgba(31, 41, 55, 0.06);
+  border-radius: 16px;
+}
+main .set, main .card {
+  border-top: 3px solid var(--garnet, #BA3638);
+  transition: transform 220ms var(--ease-sleek), box-shadow 220ms var(--ease-sleek);
+}
+main .set:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(31, 41, 55, 0.09);
+}
+
+/* 2. Nút bấm tactile 3D mảnh kiểu Duolingo (Deep Garnet #8E2728) + Focus-visible chuẩn a11y */
+body .btn-primary {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #8E2728;
+  transition: transform 140ms var(--ease-spring), box-shadow 140ms ease, background-color 160ms ease;
+}
+body .btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8E2728;
+}
+body .btn-line, body .btn-quiet, body .btn-ok, body .dd-btn, body .seg-b, body .aopt, .btn-gold {
+  min-height: 44px;
+  border-radius: 12px;
+  transition: transform 160ms var(--ease-spring), background-color 160ms ease, border-color 160ms ease;
+}
+body .btn-line:active:not(:disabled), body .aopt:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-primary:focus-visible, .btn-line:focus-visible, .btn-quiet:focus-visible,
+.btn-gold:focus-visible, .aopt:focus-visible, .fcard:focus-visible {
+  outline: 2px solid #BA3638;
+  outline-offset: 2px;
+}
+body .input, body input[type="text"], body input[type="email"], body input[type="search"], body textarea, body select {
+  font-size: 16px;
+}
+
+/* 3. Thẻ lật 3D chuẩn Remotion (#fcard) */
+.fc {
+  position: relative;
+  perspective: 1400px;
+}
+.fc .fcard {
+  position: relative;
+  perspective: 1400px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.fc .fcard::before {
+  content: "";
+  position: absolute;
+  inset: 10px 10px -8px 10px;
+  border-radius: 18px;
+  background: #F6E3E0;
+  border: 1px solid rgba(31, 41, 55, 0.08);
+  transform: translateY(4px) scale(0.96);
+  z-index: 0;
+  pointer-events: none;
+}
+.fc .fcard-in {
+  position: absolute; inset: 0; display: block;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transition: transform 310ms var(--ease-card);
+  will-change: transform;
+}
+.fc .fcard.up .fcard-in {
+  transform: rotateY(180deg);
+}
+.fc .fcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(31, 41, 55, 0.12);
+  border-top: 4px solid #BA3638;
+  box-shadow: 0 10px 26px rgba(31, 41, 55, 0.08);
+}
+.fc .fcard-b {
+  transform: rotateY(180deg);
+  background: #FFF7F2;
+}
+
+/* 4. Gom cụm Action Dock cho điện thoại 360px + safe-area-inset iPhone */
+.fc .fc-actions {
+  background: #FFF7F2;
+  border: 1px solid rgba(31, 41, 55, 0.12);
+  border-radius: 16px;
+  padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+  gap: 8px;
+  max-width: 100%;
+}
+@media (max-width: 480px) {
+  .fc .fc-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+  .fc .fc-actions .btn {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 13.5px;
+    min-width: 0;
+  }
+}
+
+/* 5. Cụm A & B: Class Streak (vàng thành tích #C9A24B) + Smart Review + Modal */
+.goal.streak-lit {
+  border-color: #C9A24B;
+  box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.24);
+}
+.class-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #FFF7F2;
+  border: 1px solid #C9A24B;
+  color: #1F2937;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-left: 8px;
+}
+.smart-review-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 10px;
+}
+.btn-gold {
+  padding: 8px 14px;
+  border: 1px solid #C9A24B;
+  background: #FFF7F2;
+  color: #1F2937;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-gold:hover { background: #F6E3E0; }
+
+.eot-modal-back {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 41, 55, 0.56);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 14px max(14px, env(safe-area-inset-bottom));
+}
+.eot-modal-card {
+  width: 100%;
+  max-width: 640px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 16px;
+  border-top: 4px solid #BA3638;
+  padding: 20px 18px;
+  box-shadow: 0 18px 40px rgba(31, 41, 55, 0.22);
+}
+.eot-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.eot-modal-item {
+  background: #FFF7F2;
+  border-left: 3px solid #8E2728;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+/* 6. Tiếp cận: tôn trọng prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .fc .fcard-in, main .set, body .btn-primary, body .btn-line, body .aopt {
+    transition: none;
+    animation: none;
+  }
+}

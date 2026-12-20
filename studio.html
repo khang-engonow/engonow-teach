@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EngoNow Teach · Studio 4</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="assets/math/katex.min.css">
+<link rel="stylesheet" href="studio-src/styles.css">
+<link rel="stylesheet" href="studio-src/classroom.css">
+</head>
+<body>
+<p class="review-bar"><strong>Bản dùng thử nội bộ</strong> · 122 bộ đề đang chờ duyệt học thuật.</p>
+
+<header class="studio-head">
+  <div class="head-inner">
+    <a class="brand-lockup" href="#top" aria-label="EngoNow Teach Studio">
+      <img src="assets/logo-engonow.png" alt="ENGONOW — Enlighten Your Goal Now" width="110" height="36">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">Teach</span>
+      <span class="brand-tag">Studio 4</span>
+    </a>
+
+    <nav class="pill-nav" id="pill-nav" role="tablist" aria-label="Không gian tương tác lớp học">
+      <span class="pill-indicator" id="pill-indicator" aria-hidden="true"></span>
+      <button type="button" class="pill-tab" role="tab" aria-selected="true" data-tab="arena">Làm bài cùng nhau</button>
+      <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="wall">Tường bài viết</button>
+      <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="library">Ôn thẻ &amp; kho đề</button>
+    </nav>
+
+    <div class="head-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-sound-toggle" aria-pressed="false">Âm thanh: Tắt</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-open-student">Vào phòng (HS)</button>
+    </div>
+  </div>
+</header>
+
+<main class="studio-main" id="top">
+  <!-- =========================================================
+       TAB 1: LÀM BÀI TẬP CÙNG NHAU (COLLABORATIVE ARENA)
+       ========================================================= -->
+  <section class="tab-panel is-active" id="panel-arena" role="tabpanel" aria-label="Làm bài tập cùng nhau">
+    <div class="stage-bar">
+      <div class="stage-title-wrap">
+        <h1>Làm bài tập cùng nhau</h1>
+        <div class="stage-meta">
+          <span class="badge badge-cream" data-room-status>Chưa mở phòng</span>
+          <span>Mục tiêu chung 70% · Chuỗi đúng · Luyện lại · Ôn ba câu khó</span>
+        </div>
+      </div>
+      <div class="room-controls">
+        <label class="switch-wrap" title="Mô phỏng 18 học sinh làm bài theo nhịp thật ngay trên 1 màn hình">
+          <input type="checkbox" id="chk-arena-demo">
+          <span>Mô phỏng 18 học viên</span>
+        </label>
+        <label class="switch-wrap" title="Bật chia 2-4 đội thi đua nhóm">
+          <input type="checkbox" id="chk-arena-teams">
+          <span>Chia đội</span>
+        </label>
+        <select class="select-input" id="sel-team-count" aria-label="Số đội" disabled style="min-height:44px;padding:6px 10px">
+          <option value="2">2 đội</option>
+          <option value="3" selected>3 đội</option>
+          <option value="4">4 đội</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="room-strip">
+      <div class="qr-box" data-qr-box title="Mã QR để học sinh quét vào phòng"></div>
+      <div>
+        <div style="font-size:13px;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Mã phòng lớp học (PIN 6 số)</div>
+        <div class="pin-display tnum" data-pin-display>000 000</div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="url" class="text-input" data-site-url-input placeholder="Địa chỉ trang Studio cho học viên" aria-label="Trang Studio cho học viên" style="flex:1;min-width:240px;font-size:14px;min-height:38px;padding:6px 10px">
+        </div>
+      </div>
+      <div class="room-controls">
+        <button type="button" class="btn btn-primary btn-sm" data-open-room-btn>Mở phòng QR trực tuyến</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-new-pin-btn>Đổi mã</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-copy-link-btn>Chép link</button>
+      </div>
+    </div>
+
+    <p id="room-note"></p><div id="arena-stage-root"></div>
+  </section>
+
+  <!-- =========================================================
+       TAB 2: TƯỜNG ĐOẠN VĂN CÙNG LÚC & BÌNH LUẬN QUA QR CODE
+       ========================================================= -->
+  <section class="tab-panel" id="panel-wall" role="tabpanel" aria-label="Tường đoạn văn và bình luận trực tiếp">
+    <div class="stage-bar">
+      <div class="stage-title-wrap">
+        <h2>Tường đoạn văn &amp; Bình luận trực tiếp qua QR</h2>
+        <div class="stage-meta">
+          <span class="badge badge-cream" data-room-status>Chưa mở phòng</span>
+          <span>Hiện đồng thời tất cả đoạn văn (tối đa 300 từ) · Bình luận &amp; 3 thẻ góp ý học thuật</span>
+        </div>
+      </div>
+      <div class="room-controls">
+        <label class="switch-wrap" title="Tắt = mặc định an toàn (bài mới làm mờ chờ duyệt); Bật = bài mới hiện trực tiếp">
+          <input type="checkbox" id="chk-wall-autoshow">
+          <span>Tự hiện trực tiếp</span>
+        </label>
+        <label class="switch-wrap" title="Mở rộng lưới 3 cột lớn cho màn chiếu lớp học">
+          <input type="checkbox" id="chk-wall-projector">
+          <span>Lưới máy chiếu</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="room-strip">
+      <div class="qr-box" data-qr-box title="Mã QR gửi đoạn văn và bình luận"></div>
+      <div>
+        <div style="font-size:13px;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Mã QR Tường đoạn văn (PIN 6 số)</div>
+        <div class="pin-display tnum" data-pin-display>000 000</div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <input type="url" class="text-input" data-site-url-input placeholder="Địa chỉ trang Studio cho học viên" aria-label="Trang Studio cho học viên" style="flex:1;min-width:240px;font-size:14px;min-height:38px;padding:6px 10px">
+        </div>
+      </div>
+      <div class="room-controls">
+        <button type="button" class="btn btn-primary btn-sm" data-open-room-btn>Mở phòng QR trực tuyến</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-new-pin-btn>Đổi mã</button><button type="button" class="btn btn-secondary btn-sm" id="btn-wall-sim-one">▸ Mô phỏng 1 HS gửi bài</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-wall-demo-load">Nạp lại 6 bài mẫu</button>
+      </div>
+    </div>
+
+    <div class="wall-prompt-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+        <strong>◆ Đề bài viết · tối đa 300 từ</strong>
+        <select class="select-input" id="wall-prompt-preset" aria-label="Chọn đề bài mẫu" style="min-height:38px;font-size:14px;padding:6px 10px">
+          <option value="0">Mẫu 1: Smartphones in Classrooms (English B2/IELTS)</option>
+          <option value="1">Mẫu 2: Giảm rác thải nhựa trường học (Tiếng Việt)</option>
+          <option value="2">Mẫu 3: Lifelong Learning (IELTS Task 2)</option>
+          <option value="3">Mẫu 4: Rừng ngập mặn &amp; Biến đổi khí hậu (KHTN)</option>
+        </select>
+      </div>
+      <textarea class="textarea-input" id="wall-prompt-input" maxlength="1800" aria-label="Đề bài viết" rows="2" style="min-height:68px"></textarea>
+    </div>
+
+    <div class="wall-toolbar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div id="wall-stats" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+        <div class="filter-chips" role="group" aria-label="Lọc đoạn văn">
+          <button type="button" class="chip is-active" data-wall-filter="all">Tất cả</button>
+          <button type="button" class="chip" data-wall-filter="visible">Đang hiện</button>
+          <button type="button" class="chip" data-wall-filter="pending">Chờ duyệt</button>
+          <button type="button" class="chip" data-wall-filter="top">Nhiều ★ Hay nhất</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-wall-show-all">✦ Hiện tất cả đoạn văn cùng lúc</button>
+    </div>
+
+    <div class="wall-grid" id="wall-grid"></div>
+  </section>
+
+  <!-- =========================================================
+       TAB 3: THẺ 3D REMOTION & KHO 122 BỘ ĐỀ
+       ========================================================= -->
+  <section class="tab-panel" id="panel-library" role="tabpanel" aria-label="Thẻ 3D và kho 122 bộ đề">
+    <div class="stage-bar">
+      <div class="stage-title-wrap">
+        <h2>Thẻ lật 3D &amp; Kho 122 bộ đề</h2>
+        <div class="stage-meta">
+          <span class="badge badge-cream tnum" id="lib-count">122 / 122 bộ đề</span>
+          <span>Vuốt trái/phải hoặc nhấn Space để lật thẻ · Chọn bất kỳ bộ nào để chiếu lên lớp</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flash-wrap">
+      <div class="flash-scene" id="flash-scene" role="button" tabindex="0" aria-label="Bấm hoặc nhấn phím cách để lật thẻ">
+        <div class="flash-card" id="flash-card-3d">
+          <div class="flash-face flash-front">
+            <span class="badge badge-cream">Mặt trước · Bấm để lật</span>
+            <div class="flash-term" id="flash-front-term">Đang tải...</div>
+          </div>
+          <div class="flash-face flash-back">
+            <span class="badge badge-garnet">Đáp án / Nghĩa</span>
+            <div class="flash-term" id="flash-back-term"></div>
+            <div class="flash-sub" id="flash-back-note"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-nav">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-card-prev">Thẻ trước</button>
+        <div style="display:inline-flex;align-items:center;gap:8px">
+          <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+            <circle cx="21" cy="21" r="18" fill="none" stroke="#EAD8D5" stroke-width="3.5"></circle>
+            <circle id="flash-ring-fg" cx="21" cy="21" r="18" fill="none" stroke="#BA3638" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 21 21)"></circle>
+          </svg>
+          <span class="badge tnum" id="flash-counter">1 / 10</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-card-flip">Lật thẻ</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-card-next">Thẻ sau ▸</button>
+      </div>
+      <div class="tools memory"><button class="btn btn-secondary" id="card-again">Cần ôn lại</button><button class="btn btn-primary" id="card-known">Đã nhớ</button></div>
+      <p id="card-status" role="status"></p>
+    </div>
+
+    <div class="surface">
+      <div class="lib-filters">
+        <input type="search" class="text-input" id="inp-lib-search" aria-label="Tìm bộ đề" placeholder="Tìm trong 122 bộ đề (ví dụ: collocation, passive, phân số, acid)..." style="flex:1;min-width:240px">
+        <select class="select-input" id="sel-lib-track" aria-label="Lọc theo lộ trình">
+          <option value="all">Mọi lộ trình</option>
+        </select>
+        <select class="select-input" id="sel-lib-subject" aria-label="Lọc theo môn học">
+          <option value="all">Tất cả môn học</option>
+          <option value="en">Tiếng Anh</option>
+          <option value="math">Toán</option>
+          <option value="sci">Khoa học tự nhiên</option>
+        </select>
+      </div>
+      <div class="lib-grid" id="lib-grid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- SPOTLIGHT PASSAGE + LIVE COMMENTS MODAL -->
+<div class="modal-backdrop" id="spotlight-modal" role="dialog" aria-modal="true" aria-labelledby="spotlight-title">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <h3 id="spotlight-title">Đoạn văn &amp; Bình luận trực tiếp</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="spotlight-close">Đóng (Esc)</button>
+    </div>
+    <div class="modal-body" id="spotlight-body"></div>
+  </div>
+</div>
+
+<!-- STUDENT PHONE JOIN MODAL (360px READY) -->
+<div class="modal-backdrop" id="student-modal" role="dialog" aria-modal="true" aria-labelledby="student-title">
+  <div class="modal-dialog is-narrow">
+    <div class="modal-head">
+      <h3 id="student-title">Vào phòng lớp học (Học sinh)</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="student-close">Đóng</button>
+    </div>
+    <div class="modal-body">
+      <form id="student-join-form" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="text" inputmode="numeric" maxlength="7" class="text-input tnum" id="student-pin-input" aria-label="Mã phòng" placeholder="Nhập PIN 6 số" style="flex:1;min-width:140px;font-weight:700;letter-spacing:0.1em">
+          <input type="hidden" id="student-name-input">
+        </div>
+        <button type="submit" class="btn btn-primary">Vào phòng ngay</button>
+      </form>
+      <div id="student-live-area"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOVA CORNER BAR -->
+<aside class="nova-dock" aria-label="Trợ lý lớp học NOVA">
+  <div class="nova-bubble" id="nova-bubble">Chào thầy cô! Sẵn sàng chiếu lớp với 122 bộ đề.</div>
+  <div class="nova-avatar" role="button" tabindex="0" aria-label="Linh vật NOVA">
+    <span class="nvx-sp" aria-hidden="true"></span>
+    <img id="nova-img" src="assets/nova/wave.webp" alt="Linh vật NOVA" width="54" height="54">
+  </div>
+</aside>
+
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+<div class="studio-toast" id="studio-toast" role="status" aria-live="polite"></div>
+
+<footer class="studio-foot">
+  <p style="margin:0 0 4px"><strong>EngoNow Teach Studio</strong> — Dành cho giáo viên Tiếng Anh, Toán và Khoa học tự nhiên.</p>
+  <p style="margin:0">© 2026 Công ty TNHH Đầu tư Giáo dục Quốc tế EngoNow · Dùng mã phòng mới cho mỗi lớp.</p>
+</footer>
+
+<script defer src="assets/math/katex.min.js"></script>
+<script defer src="assets/math/mhchem.min.js"></script>
+<script defer src="js/vendor/qrcode.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/learning.js"></script>
+<script defer src="js/library.js"></script>
+<script defer src="js/library2.js"></script>
+<script defer src="js/library3.js"></script>
+<script defer src="js/live-relay.js"></script>
+<script defer src="studio-src/lesson.js"></script>
+<script defer src="studio-src/room.js"></script>
+<script defer src="studio-src/app.js"></script>
+</body></html>

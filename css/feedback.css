@@ -1,0 +1,16 @@
+/* Classroom buttons, review and reduced motion */
+.fc .fcard{touch-action:pan-y}
+.fc .btn-ok{background:#BA3638;color:white}
+.fc .fc-actions .btn{min-height:46px;white-space:normal;line-height:1.35}
+@media(max-width:860px){
+  .fc .fc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fc .fc-nav{display:none}
+}
+.class-streak{color:#68440e;background:#fff3d6;border:1px solid #C9A24B;padding:4px 10px;border-radius:22px;font-weight:700}
+#eot-smart-modal details{padding:.5rem 0;overflow-wrap:anywhere}
+#eot-smart-modal summary{cursor:pointer;color:#90262c;font-weight:700;min-height:40px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.fc .fc-actions .btn-ok{box-shadow:0 3px 0 #812325}
+#eot-smart-modal mark{background:#ffe0d8;color:#812325;font-weight:700;padding:.08em .2em}

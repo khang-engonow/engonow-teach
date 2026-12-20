@@ -20,10 +20,8 @@
 <meta name="twitter:title" content="Engonow Teach">
 <meta name="twitter:image" content="https://engonow-teach.vercel.app/og-image.png?v=2">
 <title>Engonow Teach</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Lora:wght@700&amp;display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="assets/math/katex.min.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/genz.css">
 <link rel="stylesheet" href="css/study.css">
@@ -34,6 +32,8 @@
 <link rel="stylesheet" href="css/discuss.css">
 <link rel="stylesheet" href="css/ux.css">
 <link rel="stylesheet" href="css/goal.css">
+<link rel="stylesheet" href="css/sleek.css">
+<link rel="stylesheet" href="css/feedback.css">
 </head>
 <body>
 <p class="review-bar" id="review-bar">Bản dùng thử. Thư viện là bản nháp, chờ Bộ phận Học thuật của Engonow duyệt.</p>
@@ -62,16 +62,17 @@
 <footer class="site-foot">
   <div class="wrap foot-in">
     <p>Engonow Teach do Đội ngũ học thuật Engonow xây dựng cho giáo viên Tiếng Anh, Toán và Khoa học tự nhiên.</p>
-    <p class="foot-links"><a href="#about">Giới thiệu</a><a href="#privacy">Dữ liệu</a><a href="https://engonow.com" rel="noopener">engonow.com</a></p>
+    <p class="foot-links"><a href="studio.html">Studio 4</a><a href="#about">Giới thiệu</a><a href="#privacy">Dữ liệu</a><a href="https://engonow.com" rel="noopener">engonow.com</a></p>
     <p class="muted small">© 2026 Công ty TNHH Đầu tư Giáo dục Quốc tế EngoNow</p>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/mhchem.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script defer src="assets/math/katex.min.js"></script>
+<script defer src="assets/math/mhchem.min.js"></script>
+<script defer src="js/vendor/qrcode.js"></script>
 <script defer src="js/config.js"></script>
 <script defer src="js/core.js"></script>
+<script defer src="js/learning.js"></script>
 <script defer src="js/library.js"></script>
 <script defer src="js/library2.js"></script>
 <script defer src="js/library3.js"></script>
@@ -80,7 +81,9 @@
 <script defer src="js/nova.js"></script>
 <script defer src="js/games.js"></script>
 <script defer src="js/study.js"></script>
-<script defer src="js/live.js"></script>
+<script defer src="js/live-relay.js"></script>
+<script defer src="js/live-arena.js"></script>
+<script defer src="js/live-discuss.js"></script>
 <script defer src="js/app.js"></script>
 </body>
 </html>
