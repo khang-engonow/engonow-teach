@@ -3,7 +3,7 @@
   'use strict';
   var EOT = window.EOT, esc = EOT.esc, rich = EOT.rich, $ = EOT.$, $$ = EOT.$$, GAMES = EOT.GAMES, SUBJECTS = EOT.SUBJECTS;
   var LIB = window.EOT_LIBRARY || [], TRACKS = window.EOT_TRACKS || [];
-  var ROUTES = ['home', 'library', 'mysets', 'editor', 'play', 'wheel', 'arena', 'discuss', 'join', 'about', 'privacy', 'study', 'exam', 'assign', 'path'];
+  var ROUTES = ['home', 'library', 'mysets', 'editor', 'play', 'wheel', 'arena', 'discuss', 'join', 'about', 'privacy', 'study', 'exam', 'assign', 'path', 'ai'];
   var state = { route: '', playSet: null, liveSet: null, studySet: null, examSet: null, assignSet: null, back: 'library', joinPin: '', session: null, from: '', filter: { subject: 'all', grade: 'all', game: 'all', track: 'all', q: '', sort: 'path', ptrack: 'col' }, edit: null, demo: null, shown: { lib: 12, pick: 12 } };   /* shown: số thẻ bộ đề đang hiện ở Thư viện và ở trang chọn bộ đề của Đấu trường */
   var view;
 
@@ -347,6 +347,62 @@
   }
 
   /* ───────── Soạn bộ đề ───────── */
+  /* ───────── Soạn nháp với AI (giai đoạn 1): mẫu lệnh để thầy cô dán vào trợ lý AI đang dùng. Trang không gọi AI và không gửi gì đi ───────── */
+  var AI_GAMES = ['quiz', 'fill', 'pairs', 'sort', 'order', 'board'];
+  var AI_SPEC = {
+    quiz: { what: 'câu trắc nghiệm', cols: 'Câu hỏi | A | B | C | D | chữ cái của đáp án đúng | Giải thích ngắn', rules: ['Mỗi câu có đúng 4 lựa chọn và chỉ một đáp án đúng.', 'Ba lựa chọn sai dựa trên lỗi học sinh hay mắc; không dùng "tất cả đều đúng" hay "không có đáp án nào".', 'Đáp án đúng rải đều ở A, B, C, D.'], ex: 'Thủ đô của Việt Nam là thành phố nào? | Hà Nội | Huế | Đà Nẵng | Cần Thơ | A | Hà Nội là thủ đô của Việt Nam.' },
+    fill: { what: 'câu điền từ', cols: 'Câu có đáp án đặt trong ngoặc vuông ngay tại chỗ trống | Gợi ý | Giải thích ngắn', rules: ['Mỗi câu có từ 1 đến 3 chỗ trống; đáp án nằm trong ngoặc vuông, ví dụ [has lived].', 'Có nhiều cách viết đúng thì ngăn bằng dấu gạch chéo có khoảng trắng hai bên: [colour / color].', 'Câu đủ ngữ cảnh để chỉ có một đáp án hợp lý.'], ex: 'She [has lived] in Da Nang since 2019. | (live) | since + mốc thời gian: hiện tại hoàn thành' },
+    pairs: { what: 'thẻ từ vựng', cols: 'Thuật ngữ | Nghĩa tiếng Việt | Định nghĩa tiếng Anh | Câu ví dụ tiếng Anh', rules: ['Định nghĩa viết bằng từ dễ hơn chính thuật ngữ.', 'Câu ví dụ một ý, dưới 16 từ, dùng đúng thuật ngữ.', 'Không lặp thuật ngữ.'], ex: 'recycle | tái chế | to process used materials so that they can be used again | We recycle paper and glass at school.' },
+    sort: { what: 'mục để phân loại vào nhóm', cols: 'Tên nhóm | Mục thuộc nhóm đó', rules: ['Có từ 2 đến 4 nhóm, số mục mỗi nhóm gần bằng nhau.', 'Mỗi mục chỉ thuộc đúng một nhóm.'], ex: 'Kim loại | Iron (Fe)\nPhi kim | Oxygen (O)' },
+    order: { what: 'lượt sắp xếp thứ tự', cols: 'Câu lệnh | Bước 1 | Bước 2 | Bước 3 | thêm bước nếu cần', rules: ['Mỗi lượt có từ 3 đến 6 bước, viết theo đúng thứ tự.', 'Chỉ có một thứ tự đúng.'], ex: 'Put the words in order. | Did | you | watch | the film | yesterday?' },
+    board: { what: 'câu hỏi cho bảng câu hỏi theo đội', cols: 'Chủ đề | Điểm | Câu hỏi | Đáp án', rules: ['Chia thành 3 đến 5 chủ đề; mỗi chủ đề có các mức điểm 100, 200, 300, câu điểm cao khó hơn.', 'Đáp án ngắn, đọc to được.'], ex: 'Tam giác | 100 | Tổng ba góc của một tam giác? | $180^\\circ$' }
+  };
+  function aiPrompt(o) {
+    var g = AI_SPEC[o.game] ? o.game : 'quiz', sp = AI_SPEC[g], n = +o.count || 10, topic = String(o.topic || '').trim() || '[chủ đề của bài]', level = String(o.level || '').trim() || '[lớp hoặc trình độ]', note = String(o.note || '').trim();
+    var lines = ['Hãy đóng vai một giáo viên có kinh nghiệm. Soạn ' + n + ' ' + sp.what + ' về chủ đề "' + topic + '" cho học sinh ' + level + '.', '', 'Yêu cầu nội dung:']
+      .concat(sp.rules.map(function (r) { return '- ' + r; }))
+      .concat(['- Nội dung chính xác, vừa trình độ; không chép nguyên văn câu hỏi từ sách hay đề thi có bản quyền.', '- Công thức Toán và Hoá viết giữa hai dấu $ theo LaTeX, ví dụ $x^2$, $\\frac{1}{2}$, $\\ce{H2SO4}$.'])
+      .concat(note ? ['- ' + note] : [])
+      .concat(['', 'Định dạng trả về (bắt buộc):', '- Chỉ trả về một khối mã, không thêm lời dẫn.', '- Mỗi dòng một mục, các cột ngăn bằng dấu | theo đúng thứ tự: ' + sp.cols, '- Không có dòng tiêu đề, không đánh số thứ tự, không có dấu | ở đầu hay cuối dòng, không dùng dấu | bên trong nội dung.', '', 'Ví dụ:', sp.ex]);
+    return { game: g, text: lines.join('\n'), example: sp.ex };
+  }
+  EOT.aiPrompt = aiPrompt;
+  function viewAi() {
+    var a = state.ai || (state.ai = { game: 'quiz', topic: '', level: '', count: 10, note: '' }), p = aiPrompt(a);
+    function seg(id, label, attr, vals, cur, text) { return '<div class="field"><span class="label" id="' + id + '">' + label + '</span><div class="seg seg-sm seg-wrap" role="group" aria-labelledby="' + id + '">' + vals.map(function (v) { return '<button type="button" class="seg-b' + (cur === v ? ' on' : '') + '" ' + attr + '="' + v + '" aria-pressed="' + (cur === v) + '">' + text(v) + '</button>'; }).join('') + '</div></div>'; }
+    return '<section class="wrap page ai-page"><p class="eyebrow">Soạn bộ đề</p><h1>Soạn nháp với AI</h1>' +
+      '<p class="lead">Thầy cô lấy mẫu lệnh ở đây, dán vào trợ lý AI đang dùng, rồi dán kết quả vào trang Soạn bộ đề. Trang này không gửi gì cho AI.</p>' +
+      '<ol class="ai-steps"><li><strong>Chọn loại bộ đề</strong>, điền chủ đề và lớp.</li><li><strong>Sao chép lệnh</strong>, dán vào trợ lý AI của thầy cô.</li><li><strong>Dán kết quả</strong> vào ô Nội dung ở trang Soạn bộ đề, xem trước, sửa rồi lưu.</li></ol>' +
+      '<div class="ai-grid"><form class="ai-form" id="ai-form" novalidate>' +
+        seg('lb-aig', 'Loại bộ đề', 'data-ai-game', AI_GAMES, a.game, function (v) { return esc(GAMES[v].vi); }) +
+        '<div class="field"><label class="label" for="ai-topic">Chủ đề</label><input class="input" id="ai-topic" maxlength="120" autocomplete="off" value="' + esc(a.topic) + '" placeholder="Ví dụ: Thì hiện tại hoàn thành"></div>' +
+        '<div class="field"><label class="label" for="ai-level">Lớp hoặc trình độ</label><input class="input" id="ai-level" maxlength="60" autocomplete="off" value="' + esc(a.level) + '" placeholder="Ví dụ: lớp 9, hoặc IELTS 5.5"></div>' +
+        seg('lb-aic', 'Số mục', 'data-ai-count', [10, 15, 20], a.count, function (v) { return v; }) +
+        '<div class="field"><label class="label" for="ai-note">Yêu cầu thêm (không bắt buộc)</label><input class="input" id="ai-note" maxlength="200" autocomplete="off" value="' + esc(a.note) + '" placeholder="Ví dụ: dùng từ vựng Unit 5, sách Global Success 9"></div></form>' +
+        '<div class="ai-out"><label class="label" for="ai-prompt">Mẫu lệnh</label><textarea class="input mono" id="ai-prompt" rows="16" readonly spellcheck="false">' + esc(p.text) + '</textarea>' +
+          '<div class="row"><button type="button" class="btn btn-primary" id="ai-copy">Sao chép lệnh</button><button type="button" class="btn btn-line" id="ai-open">Mở trang soạn loại này</button></div><p class="form-msg" id="ai-msg" aria-live="polite"></p></div></div>' +
+      '<div class="draft-note ai-care"><h2>Trước khi dùng trên lớp</h2><ul><li>AI có thể sai. Thầy cô đọc và sửa từng câu, nhất là đáp án và giải thích.</li><li>Không dán tên hay thông tin của học sinh vào trợ lý AI.</li><li>Bộ đề thầy cô tự soạn nằm trong Bộ đề của tôi. Nội dung vào Thư viện Engonow vẫn do Academic Lead duyệt.</li></ul></div></section>';
+  }
+  function bindAi() {
+    var a = state.ai;
+    function paint() { var ta = $('#ai-prompt'); if (ta) ta.value = aiPrompt(a).text; }
+    view.oninput = function (e) { var t = e.target; if (t.id === 'ai-topic') a.topic = t.value; else if (t.id === 'ai-level') a.level = t.value; else if (t.id === 'ai-note') a.note = t.value; else return; paint(); };
+    view.onsubmit = function (e) { if (e.target && e.target.id === 'ai-form') e.preventDefault(); };
+    view.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return; var msg = $('#ai-msg');
+      if (b.dataset.aiGame || b.dataset.aiCount) {
+        var sel = b.dataset.aiGame ? '[data-ai-game="' + b.dataset.aiGame + '"]' : '[data-ai-count="' + b.dataset.aiCount + '"]';
+        if (b.dataset.aiGame) a.game = b.dataset.aiGame; else a.count = +b.dataset.aiCount;
+        view.innerHTML = viewAi(); bindAi(); var nb = view.querySelector(sel); if (nb) nb.focus();
+      }
+      else if (b.id === 'ai-copy') { EOT.copyText($('#ai-prompt').value).then(function () { msg.textContent = 'Đã sao chép lệnh. Thầy cô dán vào trợ lý AI.'; msg.className = 'form-msg ok'; }, function () { msg.textContent = 'Trình duyệt không cho sao chép tự động. Thầy cô bôi đen ô Mẫu lệnh rồi sao chép.'; msg.className = 'form-msg no'; $('#ai-prompt').select(); }); }
+      else if (b.id === 'ai-open') {
+        if (state.edit && state.edit.text) toast('Thầy cô đang có một bộ đề soạn dở. Trang soạn giữ nguyên bộ đó.', 'ok');
+        else state.edit = { id: '', title: a.topic, subject: 'en', grade: 6, strand: '', game: a.game, text: '' };
+        go('editor');
+      }
+    };
+  }
   function viewEditor() {
     if (!state.edit) state.edit = { id: '', title: '', subject: 'en', grade: 6, strand: '', game: 'pairs', text: '' };
     var ed = state.edit, g = GAMES[ed.game];
@@ -362,7 +418,7 @@
           '<p class="cols">' + g.cols.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</p>' +
           '<textarea class="input mono" id="ed-text" rows="11" spellcheck="false" aria-describedby="ed-hint">' + esc(ed.text) + '</textarea>' +
           (ed.game === 'fill' ? '<label class="check"><input type="checkbox" id="ed-bank"' + (ed.bank ? ' checked' : '') + '><span>Hiện khung từ khi chơi trên màn chiếu và ở Đấu trường (các đáp án ngắn, xếp lẫn nhau)</span></label>' : '') +
-          '<div class="row"><button type="button" class="btn btn-quiet btn-sm" id="ed-sample">Điền ví dụ mẫu</button><span class="muted small">Công thức viết giữa hai dấu $, ví dụ $\\frac{1}{2}$, $x^2$, $\\ce{H2SO4}$.</span></div></div>' +
+          '<div class="row"><button type="button" class="btn btn-quiet btn-sm" id="ed-sample">Điền ví dụ mẫu</button><a class="btn btn-quiet btn-sm" href="#ai">Soạn nháp với AI</a><span class="muted small">Công thức viết giữa hai dấu $, ví dụ $\\frac{1}{2}$, $x^2$, $\\ce{H2SO4}$.</span></div></div>' +
         '<div class="row"><button type="button" class="btn btn-primary" id="ed-play">Lưu và chơi ngay</button><button type="button" class="btn btn-line" id="ed-save">Lưu vào bộ đề của tôi</button></div>' +
         '<p class="form-msg" id="ed-msg" aria-live="polite"></p>' +
       '</div><aside class="editor-preview" aria-label="Xem trước"><h2>Xem trước</h2><div id="ed-preview"></div></aside></div></section>';
@@ -505,7 +561,7 @@
   }
 
   /* ───────── Điều hướng ───────── */
-  var VIEWS = { home: viewHome, library: viewLibrary, mysets: viewMine, editor: viewEditor, about: viewAbout, privacy: viewPrivacy, path: viewPath };
+  var VIEWS = { home: viewHome, library: viewLibrary, mysets: viewMine, editor: viewEditor, about: viewAbout, privacy: viewPrivacy, path: viewPath, ai: viewAi };
   function currentRoute() {
     var h = location.hash.replace(/^#/, '');
     if (h.indexOf('bo.') === 0 && EOT.CONFIG.env === 'web') {
@@ -570,10 +626,10 @@
     else if (r === 'join') { state.session = new EOT.LivePlayer(view, state.joinPin, state.joinKey); }
     else {
       view.innerHTML = VIEWS[r]();
-      if (r === 'home') bindHome(); else if (r === 'library' || r === 'mysets' || r === 'path') bindSets(); else if (r === 'editor') bindEditor();
+      if (r === 'home') bindHome(); else if (r === 'library' || r === 'mysets' || r === 'path') bindSets(); else if (r === 'editor') bindEditor(); else if (r === 'ai') bindAi();
     }
     EOT.NovaUI.companion(r);
-    document.title = ({ home: 'Engonow Teach', library: 'Thư viện bộ đề', mysets: 'Bộ đề của tôi', editor: 'Soạn bộ đề', play: 'Đang chơi', wheel: 'Vòng quay', arena: 'Đấu trường', discuss: 'Thảo luận', join: 'Vào phòng', about: 'Giới thiệu', privacy: 'Dữ liệu', study: 'Thẻ ghi nhớ', exam: 'Bài kiểm tra', assign: 'Giao bài', path: 'Lộ trình' }[r]) + (r === 'home' ? '' : ' · Engonow Teach');
+    document.title = ({ home: 'Engonow Teach', library: 'Thư viện bộ đề', mysets: 'Bộ đề của tôi', editor: 'Soạn bộ đề', ai: 'Soạn nháp với AI', play: 'Đang chơi', wheel: 'Vòng quay', arena: 'Đấu trường', discuss: 'Thảo luận', join: 'Vào phòng', about: 'Giới thiệu', privacy: 'Dữ liệu', study: 'Thẻ ghi nhớ', exam: 'Bài kiểm tra', assign: 'Giao bài', path: 'Lộ trình' }[r]) + (r === 'home' ? '' : ' · Engonow Teach');
     window.scrollTo(0, 0);
   }
   function boot() {
