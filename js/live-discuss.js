@@ -16,7 +16,7 @@
   var UPMAX = 3, RXMAX = 30, RXG = ['★', '✦', '◆'], RXV = ['Hay', 'Đồng ý', 'Em chưa rõ'];
   var DT = {
     poll: { vi: 'Bình chọn', short: 'Chọn một ý, thanh kết quả chạy trực tiếp', ph: 'Ví dụ: Các em hiểu bài hôm nay đến đâu?', show: 'Hiện kết quả', hide: 'Ẩn kết quả' },
-    open: { vi: 'Câu hỏi mở', short: 'Mỗi em gửi tối đa 4 ý, mỗi ý tới 300 từ', cap: 4, max: 4000, words: 300, ph: 'Ví dụ: Điều em còn thắc mắc về bài hôm nay là gì?', show: 'Hiện câu trả lời', hide: 'Ẩn câu trả lời', note: 'Mỗi học sinh gửi được tối đa 4 ý, mỗi ý tối đa 300 từ. Chỗ xuống dòng được giữ nguyên.' },
+    open: { vi: 'Câu hỏi mở', short: 'Mỗi em gửi tối đa 4 ý, mỗi ý tới 60 từ', cap: 4, max: 600, words: 60, ph: 'Ví dụ: Điều em còn thắc mắc về bài hôm nay là gì?', show: 'Hiện câu trả lời', hide: 'Ẩn câu trả lời', note: 'Mỗi học sinh gửi được tối đa 4 ý, mỗi ý tối đa 60 từ. Chỗ xuống dòng được giữ nguyên. Cần bài dài hơn thì chọn kiểu Đoạn văn (300 từ).' },
     cloud: { vi: 'Đám mây từ', short: 'Từ được gửi nhiều thì hiện càng to', cap: 3, max: 24, ph: 'Ví dụ: Một từ em nghĩ tới khi nghe "environment"?', show: 'Hiện đám mây từ', hide: 'Ẩn đám mây từ', note: 'Mỗi học sinh gửi được tối đa 3 từ hoặc cụm từ ngắn (24 ký tự). Từ nào được gửi nhiều thì hiện càng to. Bấm vào một từ để ẩn từ đó.' },
     passage: { vi: 'Đoạn văn', short: 'Mỗi em gửi tối đa 4 bài, mỗi bài 300 từ', cap: 4, max: 4000, words: 300, ph: 'Ví dụ: Viết 3 đến 4 câu tóm tắt bài đọc hôm nay.', show: 'Hiện các đoạn văn', hide: 'Ẩn các đoạn văn', note: 'Mỗi học sinh gửi được tối đa 4 đoạn văn, mỗi đoạn tối đa 300 từ; chỗ xuống dòng được giữ nguyên. Màn chiếu hiện nhiều bài cùng lúc, bấm Phóng to để chiếu riêng một bài. Tên người viết chỉ hiện khi thầy cô bật cho học sinh tự đặt tên.' }
   };
@@ -412,7 +412,7 @@
   Player.prototype.inRoom = function () { var s = this.host; return !!(this.pin && s && s.ph !== 'ended' && !this.me().kicked); };
   Player.prototype.canRename = function () { var s = this.host; return !!(s && s.names && s.ph !== 'ended'); };
   Player.prototype.frame = function (inner, pose) {
-    var can = this.canRename(), t = this, nick = can ? '<button type="button" class="phone-nick can" data-act="rename" title="' + esc(this.t('tapName')) + '" aria-label="' + esc(this.t('rename')) + ': ' + esc(this.nick) + '">' + esc(this.nick) + '<span class="phone-nick-e" aria-hidden="true">' + esc(this.t('editShort')) + '</span></button>' : '<span class="phone-nick">' + esc(this.nick) + '</span>';
+    var can = this.canRename(), t = this, nick = can ? '<button type="button" class="phone-nick can" data-act="rename" title="' + esc(this.t('tapName')) + '">' + esc(this.nick) + ' <span class="phone-nick-e">' + esc(this.t('editShort')) + '</span></button>' : '<span class="phone-nick">' + esc(this.nick) + '</span>';
     this.root.innerHTML = '<section class="phone-page"><header class="phone-top"><img src="assets/logo-engonow.png" alt="ENGONOW" width="108" height="36">' + nick + '</header><nav class="phone-nav"><button type="button" class="phone-leave" data-act="leave">‹ ' + esc(this.t(this.inRoom() ? 'leave' : 'home')) + '</button></nav><div class="phone-body">' +
       (can && this.renaming ? this.nameForm(function (k) { return t.t(k); }) : '') + (pose ? '<div class="phone-nova">' + EOT.nova(pose) + '</div>' : '') + inner + '</div></section>';
   };

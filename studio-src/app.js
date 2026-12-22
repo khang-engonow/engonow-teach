@@ -709,6 +709,10 @@
     };
   }
 
+  /* 23/12/2026: giáo viên đang giữ bài của lớp thì hỏi lại trước khi đóng hoặc tải lại thẻ */
+  window.addEventListener('beforeunload',e=>{
+    if(state.role==='teacher'&&state.roomOpen&&(state.passages.length||Object.keys(state.answers||{}).length)){e.preventDefault();e.returnValue='';}
+  });
   function openStudentModal(pin){
     studentNova('wave','Sẵn sàng vào lớp?');
     $('#student-title').textContent='Vào phòng lớp học';
@@ -732,13 +736,15 @@
         '<textarea id="st-passage-input" class="textarea-input" rows="6" placeholder="Viết ý của em tại đây…"></textarea>'+
         '<div class="tools"><span id="st-word-count" class="badge">0 / 300 từ</span><button class="btn btn-primary" id="st-send-passage">Gửi bài</button></div>'+
         '<p id="sent-status" role="status"></p><div id="phone-posts"></div></section>';
-      const box=$('#st-passage-input'),btn=$('#st-send-passage'),status=$('#sent-status');
+      const box=$('#st-passage-input'),btn=$('#st-send-passage'),status=$('#sent-status'),draftKey='eot.studio.draft.'+state.pin;
       let received=false;
       box.oninput=()=>{
         received=false;
         $('#st-word-count').textContent=countWords(box.value)+' / 300 từ';
         if(!box.readOnly)status.textContent='';
+        try{ if(box.value)sessionStorage.setItem(draftKey,box.value); else sessionStorage.removeItem(draftKey); }catch(_){}
       };
+      try{ const kept=sessionStorage.getItem(draftKey); if(kept&&!box.value){box.value=kept;box.oninput();} }catch(_){}
       btn.onclick=()=>{
         const text=box.value.trim(),target=box.dataset.target||'';
         // A delayed receipt can clear the draft just before the retry click.

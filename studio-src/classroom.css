@@ -86,3 +86,5 @@ textarea[data-blank]{width:100%;vertical-align:middle}
   .memory{display:grid;grid-template-columns:1fr 1fr}
   .memory .btn{padding-inline:5px}
 }
+/* 23/12/2026: kéo xuống trên điện thoại không tải lại trang giữa hoạt động */
+html{overscroll-behavior-y:contain}

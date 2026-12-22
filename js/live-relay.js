@@ -303,6 +303,9 @@
     });
   }
 
+  /* 23/12/2026: máy giáo viên đang mở phòng thì trình duyệt hỏi lại trước khi đóng hoặc tải lại thẻ, vì bài của lớp chỉ nằm trong trang này */
+  window.addEventListener('beforeunload', function (e) { if (document.querySelector('.stage.live')) { e.preventDefault(); e.returnValue = ''; } });
+
   /* ═════════ Khung chung cho màn giáo viên ═════════ */
   function hostFrame(root, title, toolsHTML) {
     document.body.classList.add('playing');

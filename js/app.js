@@ -547,7 +547,7 @@
   }
   function boot() {
     view = $('#view');
-    if (EOT.CONFIG.mode !== 'review') { var bar = $('#review-bar'); if (bar) bar.hidden = true; }
+    var bar = $('#review-bar'); if (bar) bar.hidden = EOT.CONFIG.mode !== 'review';
     window.addEventListener('hashchange', render);
     /* điện thoại: thanh điều hướng gom vào nút Menu; chọn xong một mục thì tự đóng */
     var nt = $('#nav-toggle'), hd = $('.site-head');
