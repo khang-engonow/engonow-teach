@@ -104,3 +104,33 @@
 .psg-mini-f .muted { flex: 1 0 100%; }
 .stage.present .psg-grid { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
 .stage.present .psg-mini-t { max-height: 20em; font-size: clamp(1.05rem, 1.5vw, 1.4rem); }
+
+/* Cùng kiến tạo: Góp, Nối, Chốt */
+.co-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 6px 0 12px; }
+.co-steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.co-steps li { padding: 6px 12px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; background: var(--paper); color: var(--ink); }
+.co-steps li b { margin-right: 4px; }
+.co-steps li.on { background: var(--garnet); border-color: var(--garnet); color: #fff; }
+.co-steps li.done { background: var(--ink); color: #fff; }
+.co-bar .muted { flex: 1 1 240px; margin: 0; }
+.note-re, .pn-re { list-style: none; margin: 8px 0 0; padding: 0 0 0 10px; border-left: 3px solid var(--garnet); display: grid; gap: 4px; font-size: .92em; text-align: left; }
+.note-re li, .pn-re li, .co-list p, .pl-notes > li > p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.note.pinned { outline: 3px solid var(--garnet); outline-offset: 2px; }
+.note-pin { margin: 8px 8px 0 0; min-height: 36px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.note-pin.on { background: var(--garnet); border-color: var(--garnet); color: #fff; }
+.note-pin:disabled { opacity: .45; cursor: not-allowed; }
+.co-prod { border: 2px solid var(--ink); border-radius: 14px; padding: 16px 18px; margin: 0 0 16px; background: var(--paper); color: var(--ink); box-shadow: 5px 5px 0 var(--garnet); }
+.co-prod h2 { margin: 0 0 4px; font-size: 1.3rem; } .co-q { font-weight: 700; margin: 0 0 10px; }
+.co-list { margin: 0 0 12px; padding-left: 1.3em; display: grid; gap: 10px; } .co-list p { margin: 0; }
+.pl-step { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--ink); font-weight: 600; }
+.pl-step b { color: var(--garnet-deep); margin-right: 8px; }
+.pl-notes li.pn-pin { outline: 2px solid var(--garnet); }
+.pl-notes .pn-re li { padding: 0; border: 0; border-radius: 0; background: none; }
+.pn-re-b { min-height: 40px; padding: 6px 12px; margin-left: 8px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; }
+.pn-re-b.on { background: var(--ink); color: #fff; } .pn-re-b:disabled { opacity: .45; }
+.re-form { display: grid; gap: 8px; margin-top: 10px; }
+@media print {
+  body.co-print .stage-top, body.co-print .ds-side, body.co-print .stage-mark, body.co-print .ds-main > :not(#ds-results), body.co-print #ds-results > :not(.co-prod), body.co-print .co-acts, body.co-print #co-msg { display: none !important; }
+  body.co-print .co-prod { box-shadow: none; border: 0; padding: 0; }
+  body.co-print, body.co-print #view, body.co-print .stage, body.co-print .stage-body { height: auto !important; overflow: visible !important; }
+}

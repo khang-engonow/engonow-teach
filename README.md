@@ -81,3 +81,10 @@ Góp ý: contact@engonow.com
 ## Ảnh xem trước khi gửi link
 
 `og-image.png` (1200×630) và các thẻ `og:`, `twitter:` trong `index.html`. Ảnh và địa chỉ trang đang trỏ về engonow-teach.vercel.app; khi teach.engonow.com chạy được thì đổi `og:url` sang tên miền đó (ảnh trên vercel.app vẫn dùng được). Đổi ảnh thì tăng số `?v=` (đang là 2) để Zalo, Facebook lấy ảnh mới.
+
+## Teach 5, đợt 1 (23/12/2026)
+
+- **Bài test tính giờ**: trang Giao bài có thẻ "Bài test tính giờ". Thầy cô chọn số phút và số câu, gửi link hoặc mã QR dạng `#test-<phút>-<số câu, 0 là tất cả>-<mã bộ>`. Học sinh bấm Bắt đầu là đồng hồ chạy; tải lại trang không được thêm giờ và không mất đáp án (giữ trong thẻ trình duyệt); hết giờ bài tự nộp. Điểm không gửi đi đâu: học sinh sao chép dòng kết quả gửi thầy cô.
+- **Đọc to**: thẻ ghi nhớ của bộ đề tiếng Anh có nút "Nghe đọc" (phím L), dùng giọng có sẵn của máy, ưu tiên giọng Anh.
+- **Soạn nháp với AI** (`#ai`): mẫu lệnh cho sáu loại bộ đề; kết quả dán thẳng vào ô Nội dung của trang Soạn. Trang không gọi AI.
+- **Cùng kiến tạo** (sau cờ): kiểu Thảo luận ba bước Góp, Nối, Chốt. Bật trên một máy giáo viên: mở trang với `?flag=cocreate` (tắt: `?flag=off`). Bật cho mọi người: thêm `flags: { cocreate: true }` vào `js/config.js`. Điện thoại của học sinh không cần cờ.
