@@ -1,3 +1,12 @@
+-- CẬP NHẬT 23/12/2026, 04:04: lược đồ ĐÃ CHẠY trên Supabase (dự án qbulieqnopiivfccqwyq) bằng migration
+-- `teach_kho_bo_de_chung_va_giao_vien`. Bản đã chạy khác bản nháp dưới đây ở bốn điểm:
+--   1. các hàm is_teacher, is_admin nằm trong schema `private`, không gọi được qua API;
+--   2. chỉ phiên đăng nhập bằng Google mới được tính là giáo viên;
+--   3. chủ bộ đề, email chủ và ngày tạo do trigger `sets_guard` ghi, người dùng không tự đặt và không đổi được;
+--   4. bảng `teachers` có bốn luật riêng cho đọc, thêm, sửa, gỡ.
+-- Phép thử phân quyền (17 ca, tự hoàn tác) CHƯA chạy xong: đang chờ xác nhận trên Supabase.
+-- Bản đúng nguyên văn sẽ được chép vào thư mục này ở đợt 2; tới lúc đó, nguồn chuẩn là lịch sử migration trên Supabase.
+
 -- Engonow Teach · kho bộ đề chung và tài khoản giáo viên · BẢN NHÁP, CHƯA CHẠY TRÊN SUPABASE
 -- Quyết định của CEO 23/12/2026 (vòng 3, Q17–Q20): giáo viên đăng nhập bằng Gmail riêng, admin duyệt danh sách email;
 -- chủ bộ đề được sửa và xoá; giáo viên khác được dùng và sao chép; admin xoá được mọi bộ; bộ đã xoá nằm thùng rác 30 ngày.
