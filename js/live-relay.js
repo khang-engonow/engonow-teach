@@ -9,7 +9,7 @@
     vi: { q: 'Câu', of: '/', answered: 'đã trả lời', scan: 'Quét mã để vào', orOpen: 'hoặc mở', enter: 'rồi nhập mã', code: 'Mã phòng', players: 'người chơi', waiting: 'Chờ thầy cô bắt đầu',
       youAre: 'Bạn là', pick: 'Chọn đáp án', picked: 'Đã chọn', waitAll: 'Chờ cả lớp trả lời', right: 'Chính xác', wrong: 'Chưa đúng', answer: 'Đáp án', score: 'Điểm', rank: 'Hạng',
       board: 'Bảng xếp hạng', final: 'Kết quả chung cuộc', timeUp: 'Hết giờ', noAnswer: 'Bạn chưa kịp trả lời câu này', ended: 'Phòng đã đóng. Cảm ơn bạn đã tham gia.',
-      removed: 'Thầy cô đã mời bạn ra khỏi phòng.', vote: 'Chọn một ý', voted: 'Đã ghi nhận lựa chọn của bạn', send: 'Gửi', sent: 'Đã gửi', typeAns: 'Điền vào chỗ trống', sendAns: 'Gửi câu trả lời', sentAns: 'Đã gửi câu trả lời', youTyped: 'Em đã gõ', blank: 'Chỗ trống', hint: 'Gợi ý', secLeft: 'Còn', sec: 'giây', yourIdea: 'Ý kiến của bạn', left: 'Còn', chars: 'ký tự', words: 'từ', tooLong: 'Đoạn văn đang dài hơn {n} từ. Em rút gọn rồi gửi nhé.',
+      removed: 'Thầy cô đã mời bạn ra khỏi phòng.', vote: 'Chọn một ý', voted: 'Đã ghi nhận lựa chọn của bạn', send: 'Gửi', sent: 'Đã gửi', typeAns: 'Điền vào chỗ trống', sendAns: 'Gửi câu trả lời', sentAns: 'Đã gửi câu trả lời', youTyped: 'Em đã gõ', blank: 'Chỗ trống', hint: 'Gợi ý', secLeft: 'Còn', sec: 'giây', yourIdea: 'Ý kiến của bạn', left: 'Còn', chars: 'ký tự', words: 'từ', tooLong: 'Bài đang dài hơn {n} từ. Em rút gọn rồi gửi nhé.',
       moreIdeas: 'Bạn còn gửi được', times: 'lần', closed: 'Thầy cô đã đóng nhận câu trả lời.', joinTitle: 'Vào phòng', pin6: 'Nhập mã phòng gồm 6 chữ số', join: 'Vào phòng', finding: 'Đang tìm phòng',
       notFound: 'Chưa thấy phòng này. Kiểm tra lại mã phòng, hoặc chờ thầy cô mở phòng.', name: 'Tên hiển thị', saveName: 'Lưu tên', review: 'Rà lại cùng cả lớp', correctN: 'đúng', ideas: 'ý kiến', votes: 'lượt chọn', collecting: 'Đang thu câu trả lời', get: 'Sẵn sàng',
       loading: 'Đang tải câu hỏi', doneAll: 'Bạn đã làm xong', waitCollect: 'Chờ thầy cô thu bài', correctOf: 'Số câu đúng', toReview: 'Câu cần xem lại', allRight: 'Bạn trả lời đúng mọi câu.', timeLeft: 'Còn lại',
@@ -21,7 +21,7 @@
     en: { q: 'Question', of: '/', answered: 'answered', scan: 'Scan to join', orOpen: 'or open', enter: 'and enter the code', code: 'Room code', players: 'players', waiting: 'Waiting for the teacher to start',
       youAre: 'You are', pick: 'Choose an answer', picked: 'You chose', waitAll: 'Waiting for the class', right: 'Correct', wrong: 'Not yet', answer: 'Answer', score: 'Score', rank: 'Rank',
       board: 'Leaderboard', final: 'Final results', timeUp: "Time's up", noAnswer: 'You did not answer this one in time', ended: 'The room is closed. Thanks for joining.',
-      removed: 'The teacher removed you from the room.', vote: 'Choose one', voted: 'Your choice is in', send: 'Send', sent: 'Sent', typeAns: 'Fill in the blanks', sendAns: 'Send my answer', sentAns: 'Answer sent', youTyped: 'You typed', blank: 'Blank', hint: 'Hint', secLeft: 'Time left:', sec: 's', yourIdea: 'Your idea', left: 'Left:', chars: 'characters', words: 'words', tooLong: 'Your paragraph is over {n} words. Shorten it, then send.',
+      removed: 'The teacher removed you from the room.', vote: 'Choose one', voted: 'Your choice is in', send: 'Send', sent: 'Sent', typeAns: 'Fill in the blanks', sendAns: 'Send my answer', sentAns: 'Answer sent', youTyped: 'You typed', blank: 'Blank', hint: 'Hint', secLeft: 'Time left:', sec: 's', yourIdea: 'Your idea', left: 'Left:', chars: 'characters', words: 'words', tooLong: 'Your text is over {n} words. Shorten it, then send.',
       moreIdeas: 'You can send', times: 'more', closed: 'The teacher has closed this question.', joinTitle: 'Join a room', pin6: 'Enter the 6-digit room code', join: 'Join', finding: 'Looking for the room',
       notFound: 'Room not found yet. Check the code, or wait for the teacher to open it.', name: 'Display name', saveName: 'Save name', review: 'Review together', correctN: 'correct', ideas: 'ideas', votes: 'votes', collecting: 'Collecting answers', get: 'Get ready',
       loading: 'Loading the questions', doneAll: 'You have finished', waitCollect: 'Waiting for the teacher to collect', correctOf: 'Correct answers', toReview: 'Questions to review', allRight: 'You answered every question correctly.', timeLeft: 'Time left',
@@ -309,7 +309,7 @@
   /* ═════════ Khung chung cho màn giáo viên ═════════ */
   function hostFrame(root, title, toolsHTML) {
     document.body.classList.add('playing');
-    root.innerHTML = '<section class="stage live" id="stage"><header class="stage-top"><div class="stage-title">' + title + '</div><div class="stage-tools" id="live-tools">' + toolsHTML + '</div></header><div class="stage-body" id="stage-body"></div>' +
+    root.innerHTML = '<section class="stage live" id="stage"><header class="stage-top"><h1 class="stage-title">' + title + '</h1><div class="stage-tools" id="live-tools">' + toolsHTML + '</div></header><div class="stage-body" id="stage-body"></div>' +
       '<div class="stage-mark"><img src="assets/logo-engonow.png" alt="ENGONOW" width="120" height="40"></div><div class="join-ov" id="join-ov" hidden></div></section>';
     return $('#stage-body', root);
   }

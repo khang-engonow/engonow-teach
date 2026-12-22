@@ -49,7 +49,7 @@ u.ul { text-decoration: underline; text-decoration-thickness: 3px; text-underlin
 .lib-tools .field { margin: 0; }
 .lib-tools input[type="search"] { font-size: 1.05rem; padding: 12px 14px; }
 .lib-tools select { min-width: 210px; padding: 12px 10px; }
-.set-no { display: inline-block; font: 700 .72rem/1 var(--body, system-ui); letter-spacing: .04em; color: #fff; background: var(--ink); border-radius: 6px; padding: 4px 7px 3px; margin-right: 8px; vertical-align: 1px; }
+.set-no { display: inline-block; font: 700 max(12px, .72rem)/1 var(--body, system-ui); letter-spacing: .04em; color: #fff; background: var(--ink); border-radius: 6px; padding: 4px 7px 3px; margin-right: 8px; vertical-align: 1px; }
 .set .set-game { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; }
 .lib-hit { background: #FFE9A8; border-radius: 3px; padding: 0 2px; }
 .newstrip { margin-top: 18px; }

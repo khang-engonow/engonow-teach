@@ -541,6 +541,7 @@
     if (state.session) { state.session.destroy(); state.session = null; }
     view.onclick = view.oninput = view.onchange = null;
     state.route = r;
+    document.body.classList.remove('playing');   /* màn hoạt động tự bật lại ngay trong lượt dựng này */
     document.body.dataset.route=r;
     var prevGuide=view.querySelector(':scope > .nu-guide');
     if(prevGuide)prevGuide.remove();
