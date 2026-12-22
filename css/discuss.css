@@ -90,3 +90,17 @@
 @media (max-width: 760px) { .ds-hello { bottom: 8px; } .lt { width: 16px; height: 16px; } }
 @media (prefers-reduced-motion: reduce) { .ds-hi { animation: none; } .lt.busy { background: var(--tint); border-style: dashed; } }
 @media print { .ds-hello, .ds-float { display: none; } }
+
+/* 23/12/2026: câu trả lời dài giữ xuống dòng; tường Đoạn văn hiện nhiều bài cùng lúc */
+.wall .note p, .sent li, .psg-card, .psg-mini-t { white-space: pre-wrap; }
+.wall .note p { margin: 0; max-height: 15em; overflow: auto; }
+.sent li { max-height: 9em; overflow: auto; }
+.psg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.psg-mini { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px; border: 2px solid var(--ink); border-radius: 16px; background: var(--cream); }
+.teach-app .psg-mini { border: 1px solid var(--nu-line); border-radius: 19px; background: white; box-shadow: var(--nu-shadow); }
+.psg-mini-t { max-height: 16em; overflow: auto; overflow-wrap: anywhere; font-size: clamp(.95rem, 1.2vw, 1.15rem); line-height: 1.55; }
+.psg-mini-t:focus-visible { outline: 2px solid var(--garnet, #BA3638); outline-offset: 3px; }
+.psg-mini-f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; }
+.psg-mini-f .muted { flex: 1 0 100%; }
+.stage.present .psg-grid { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
+.stage.present .psg-mini-t { max-height: 20em; font-size: clamp(1.05rem, 1.5vw, 1.4rem); }

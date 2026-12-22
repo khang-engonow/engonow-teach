@@ -34,7 +34,10 @@
   function clean(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F-\u009F​-‏‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
   /* đếm và cắt theo số từ: một từ là một cụm chữ cách nhau bằng khoảng trắng (dùng cho kiểu Đoạn văn) */
   function wordsOf(v) { var s = clean(v, 1e5); return s ? s.split(' ').length : 0; }
-  function cutWords(v, n) { return n > 0 ? String(v).split(' ').slice(0, n).join(' ') : v; }
+  /* cắt theo số từ mà vẫn giữ xuống dòng (23/12/2026) */
+  function cutWords(v, n) { if (!(n > 0)) return v; v = String(v); var re = /\S+/g, m, k = 0, end = 0; while ((m = re.exec(v))) { if (++k > n) return v.slice(0, end); end = re.lastIndex; } return v; }
+  /* câu trả lời dài (Câu hỏi mở, Đoạn văn) giữ xuống dòng: bỏ ký tự điều khiển, gom khoảng trắng trong từng dòng, nhiều nhất một dòng trống giữa hai đoạn (23/12/2026) */
+  function cleanText(v, max) { return String(v == null ? '' : v).replace(/\r\n?|[\u2028\u2029]/g, '\n').replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, ' ').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, max); }
   function newPin() { return String(Math.floor(100000 + Math.random() * 900000)); }
   var ANIMALS = ['Cáo', 'Sóc', 'Mèo', 'Gấu', 'Thỏ', 'Hổ', 'Cú', 'Voi', 'Nai', 'Rái Cá', 'Cá Heo', 'Chim Én'], TRAITS = ['Nhanh', 'Vui', 'Sáng', 'Bền', 'Khéo', 'Chăm', 'Vững', 'Tinh', 'Giỏi', 'Hăng'];
   function autoNick() { return ANIMALS[Math.floor(Math.random() * ANIMALS.length)] + ' ' + TRAITS[Math.floor(Math.random() * TRAITS.length)] + ' ' + Math.floor(10 + Math.random() * 90); }
@@ -367,7 +370,7 @@
   /* Ngữ cảnh nội bộ dùng chung cho live-arena.js và live-discuss.js */
   window._EOT_LIVE_CTX = {
     EOT: EOT, esc: esc, rich: rich, $: $, $$: $$, SHAPES: SHAPES, LET: LET, MAX_PLAYERS: MAX_PLAYERS, L: L,
-    clean: clean, wordsOf: wordsOf, cutWords: cutWords, newPin: newPin, autoNick: autoNick, joinUrl: joinUrl,
+    clean: clean, cleanText: cleanText, wordsOf: wordsOf, cutWords: cutWords, newPin: newPin, autoNick: autoNick, joinUrl: joinUrl,
     KEY_RE: KEY_RE, roomKey: roomKey, roomVerifier: roomVerifier, kick: kick, tone: tone, mmss: mmss,
     qrSvg: qrSvg, REDUCED: REDUCED, countTo: countTo, buzz: buzz, splitParts: splitParts, assembler: assembler,
     newId: newId, okId: okId, transport: transport, transportNote: transportNote, openRoom: openRoom,

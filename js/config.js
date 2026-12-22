@@ -6,6 +6,7 @@
    (EO-TECH-GUIDE-TEACH-01). Đây là địa chỉ công khai, chỉ nhận dữ liệu, không phải khoá. Để rỗng thì trang không gửi gì. */
 /* Link giao bài và mã QR dùng đúng tên miền trang đang chạy (teach.engonow.com hoặc tên miền thử của Vercel). */
 var EOT_ORIGIN = location.origin + '/';
-window.EOT_CONFIG = { env: 'web', mode: 'review', siteUrl: EOT_ORIGIN, joinBase: EOT_ORIGIN, relay: { type: 'supabase', url: 'https://qbulieqnopiivfccqwyq.supabase.co', key: 'sb_publishable_vBlIhaOm1JXXGvPStlPO9A_4aBHDaIW' }, logEndpoint: '', leadEndpoint: '' };
+window.EOT_CONFIG = { env: 'web', mode: 'review', siteUrl: EOT_ORIGIN, joinBase: EOT_ORIGIN, relay: { type: 'supabase', url: 'https://qbulieqnopiivfccqwyq.supabase.co', key: 'sb_publishable_vBlIhaOm1JXXGvPStlPO9A_4aBHDaIW' }, logEndpoint: 'https://script.google.com/macros/s/AKfycbxSv6tPL-8mv91Kg2X3MV8kV7cey0qEeWplY47qxJ3TJppraoMvn9N0WxG1ACBkAX-xDQ/exec', leadEndpoint: 'https://script.google.com/macros/s/AKfycbxSv6tPL-8mv91Kg2X3MV8kV7cey0qEeWplY47qxJ3TJppraoMvn9N0WxG1ACBkAX-xDQ/exec' };
 
-if (location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname)) window.EOT_CONFIG={env:'local',mode:'review',relay:null,siteUrl:location.href.split('#')[0],joinBase:location.href.split('#')[0]};
+/* mở bằng tệp hoặc localhost: phòng cùng máy, không gửi lượt dùng */
+if (location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname)) window.EOT_CONFIG={env:'local',mode:'review',relay:null,logEndpoint:'',leadEndpoint:'',siteUrl:location.href.split('#')[0],joinBase:location.href.split('#')[0]};
