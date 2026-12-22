@@ -129,3 +129,7 @@
 /* đọc to bằng giọng của máy */
 .fc-say { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; font-weight: 700; }
 .fc-say svg { flex: none; }
+
+/* tên bài nằm một hàng riêng trên màn thẻ ghi nhớ, và trên điện thoại ở màn kiểm tra: bố cục không đổi khi phông chữ tải xong */
+.stage.study.cards .stage-title { flex: 1 0 100%; }
+@media (max-width: 700px) { .stage.study.exam .stage-title { flex: 1 0 100%; } }

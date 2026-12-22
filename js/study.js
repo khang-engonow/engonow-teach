@@ -156,7 +156,7 @@
     var n = this.cards.length, k = this.knownN(), label;
     if (this.mode === 'flip') label = this.over ? '' : this.t('card') + ' ' + (this.i + 1) + '/' + this.deck.length;
     else label = this.over ? '' : this.t('left') + ' ' + (this.queue.length + 1);
-    $('#st-prog', this.root).innerHTML = '<div class="study-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + k + '"><i style="width:' + (n ? Math.round(k / n * 100) : 0) + '%"></i></div>' +
+    $('#st-prog', this.root).innerHTML = '<div class="study-bar" role="progressbar" aria-label="' + (this.lang === 'en' ? 'Progress' : 'Tiến độ') + '" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + k + '"><i style="width:' + (n ? Math.round(k / n * 100) : 0) + '%"></i></div>' +
       '<p class="study-count"><span id="st-pos">' + esc(label) + '</span><span><strong id="st-known">' + k + '</strong>/' + n + ' ' + esc(this.t('knownOf')) + '</span></p>';
   };
   Study.prototype.render = function () {
@@ -405,7 +405,7 @@
     }
     if (this.phase === 'run' && this.run === 'practice') {
       var q = this.qs[this.i], done = q.fill ? !!this.fres : this.picked >= 0, last = this.i === this.qs.length - 1, n = this.qs.length;
-      pr.innerHTML = '<div class="study-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + this.i + '"><i style="width:' + Math.round(this.i / n * 100) + '%"></i></div>';
+      pr.innerHTML = '<div class="study-bar" role="progressbar" aria-label="' + (this.lang === 'en' ? 'Progress' : 'Tiến độ') + '" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + this.i + '"><i style="width:' + Math.round(this.i / n * 100) + '%"></i></div>';
       if (q.fill) {
         var okAll = done && qRight(q, this.ans[this.i]);
         b.innerHTML = '<form class="aq lq fillq' + (done ? ' settled' : '') + '" id="ex-fill" novalidate><div class="aq-top"><span class="aq-n">' + esc(t('q')) + ' ' + (this.i + 1) + '/' + n + '</span></div>' +
@@ -425,7 +425,7 @@
     }
     if (this.phase === 'run') {
       var q2 = this.qs[this.i], n2 = this.qs.length, mine = !q2.fill && this.ans[this.i] >= 0 ? this.ans[this.i] : -1, got = this.answeredN(), left = n2 - got;
-      pr.innerHTML = '<div class="study-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n2 + '" aria-valuenow="' + got + '"><i style="width:' + Math.round(got / n2 * 100) + '%"></i></div>';
+      pr.innerHTML = '<div class="study-bar" role="progressbar" aria-label="' + (this.lang === 'en' ? 'Progress' : 'Tiến độ') + '" aria-valuemin="0" aria-valuemax="' + n2 + '" aria-valuenow="' + got + '"><i style="width:' + Math.round(got / n2 * 100) + '%"></i></div>';
       b.innerHTML = '<div class="aq lq xt settled"><div class="aq-top"><span class="aq-n">' + esc(t('q')) + ' ' + (this.i + 1) + '/' + n2 + '</span><span class="xt-count" id="xt-count">' + got + '/' + n2 + ' ' + esc(t('xdone')) + '</span>' +
           (this.deadline ? '<span class="aq-time xt-clock" id="ex-clock" aria-label="' + esc(t('xleft')) + '">' + this.clock() + '</span>' : '') + '</div>' +
         (q2.fill ? '<div class="aq-text fill-text">' + EOT.fillForm(q2.q, { vals: this.ans[this.i], label: t('fblank') }) + '</div>' + (q2.hint ? '<p class="fill-hint">' + esc(t('fhint')) + ': ' + rich(q2.hint) + '</p>' : '')
