@@ -297,7 +297,7 @@
       if (this.step === 1) { this.step = 2; this.wall = true; } else if (this.step === 2) { this.step = 3; this.phase = 'closed'; this.typing = 0; this.wall = true; }
       this.sync(); this.render(); this.pushRes();
     }
-    else if (b.dataset.pin) { var pm = this.msgs.filter(function (m) { return m.key === b.dataset.pin; })[0]; if (pm && (pm.pin || this.coPinned().length < 5)) { pm.pin = !pm.pin; this.paintResults(); this.pushRes(); var pb = this.root.querySelector('[data-pin="' + b.dataset.pin.replace(/"/g, '') + '"]'); if (pb) pb.focus(); } }
+    else if (b.dataset.pin) { var pm = this.msgs.filter(function (m) { return m.key === b.dataset.pin; })[0]; if (pm && (pm.pin || this.coPinned().length < 5)) { pm.pin = !pm.pin; this.paintResults(); this.pushRes(); var pk = b.dataset.pin, pb = Array.prototype.filter.call(this.root.querySelectorAll('[data-pin]'), function (x) { return x.dataset.pin === pk; })[0]; if (pb) pb.focus(); } }
     else if (a === 'co-copy') { var cm = $('#co-msg', this.root); EOT.copyText(this.coText()).then(function () { if (cm) { cm.textContent = 'Đã sao chép Sản phẩm của lớp.'; cm.className = 'form-msg ok'; } }, function () { if (cm) { cm.textContent = 'Trình duyệt không cho sao chép tự động.'; cm.className = 'form-msg no'; } }); }
     else if (a === 'co-print') { var doneP = function () { document.body.classList.remove('co-print'); window.removeEventListener('afterprint', doneP); }; document.body.classList.add('co-print'); window.addEventListener('afterprint', doneP); window.print(); }
     else if (a === 'wall') { this.wall = !this.wall; this.render(); this.sync(); this.pushRes(); }
