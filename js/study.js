@@ -263,6 +263,11 @@
      Hai cách làm bài. "practice": báo đúng sai ngay sau mỗi câu. "test": không báo ngay, đi lại giữa các câu, đổi đáp án,
      đánh dấu câu cần xem lại, nộp bài rồi mới xem đáp án (có thể tính giờ). Sau khi nộp, cả hai đều có màn xem lại mọi câu. */
   var LIMITS = [0, 10, 15, 30, 45];
+  /* bài test tính giờ do giáo viên đặt (link #test-<phút>-<số câu>-<mã bộ>) */
+  var TX = {
+    vi: { fixed: 'Bài test tính giờ', qn: 'câu', r1: 'Đồng hồ chạy khi em bấm Bắt đầu và không dừng lại, kể cả khi em tải lại trang.', r2: 'Em đi lại giữa các câu và đổi đáp án được cho tới lúc nộp.', r3: 'Hết giờ, bài tự nộp với những câu em đã trả lời.', r4: 'Nộp rồi em mới xem điểm, đáp án và giải thích.', last: 'Còn 1 phút.', timed: 'bài test tính giờ', ran: 'hết giờ, bài tự nộp' },
+    en: { fixed: 'Timed test', qn: 'questions', r1: 'The clock starts when you tap Start and does not stop, even if you reload the page.', r2: 'You can move between questions and change answers until you submit.', r3: 'When the time is up, the test is submitted with the answers you have given.', r4: 'Your score, the answers and the explanations show after you submit.', last: '1 minute left.', timed: 'timed test', ran: 'time ran out, auto-submitted' }
+  };
   /* câu trắc nghiệm: đáp án là số thứ tự lựa chọn, 1 điểm. Câu điền từ (q.fill): đáp án là mảng chữ đã gõ, mỗi chỗ trống 1 điểm */
   function qPts(q) { return q.fill ? q.fill.length : 1; }
   function qRes(q, a) { return EOT.fillMark(q.fill, Array.isArray(a) ? a : []).map(function (r) { return r === 'ok' ? 'ok' : 'no'; }); }
@@ -273,22 +278,39 @@
     var x = this; this.root = root; this.set = set; this.hooks = hooks || {}; this.lang = set.subject === 'en' ? 'en' : 'vi';
     this.form = set.game === 'fill' ? 'fill' : 'quiz'; this.forms = set.game === 'pairs' && EOT.canFill(set);   /* bộ Lật thẻ có câu ví dụ: chọn được Trắc nghiệm hoặc Điền từ */
     this.all = EOT.toQuiz(set, this.form); this.count = Math.min(10, this.all.length); this.mode = 'practice'; this.limit = 0; this.phase = 'setup'; this.firstScore = null; this.filter = 'all';
+    var fx = this.hooks.fixed;
+    if (fx && fx.limit > 0) { this.fixed = { limit: fx.limit, count: fx.count > 0 ? Math.min(fx.count, this.all.length) : this.all.length }; this.mode = 'test'; this.limit = this.fixed.limit; this.count = this.fixed.count; this.pkey = 'eot.test.' + EOT.hash((set.id || '') + '|' + set.title + '|' + this.all.length + '|' + fx.limit + '|' + (fx.count || 0)); }
     this.body = frame(root, 'exam', rich(set.title));
     root.onclick = function (e) { x.click(e); };
     root.onsubmit = function (e) { if (e.target && e.target.id === 'ex-fill') { e.preventDefault(); x.checkFill(); } };
     /* bài kiểm tra không báo ngay: chữ gõ vào chỗ trống được giữ theo từng câu */
-    root.oninput = function (e) { if (x.phase !== 'run' || x.run !== 'test' || !e.target.dataset || e.target.dataset.blank === undefined) return; var q = x.qs[x.i]; if (!q.fill) return; x.ans[x.i] = EOT.fillRead(x.body, q.fill.length); x.confirm = false; x.paintCount(); };
+    root.oninput = function (e) { if (x.phase !== 'run' || x.run !== 'test' || !e.target.dataset || e.target.dataset.blank === undefined) return; var q = x.qs[x.i]; if (!q.fill) return; x.ans[x.i] = EOT.fillRead(x.body, q.fill.length); x.confirm = false; x.paintCount(); x.persist(); };
     document.addEventListener('keydown', this._key = function (e) { x.key(e); });
     this.tick = setInterval(function () { x.onTick(); }, 500);
+    var lv = document.createElement('p'); lv.id = 'ex-live'; lv.className = 'sr-only'; lv.setAttribute('aria-live', 'polite'); root.appendChild(lv);
+    if (this.fixed && this.restore()) return;
     this.render();
   }
   Exam.prototype.t = function (k) { return T[this.lang][k] || T.vi[k] || k; };
+  Exam.prototype.tx = function (k) { return (TX[this.lang] || TX.vi)[k]; };
+  /* bài test tính giờ: giữ câu, đáp án và hạn nộp trong thẻ trình duyệt, để tải lại trang không được thêm giờ và không mất bài */
+  Exam.prototype.persist = function () { if (!this.pkey || this.phase !== 'run' || this.fixing || !this.deadline) return; try { sessionStorage.setItem(this.pkey, JSON.stringify({ qs: this.qs, i: this.i, ans: this.ans, flag: this.flag, t0: this.t0, deadline: this.deadline })); } catch (e) {} };
+  Exam.prototype.forget = function () { if (this.pkey) { try { sessionStorage.removeItem(this.pkey); } catch (e) {} } };
+  Exam.prototype.restore = function () {
+    var o = null; try { o = JSON.parse(sessionStorage.getItem(this.pkey) || 'null'); } catch (e) { o = null; }
+    if (!o || !Array.isArray(o.qs) || !o.qs.length || !(o.deadline > 0)) return false;
+    this.fixing = false; this.qs = o.qs; this.i = Math.min(Math.max(0, o.i | 0), o.qs.length - 1);
+    this.ans = (Array.isArray(o.ans) ? o.ans : []).map(function (a) { return a === null ? undefined : a; });   /* chỗ chưa trả lời: JSON ghi null, mà null >= 0 là đúng */
+    this.flag = o.flag || {}; this.picked = -1; this.fres = null; this.fnear = false; this.fnote = ''; this.confirm = false; this.timeUp = false; this.warned = false; this.run = 'test'; this.t0 = o.t0 || Date.now(); this.deadline = o.deadline; this.phase = 'run';
+    if (Date.now() >= this.deadline) { this.timeUp = true; this.finish(); } else this.render();
+    return true;
+  };
   Exam.prototype.destroy = function () { this.dead = true; clearInterval(this.tick); document.removeEventListener('keydown', this._key); this.root.onsubmit = null; this.root.oninput = null; leave(); };
   Exam.prototype.dur = function (ms) { var s = Math.max(1, Math.round(ms / 1000)), m = Math.floor(s / 60); return (m ? m + ' ' + this.t('min') + ' ' : '') + (s % 60) + ' ' + this.t('sec'); };
   Exam.prototype.clock = function () { var s = Math.max(0, Math.ceil((this.deadline - Date.now()) / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   Exam.prototype.start = function (only) {
     if (!only) EOT.novaFx('start');
-    this.fixing = !!only; this.qs = only || shuffle(this.all).slice(0, this.count); this.i = 0; this.ans = []; this.flag = {}; this.picked = -1; this.fres = null; this.fnear = false; this.fnote = ''; this.confirm = false; this.timeUp = false;
+    this.fixing = !!only; this.qs = only || shuffle(this.all).slice(0, this.count); this.i = 0; this.ans = []; this.flag = {}; this.picked = -1; this.fres = null; this.fnear = false; this.fnote = ''; this.confirm = false; this.timeUp = false; this.warned = false;
     this.run = only ? 'practice' : this.mode;   /* lượt sửa câu sai luôn báo đúng sai ngay */
     this.t0 = Date.now(); this.deadline = (!only && this.run === 'test' && this.limit) ? this.t0 + this.limit * 60000 : 0; this.phase = 'run'; this.render();
     if (!only) EOT.track('exam_start', { g: this.set.game, n: this.qs.length, m: this.run });
@@ -313,12 +335,14 @@
   Exam.prototype.onTick = function () {
     if (this.dead || this.phase !== 'run' || !this.deadline) return;
     var el = $('#ex-clock', this.root); if (el) { el.textContent = this.clock(); el.classList.toggle('low', this.deadline - Date.now() < 60000); }
+    if (!this.warned && this.limit > 1 && this.deadline - Date.now() < 60000) { this.warned = true; var lv = $('#ex-live', this.root); if (lv) lv.textContent = this.tx('last'); }
     if (Date.now() >= this.deadline) { this.timeUp = true; this.finish(); }
   };
   Exam.prototype.finish = function () {
-    var x = this; this.ms = Date.now() - this.t0; this.phase = 'done'; this.confirm = false; var sc = this.score(), n = this.total();
+    var x = this; this.ms = Date.now() - this.t0; if (this.timeUp && this.deadline) this.ms = this.deadline - this.t0; this.phase = 'done'; this.confirm = false; var sc = this.score(), n = this.total();
+    if (!this.fixing) this.forget();
     if (!this.fixing) {
-      this.firstScore = { sc: sc, n: n, ms: this.ms }; this.filter = 'all';
+      this.firstScore = { sc: sc, n: n, ms: this.ms, up: this.timeUp }; this.filter = 'all';
       this.sheet = this.qs.map(function (q, i) { return { q: q, mine: qDone(q, x.ans[i]) ? x.ans[i] : (q.fill ? [] : -1), flag: !!x.flag[i] }; });
       EOT.track('exam_finish', { n: n, m: this.run });   /* không gửi điểm: trang Dữ liệu cam kết kết quả bài kiểm tra chỉ nằm trên máy người học */
     }
@@ -336,11 +360,19 @@
       return '<button type="button" class="aopt c' + k + st.cls + '" data-pick="' + k + '"' + (st.off ? ' disabled' : '') + (st.on !== undefined ? ' aria-pressed="' + st.on + '"' : '') + '><span class="aopt-s" aria-hidden="true">' + SHAPES[k] + '</span><span class="aopt-l">' + LET[k] + '</span><span class="aopt-t">' + rich(o) + '</span></button>'; }).join('') + '</div>';
   };
   Exam.prototype.render = function () {
+    this.persist();
     var x = this, t = function (k) { return x.t(k); }, b = this.body, pr = $('#st-prog', this.root); this.tools();
     /* sang câu khác hoặc sang màn khác thì đưa khung về đầu, để trên điện thoại luôn thấy câu hỏi trước các lựa chọn */
     var at = this.phase + ':' + (this.phase === 'run' ? this.i : ''); if (at !== this._at) { this._at = at; b.scrollTop = 0; }
     if (this.phase === 'setup') {
       var counts = [5, 10, 20].filter(function (n) { return n < x.all.length; }); counts.push(this.all.length); pr.innerHTML = '';
+      if (this.fixed) {
+        b.innerHTML = '<div class="exam-setup exam-fixed"><div class="exam-nova">' + EOT.nova('wave') + '</div><p class="eyebrow">' + esc(this.tx('fixed')) + ' · ' + esc(EOT.subjLabel(this.set)) + '</p><h1 class="setup-title">' + rich(this.set.title) + '</h1>' +
+          '<p class="xf-facts"><strong>' + this.fixed.limit + ' ' + esc(t('min')) + '</strong><span>' + this.fixed.count + ' ' + esc(this.tx('qn')) + '</span></p>' +
+          '<ul class="xf-rules" id="ex-rules">' + ['r1', 'r2', 'r3', 'r4'].map(function (k) { return '<li>' + esc(x.tx(k)) + '</li>'; }).join('') + '</ul>' +
+          '<div class="row"><button type="button" class="btn btn-primary btn-lg" data-act="start" id="ex-start">' + esc(t('start')) + '</button></div></div>';
+        return;
+      }
       b.innerHTML = '<div class="exam-setup"><div class="exam-nova">' + EOT.nova('wave') + '</div><p class="eyebrow">' + esc(t('exam')) + ' · ' + esc(EOT.subjLabel(this.set)) + '</p><h1 class="setup-title">' + rich(this.set.title) + '</h1>' +
         '<div class="field"><span class="label" id="lb-exm">' + esc(t('xmode')) + '</span><div class="seg seg-wrap" role="group" aria-labelledby="lb-exm">' + [['practice', t('xpractice')], ['test', t('xtest')]].map(function (m) { return '<button type="button" class="seg-b' + (x.mode === m[0] ? ' on' : '') + '" data-xmode="' + m[0] + '" aria-pressed="' + (x.mode === m[0]) + '">' + esc(m[1]) + '</button>'; }).join('') + '</div></div>' +
         '<p class="muted" id="ex-hint">' + esc(t(this.mode === 'test' ? 'xtestHint' : 'xpracticeHint')) + '</p>' +
@@ -451,7 +483,7 @@
     else if (a === 'restart') { this.firstScore = null; this.sheet = null; this.phase = 'setup'; this.render(); }
     else if (a === 'cards') { if (this.hooks.onStudy) this.hooks.onStudy(this.set); }
     else if (a === 'copy') {
-      var fs = this.firstScore, text = 'Engonow Teach · ' + EOT.plain(this.set.title) + ' · ' + fs.sc + '/' + fs.n + ' ' + this.t(fs.n !== (this.sheet || []).length ? 'fpoints' : 'correct') + ' (' + Math.round(fs.sc / fs.n * 100) + '%) · ' + this.dur(fs.ms) + ' · ' + new Date().toLocaleDateString('vi-VN');
+      var fs = this.firstScore, text = 'Engonow Teach · ' + EOT.plain(this.set.title) + ' · ' + fs.sc + '/' + fs.n + ' ' + this.t(fs.n !== (this.sheet || []).length ? 'fpoints' : 'correct') + ' (' + Math.round(fs.sc / fs.n * 100) + '%) · ' + this.dur(fs.ms) + (this.fixed ? ' · ' + this.tx('timed') + ' ' + this.fixed.limit + ' ' + this.t('min') + (fs.up ? ' · ' + this.tx('ran') : '') : '') + ' · ' + new Date().toLocaleDateString('vi-VN');
       EOT.copyText(text).then(function () { var m = $('#ex-msg', x.root); if (m) { m.textContent = x.t('copied'); m.className = 'form-msg ok'; } }, function () { var m = $('#ex-msg', x.root); if (m) { m.textContent = x.t('noCopy'); m.className = 'form-msg no'; } });
     }
     else if (a === 'full') toggleFull(this.root);

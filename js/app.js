@@ -17,10 +17,11 @@
   function playSet(set) { state.playSet = set; go('play'); }
   function backFrom(set) { return set && set.source === 'library' ? (state.from === 'path' ? 'path' : 'library') : 'mysets'; }
   function openStudy(set) { state.studySet = set; state.back = backFrom(set); go('study'); }
-  function openExam(set) { state.examSet = set; state.back = backFrom(set); go('exam'); }
+  function openExam(set) { state.examSet = set; state.examFixed = null; state.back = backFrom(set); go('exam'); }
   /* link giao cho học sinh: bộ trong thư viện dùng mã ngắn; bộ tự soạn mang cả nội dung trong link (chỉ trên teach.engonow.com) */
-  function linkFor(kind, s) {
+  function linkFor(kind, s, fx) {
     var web = EOT.CONFIG.env === 'web', base = String(web ? EOT.CONFIG.siteUrl : EOT.CONFIG.joinBase);
+    if (kind === 'test') kind = 'test-' + fx.limit + '-' + fx.count;   /* bài test tính giờ: #test-<phút>-<số câu, 0 là tất cả>-<mã bộ> */
     if (s.source === 'library') return base + '#' + kind + '-' + s.id;
     return web ? base + '#' + kind + '.' + EOT.encodeSet(s).slice(5) : '';
   }
@@ -426,6 +427,19 @@
   }
 
   /* ───────── Giao bài cho học sinh: link và mã QR, không cần tài khoản ───────── */
+  function assignTestCard(s) {
+    var tt = state.assignTest || (state.assignTest = { limit: 15, count: 10 }), nq = EOT.toQuiz(s, s.game === 'fill' ? 'fill' : 'quiz').length;
+    var counts = [5, 10, 20].filter(function (n) { return n < nq; }); if (counts.indexOf(tt.count) < 0) tt.count = 0;
+    var url = linkFor('test', s, tt), qr = qrFor(url);
+    function seg(id, label, attr, vals, cur, text) { return '<div class="field"><span class="label" id="' + id + '">' + label + '</span><div class="seg seg-sm seg-wrap" role="group" aria-labelledby="' + id + '">' + vals.map(function (n) { return '<button type="button" class="seg-b' + (cur === n ? ' on' : '') + '" ' + attr + '="' + n + '" aria-pressed="' + (cur === n) + '">' + text(n) + '</button>'; }).join('') + '</div></div>'; }
+    return '<article class="assign-card assign-test" id="as-test"><span class="badge">Đồng hồ đếm ngược</span><h2>Bài test tính giờ</h2><p class="muted">Thầy cô đặt số phút và số câu. Học sinh bấm Bắt đầu là đồng hồ chạy; hết giờ bài tự nộp, rồi các em xem điểm và đáp án.</p>' +
+      seg('lb-tm', 'Thời gian', 'data-tmin', [1, 5, 10, 15, 20, 30, 45], tt.limit, function (n) { return n === 1 ? '1 phút (thử nhanh)' : n + ' phút'; }) +
+      seg('lb-tc', 'Số câu', 'data-tcount', counts.concat([0]), tt.count, function (n) { return n ? n + ' câu' : 'Tất cả (' + nq + ')'; }) +
+      (url ? (qr ? '<div class="qr">' + qr + '</div>' : '<p class="muted small">Link này dài quá nên không tạo được mã QR. Thầy cô gửi link qua tin nhắn của lớp.</p>') +
+          '<p class="assign-link" id="as-link-test">' + esc(url) + '</p><button type="button" class="btn btn-primary" data-copy="test">Sao chép link</button>'
+        : '<p class="draft-note">Link cho bộ đề tự soạn sẽ bật khi trang chạy trên teach.engonow.com. Ở bản xem thử, thầy cô mở trực tiếp bằng nút bên dưới.</p>') +
+      '<button type="button" class="btn btn-line" data-open="test">Làm thử ngay</button></article>';
+  }
   function viewAssign() {
     var s = state.assignSet, web = EOT.CONFIG.env === 'web', lib = s.source === 'library';
     function card(kind, badge, title, text) {
@@ -440,14 +454,20 @@
       '<p class="lead">' + (web ? 'Học sinh quét mã hoặc mở link là học được ngay trên điện thoại, không cần tài khoản.' : 'Trên teach.engonow.com, học sinh quét mã hoặc mở link là học được ngay, không cần tài khoản.') + '</p>' +
       (web || !lib ? '' : '<p class="draft-note"><span class="tag">Bản xem thử</span> Link dưới đây trỏ về bản xem thử trên claude.ai. Khi bản xem thử được chia sẻ công khai, ai có link cũng mở được thẻ ghi nhớ và bài kiểm tra; phòng Đấu trường và Thảo luận thì vẫn cần đăng nhập Claude cho tới khi trang lên teach.engonow.com.</p>') +
       '<div class="assign-grid">' + card('hoc', 'Thẻ ghi nhớ', 'Tự ôn bằng thẻ', 'Ba chế độ: Lật thẻ, Học, Gõ đáp án. Tiến độ lưu trên máy của học sinh.') +
-        (EOT.canArena(s) ? card('thi', 'Bài kiểm tra', s.game === 'fill' ? 'Điền từ tự làm' : 'Trắc nghiệm tự làm', 'Học sinh làm bài, xem điểm và câu cần xem lại, rồi sao chép kết quả gửi cho thầy cô.') : '') +
+        (EOT.canArena(s) ? card('thi', 'Bài kiểm tra', s.game === 'fill' ? 'Điền từ tự làm' : 'Trắc nghiệm tự làm', 'Học sinh làm bài, xem điểm và câu cần xem lại, rồi sao chép kết quả gửi cho thầy cô.') + assignTestCard(s) : '') +
         (EOT.canArena(s) ? '<article class="assign-card"><span class="badge">Đấu trường</span><h2>Chơi trực tiếp cả lớp</h2><p class="muted">Thầy cô mở phòng trên màn chiếu, học sinh quét mã QR của phòng. Chọn cả lớp cùng trả lời từng câu, hoặc mỗi em tự làm cả bài.</p><button type="button" class="btn btn-primary" data-open="arena">Mở đấu trường</button></article>' : '') +
       '</div><div class="row"><button type="button" class="btn btn-quiet" data-open="back">Quay lại</button></div></section>';
   }
   function bindAssign() {
     view.onclick = function (e) {
       var b = e.target.closest('button'); if (!b) return; var s = state.assignSet;
-      if (b.dataset.copy) { EOT.copyText(linkFor(b.dataset.copy, s)).then(function () { toast('Đã sao chép link. Dán vào tin nhắn của lớp.', 'ok'); }, function () { toast('Trình duyệt không cho sao chép tự động. Thầy cô bôi đen link rồi sao chép.', 'no'); }); }
+      if (b.dataset.tmin || b.dataset.tcount !== undefined) {
+        var tt = state.assignTest, sel = b.dataset.tmin ? '[data-tmin="' + b.dataset.tmin + '"]' : '[data-tcount="' + b.dataset.tcount + '"]';
+        if (b.dataset.tmin) tt.limit = +b.dataset.tmin; else tt.count = +b.dataset.tcount;
+        var box = document.getElementById('as-test'); if (box) { box.outerHTML = assignTestCard(s); var nb = view.querySelector('#as-test ' + sel); if (nb) nb.focus(); }
+      }
+      else if (b.dataset.open === 'test') { state.examSet = s; state.examFixed = { limit: state.assignTest.limit, count: state.assignTest.count }; state.assignBack = state.back; state.back = 'assign'; go('exam'); }
+      else if (b.dataset.copy) { EOT.copyText(linkFor(b.dataset.copy, s, state.assignTest)).then(function () { toast('Đã sao chép link. Dán vào tin nhắn của lớp.', 'ok'); }, function () { toast('Trình duyệt không cho sao chép tự động. Thầy cô bôi đen link rồi sao chép.', 'no'); }); }
       else if (b.dataset.open === 'hoc') { var bk = state.back; openStudy(s); state.back = 'assign'; state.assignBack = bk; }
       else if (b.dataset.open === 'thi') { var bk2 = state.back; openExam(s); state.back = 'assign'; state.assignBack = bk2; }
       else if (b.dataset.open === 'arena') { state.liveSet = s; go('arena'); }
@@ -496,12 +516,22 @@
     /* #join-<mã 6 số>.<khoá công khai của phòng>: khoá có trong mã QR và link, để điện thoại bỏ tin giả danh giáo viên */
     var jm = /^join(?:-(\d{6})(?:\.([A-Za-z0-9_-]{40,200}))?)?$/.exec(h); if (jm) { state.joinPin = jm[1] || ''; state.joinKey = jm[2] || ''; return 'join'; }
     /* link giao bài: #hoc-<mã bộ trong thư viện>, #thi-<mã>; trên web còn có #hoc.<nội dung bộ đề> và #thi.<nội dung> */
+    var tm = /^test-(\d{1,3})-(\d{1,3})([-.])(.+)$/.exec(h);
+    if (tm) {
+      var ts = null, tl = +tm[1], tc = +tm[2];
+      if (tl >= 1 && tl <= 180) {
+        if (tm[3] === '-') { if (/^[A-Za-z0-9-]{2,40}$/.test(tm[4])) ts = findSet(tm[4]); }
+        else if (EOT.CONFIG.env === 'web') { try { ts = EOT.decodeSet('EOT1.' + tm[4]); ts.id = 'l' + EOT.hash(tm[4]); } catch (e) { ts = null; } }
+      }
+      if (ts && EOT.canArena(ts)) { state.back = 'home'; state.examSet = ts; state.examFixed = { limit: tl, count: tc }; return 'exam'; }
+      toast('Link này không mở được bài test. Bạn kiểm tra lại link, hoặc hỏi thầy cô.', 'no'); history.replaceState(null, '', '#library'); return 'library';
+    }
     var dm = /^(hoc|thi)([-.])(.+)$/.exec(h);
     if (dm) {
       var ds = null;
       if (dm[2] === '-') { if (/^[A-Za-z0-9-]{2,40}$/.test(dm[3])) ds = findSet(dm[3]); }
       else if (EOT.CONFIG.env === 'web') { try { ds = EOT.decodeSet('EOT1.' + dm[3]); ds.id = 'l' + EOT.hash(dm[3]); } catch (e) { ds = null; } }
-      if (ds && (dm[1] === 'hoc' || EOT.canArena(ds))) { state.back = 'home'; if (dm[1] === 'hoc') { state.studySet = ds; return 'study'; } state.examSet = ds; return 'exam'; }
+      if (ds && (dm[1] === 'hoc' || EOT.canArena(ds))) { state.back = 'home'; if (dm[1] === 'hoc') { state.studySet = ds; return 'study'; } state.examSet = ds; state.examFixed = null; return 'exam'; }
       toast('Link này không mở được bộ đề. Bạn kiểm tra lại link, hoặc hỏi thầy cô.', 'no'); history.replaceState(null, '', '#library'); return 'library';
     }
     return ROUTES.indexOf(h) >= 0 ? h : 'home';
@@ -530,7 +560,7 @@
     }
     else if (r === 'exam') {
       if (!state.examSet) { history.replaceState(null, '', '#library'); return render(); }
-      state.session = new EOT.Exam(view, state.examSet, { onExit: function () { go(state.back || 'library'); }, onStudy: function (st) { var bk = state.back; openStudy(st); state.back = bk; } });
+      state.session = new EOT.Exam(view, state.examSet, { fixed: state.examFixed, onExit: function () { go(state.back || 'library'); }, onStudy: function (st) { var bk = state.back; openStudy(st); state.back = bk; } });
     }
     else if (r === 'assign') {
       if (!state.assignSet) { history.replaceState(null, '', '#library'); return render(); }
