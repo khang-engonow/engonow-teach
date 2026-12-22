@@ -50,6 +50,23 @@
   function langSeg(lang, label) {
     return '<div class="seg seg-sm" role="group" aria-label="' + esc(label) + '"><button type="button" class="seg-b' + (lang === 'vi' ? ' on' : '') + '" data-lang="vi" aria-pressed="' + (lang === 'vi') + '">VI</button><button type="button" class="seg-b' + (lang === 'en' ? ' on' : '') + '" data-lang="en" aria-pressed="' + (lang === 'en') + '">EN</button></div>';
   }
+  /* đọc to bằng giọng có sẵn của máy (giai đoạn 1): chỉ cho bộ đề tiếng Anh, chỉ đọc mặt không có chữ tiếng Việt */
+  var VN = /[\u0102\u0103\u0110\u0111\u0128\u0129\u0168\u0169\u01A0\u01A1\u01AF\u01B0\u1EA0-\u1EF9\u00C0-\u00C3\u00C8-\u00CA\u00CC\u00CD\u00D2-\u00D5\u00D9\u00DA\u00DD\u00E0-\u00E3\u00E8-\u00EA\u00EC\u00ED\u00F2-\u00F5\u00F9\u00FA\u00FD]/;
+  function sayText(set, c) {
+    if (!set || set.subject !== 'en' || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return '';
+    var cand = [c.f, c.b], i, p;
+    for (i = 0; i < cand.length; i++) { p = EOT.plain(cand[i] || '').replace(/_{2,}/g, ' ').trim(); if (p && p.length <= 200 && /[A-Za-z]{2}/.test(p) && !VN.test(p) && p.indexOf('$') < 0) return p; }
+    return '';
+  }
+  function say(text) {
+    try {
+      var sy = window.speechSynthesis; sy.cancel(); var u = new window.SpeechSynthesisUtterance(text), en = (sy.getVoices() || []).filter(function (v) { return /^en[-_]/i.test(v.lang); });
+      var v = en.filter(function (x) { return /^en[-_]GB/i.test(x.lang); })[0] || en[0];   /* ưu tiên giọng Anh; máy không có thì dùng giọng tiếng Anh đầu tiên */
+      u.lang = v ? v.lang : 'en-GB'; if (v) u.voice = v; u.rate = .92; sy.speak(u);
+    } catch (e) {}
+  }
+  function hush() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
+  var SAY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   function sizeCls(text) { var n = EOT.plain(text).length; return n > 110 ? ' xlong' : (n > 44 ? ' long' : ''); }
 
   /* ═════════ Thẻ ghi nhớ ═════════ */
@@ -69,7 +86,7 @@
   }
   Study.prototype.t = function (k) { return T[this.lang][k] || T.vi[k] || k; };
   Study.prototype.later = function (fn, ms) { var id = setTimeout(fn, REDUCED ? Math.min(ms, 200) : ms); this.timers.push(id); };
-  Study.prototype.destroy = function () { this.dead = true; this.timers.forEach(clearTimeout); document.removeEventListener('keydown', this._key); if (this.offSwipe) this.offSwipe(); leave(); };
+  Study.prototype.destroy = function () { hush(); this.dead = true; this.timers.forEach(clearTimeout); document.removeEventListener('keydown', this._key); if (this.offSwipe) this.offSwipe(); leave(); };
   Study.prototype.q = function (c) { return this.swap ? c.b : c.f; };
   Study.prototype.a = function (c) { return this.swap ? c.f : c.b; };
   /* phần thêm ở mặt sau thẻ: định nghĩa tiếng Anh, câu ví dụ (gạch chân thuật ngữ nếu có trong câu), ghi chú */
@@ -151,6 +168,7 @@
       b.innerHTML = '<div class="fc"><button type="button" class="fcard' + (this.up ? ' up' : '') + '" id="fcard" aria-label="' + esc((this.up ? this.a(c) : this.q(c)) + '. ' + t('flip')) + '" aria-pressed="' + this.up + '"><span class="fcard-in">' +
           '<span class="fcard-face fcard-f' + sizeCls(this.q(c)) + '">' + rich(this.q(c)) + '</span><span class="fcard-face fcard-b' + (this.extra(c) ? ' has-more long' : sizeCls(this.a(c))) + '">' + (this.extra(c) ? '<span class="fc-stack"><span class="fc-mean">' + rich(this.a(c)) + '</span>' + this.extra(c) + '</span>' : rich(this.a(c))) + '</span></span>' +
           (isKnown ? '<span class="fcard-tag">' + esc(t('known')) + '</span>' : '') + '</button>' +
+        (sayText(this.set, c) ? '<button type="button" class="btn btn-quiet fc-say" id="fc-say" data-act="say" title="' + esc(this.lang === 'en' ? 'Key: L' : 'Phím tắt: L') + '">' + SAY_ICON + '<span>' + esc(this.lang === 'en' ? 'Listen' : 'Nghe đọc') + '</span></button>' : '') +
         '<p class="muted small fc-hint">' + esc(t('tapFlip')) + '</p>' +
         '<div class="fc-actions"><button type="button" class="btn btn-quiet fc-nav" data-act="prev" aria-label="' + esc(t('prev')) + '"' + (this.i ? '' : ' disabled') + '>←</button>' +
           '<button type="button" class="btn btn-line btn-lg" data-act="no">' + esc(t('unknown')) + '</button><button type="button" class="btn btn-ok btn-lg" data-act="yes">' + esc(t('known')) + '</button>' +
@@ -205,6 +223,7 @@
     }
   };
   Study.prototype.step = function (d, markAs) {
+    hush();
     if (this.over || this.mode !== 'flip') return;
     if (markAs !== undefined) {
       var id = this.deck[this.i];
@@ -235,6 +254,7 @@
     else if (b.dataset.lang) { this.lang = b.dataset.lang; this.render(); }
     else if (b.dataset.mode) this.begin(b.dataset.mode);
     else if (b.dataset.pick !== undefined) this.pick(+b.dataset.pick);
+    else if (a === 'say') { var sc = this.cards[this.deck[this.i]], st = sc && sayText(this.set, sc); if (st) say(st); }
     else if (a === 'yes') this.step(1, true); else if (a === 'no') this.step(1, false);
     else if (a === 'prev') this.step(-1); else if (a === 'next') this.step(1);
     else if (a === 'go') { this.advance(); this.render(); }
@@ -253,6 +273,7 @@
     if (this.mode === 'flip' && !this.over) {
       if (e.key === 'ArrowRight') { e.preventDefault(); this.step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); this.step(-1); }
       else if (e.key === '1') this.step(1, false); else if (e.key === '2') this.step(1, true);
+      else if (e.key === 'l' || e.key === 'L') { var kc = this.cards[this.deck[this.i]], kt = kc && sayText(this.set, kc); if (kt) say(kt); }
       else if ((e.key === ' ' || e.key === 'Enter') && tag !== 'BUTTON' && tag !== 'A') { e.preventDefault(); this.flipCard(); }
     } else if (this.mode === 'learn' && !this.over && this.picked < 0) {
       var k = '1234'.indexOf(e.key); if (k < 0) k = 'abcd'.indexOf(String(e.key).toLowerCase()); if (k >= 0) this.pick(k);

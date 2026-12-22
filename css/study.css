@@ -125,3 +125,7 @@
 .xf-rules { margin: 0; padding-left: 1.25em; display: grid; gap: 8px; max-width: 40rem; }
 .assign-card.assign-test { box-shadow: 5px 5px 0 var(--garnet-deep); }
 .assign-test .field { width: 100%; }
+
+/* đọc to bằng giọng của máy */
+.fc-say { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; font-weight: 700; }
+.fc-say svg { flex: none; }
