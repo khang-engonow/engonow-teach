@@ -171,29 +171,6 @@
     sheet: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="4"/><path d="M7 18h34M7 29h34M19 7v34"/><rect x="7" y="7" width="34" height="11" class="ic-fill"/></svg>',
     book: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-11-4-17-2v27c6-2 12-2 17 2 5-4 11-4 17-2V10c-6-2-12-2-17 2z"/><path d="M24 12v27"/></svg>'
   };
-  function heroDiagram() {
-    var INK = '#1F2937', COL = ['#BA3638', '#1F2937', '#FFF7F2', '#6C757D'], OPTS = ['go', 'going', 'goes', 'went'], POS = [[46, 118], [268, 118], [46, 176], [268, 176]];
-    var tiles = OPTS.map(function (o, i) {
-      var x = POS[i][0], y = POS[i][1];
-      return '<g class="hd-tile' + (i === 2 ? ' hd-key' : ' hd-other') + '"><rect x="' + x + '" y="' + y + '" width="206" height="46" rx="11" fill="' + COL[i] + '" stroke="' + INK + '" stroke-width="3"/>' +
-        '<text x="' + (x + 16) + '" y="' + (y + 31) + '" class="hd-l' + (i === 2 ? ' hd-dark' : '') + '">' + 'ABCD'.charAt(i) + '&#160;&#160;' + o + '</text></g>';
-    }).join('');
-    function badge(cls, x, y, n) { return '<g class="hd-badge ' + cls + '"><circle cx="' + x + '" cy="' + y + '" r="14" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 6) + '" class="hd-n">' + n + '</text></g>'; }
-    var qr = ''; [[0, 0], [1, 0], [2, 0], [4, 0], [0, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [4, 2], [3, 3], [4, 3], [0, 4], [2, 4], [4, 4]].forEach(function (c) { qr += '<rect x="' + (436 + c[0] * 8) + '" y="' + (30 + c[1] * 8) + '" width="8" height="8" fill="' + INK + '"/>'; });
-    var phones = [[92, 2], [228, 0], [364, 2]].map(function (p, k) {
-      var x = p[0], pick = p[1], mini = '';
-      COL.forEach(function (c, i) { mini += '<rect class="' + (i === pick ? 'hd-tap' : '') + '" x="' + (x + 9 + (i % 2) * 24) + '" y="' + (318 + Math.floor(i / 2) * 22) + '" width="21" height="18" rx="4" fill="' + c + '" stroke="' + INK + '" stroke-width="1.6"/>'; });
-      return '<g class="hd-ph hd-p' + (k + 1) + '"><path class="hd-wire" d="M' + (x + 32) + ' 298V262"/><rect x="' + x + '" y="298" width="64" height="100" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="3"/><path d="M' + (x + 24) + ' 388h16" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' + mini + '</g>';
-    }).join('');
-    return '<svg class="hd" viewBox="0 0 520 410" role="img" aria-label="Sơ đồ: câu hỏi hiện trên màn chiếu, ba điện thoại của học sinh gửi đáp án lên, màn chiếu đếm số lượt chọn rồi hiện đáp án đúng">' +
-      '<rect x="36" y="22" width="460" height="236" rx="18" fill="#BA3638"/><rect x="28" y="14" width="460" height="236" rx="18" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' +
-      '<rect x="46" y="30" width="170" height="34" rx="17" fill="' + INK + '"/><text x="62" y="53" class="hd-pin">Mã phòng  482 913</text>' +
-      '<rect x="428" y="22" width="56" height="56" rx="8" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + qr +
-      '<text x="48" y="100" class="hd-q">She ___ to school by bike.</text>' + tiles +
-      badge('hd-b-a', 232, 141, 1) + badge('hd-b-c1', 232, 199, 1) + badge('hd-b-c2', 232, 199, 2) +
-      '<g class="hd-ok"><rect x="42" y="172" width="214" height="54" rx="14" fill="none" stroke="#38761D" stroke-width="5"/><circle cx="60" cy="176" r="13" fill="#38761D" stroke="' + INK + '" stroke-width="2.5"/><path d="M54 176l4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>' +
-      phones + '</svg>';
-  }
   function viewHome() {
     var plays = GAME_ROWS.map(function (g) {
       return g[0] === 'wheel' ? '<a class="tile" href="#wheel">' + g[1] + '</a>' : '<button type="button" class="tile" data-play="' + g[3] + '">' + g[1] + '</button>';
@@ -202,19 +179,8 @@
       var n = t.units.reduce(function (k, u) { return k + u.sets.length; }, 0);
       return '<a class="trk k' + (i % 4) + '" href="#path" data-ptrack="' + esc(t.id) + '"><span class="trk-n">' + t.units.length + '</span><span class="trk-t">' + esc(t.short) + '</span><span class="trk-s">' + t.units.length + ' bài, ' + n + ' bộ</span></a>';
     }).join('');
-    return '<section class="wrap joinbar"><form class="joinbar-in" id="home-join" novalidate><label for="hj-pin"><strong>Học sinh:</strong> nhập mã phòng thầy cô đang chiếu</label>' +
-        '<div class="joinbar-row"><input class="input pin-input" id="hj-pin" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" placeholder="6 chữ số" aria-describedby="hj-msg"><button type="submit" class="btn btn-primary">Vào phòng</button></div>' +
-        '<p class="form-msg no" id="hj-msg" aria-live="polite"></p></form></section>' +
-      '<section class="hero hero2 wrap"><div class="hero-copy">' +
-          '<h1>Mở lên là cả lớp cùng ôn.</h1>' +
-          '<p class="lead">Chọn một bài, chiếu lên màn hình, cả lớp trả lời bằng điện thoại. Không cần tài khoản.</p>' +
-          '<div class="row"><a class="btn btn-primary btn-lg" href="#path">Chọn bài có sẵn</a><a class="btn btn-line btn-lg" href="#editor" data-new="1">Tải bài của tôi lên</a></div></div>' +
-        '<div class="hero-side hero-fig"><div class="hero-nova">' + EOT.nova('wave') + '</div>' + heroDiagram() + '</div></section>' +
-      '<section class="wrap block"><ol class="flow" aria-label="Ba bước của một tiết học">' +
-          '<li><span class="flow-n">1</span><h3>Chọn bài</h3><p>' + LIB.length + ' bộ có sẵn, hoặc file Excel của thầy cô.</p></li>' +
-          '<li><span class="flow-n">2</span><h3>Chiếu lên</h3><p>Mã QR và mã phòng hiện trên màn hình.</p></li>' +
-          '<li><span class="flow-n">3</span><h3>Cả lớp chơi</h3><p>Xong là thấy câu nào cả lớp còn sai.</p></li></ol></section>' +
-      '<section class="wrap block"><div class="block-head"><h2>Một bài, dùng ở ba nơi</h2><p class="muted">Bấm vào ô nào là thử được ngay ô đó.</p></div>' +
+    return EOT.NovaUI.welcome(DEMO_STUDY,LIB.length) +
+      '<section class="wrap block"><div class="block-head"><h2>Thử nhanh trò chơi</h2><p class="muted">Chọn hoạt động để chơi với bộ đề mẫu.</p></div>' +
         '<div class="usemap" id="usemap"><div class="um-hub"><span class="um-ic">' + ICON.book + '</span><strong>Bài của thầy cô</strong><span class="muted small">từ thư viện hoặc file Excel</span></div>' +
           '<div class="um-rows">' +
             '<div class="um-row"><div class="um-where"><span class="um-ic">' + ICON.screen + '</span><div><h3>Trên màn chiếu</h3><p>Cả lớp chơi theo đội</p></div></div><div class="um-tiles">' + plays + '</div></div>' +
@@ -249,9 +215,13 @@
     var hj = $('#home-join'); if (hj) hj.onsubmit = function (e) {
       e.preventDefault(); var v = ($('#hj-pin').value || '').replace(/\D/g, '');
       if (v.length !== 6) { $('#hj-msg').textContent = 'Mã phòng gồm 6 chữ số, hiện trên màn chiếu của thầy cô.'; $('#hj-pin').focus(); return; }
-      location.hash = 'join-' + v;
+      if ($('#nu-channel').value === 'studio') {
+        location.assign(EOT.NovaUI.url(true)+'?join='+v+'&enter=1');
+      } else location.hash = 'join-' + v;
     };
-    var f = $('#signup'); if (f) f.onsubmit = function (e) {
+    var f = $('#signup');
+    if(f && !EOT.CONFIG.leadEndpoint){f.parentElement.remove();return;}
+    if (f) f.onsubmit = function (e) {
       e.preventDefault();
       var email = $('#su-email').value.trim(), ok = $('#su-ok').checked, msg = $('#su-msg');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Email chưa đúng dạng. Ví dụ: ten@truong.edu.vn.'; msg.className = 'form-msg no'; $('#su-email').focus(); return; }
@@ -287,13 +257,13 @@
       (s.nocopy ? '' : it('study', 'Thẻ ghi nhớ', 'Lật thẻ, tự ôn')) + (arena ? it('exam', 'Kiểm tra', 'Bài tự làm, có chấm điểm') : '') + it('assign', 'Giao bài', 'Link và mã QR cho học sinh') +
       (mine ? it('edit', 'Sửa') + it('code', 'Sao chép mã', 'Gửi cho đồng nghiệp') + (EOT.CONFIG.env === 'web' ? it('link', 'Sao chép link') : '') + it('file', 'Xuất file') + it('del', 'Xoá', '', 'dd-stay dd-danger')
         : (s.nocopy ? '' : it('copy', 'Sao chép để sửa', 'Thành bộ đề của thầy cô')));
-    return '<article class="set"><p class="set-game">' + (codeOf(s) ? '<span class="set-no">' + esc(codeOf(s)) + '</span>' : '') + esc(GAMES[s.game].vi) + '</p><h3 class="set-title">' + rich(s.title) + '</h3><p class="muted small">' + metaLine(s) + '</p><p class="muted small">' + esc(EOT.countLabel(s)) + '</p>' +
+    return '<article class="set" data-subject-tone="' + esc(s.subject) + '"><p class="set-game">' + (codeOf(s) ? '<span class="set-no">' + esc(codeOf(s)) + '</span>' : '') + esc(GAMES[s.game].vi) + '</p><h3 class="set-title">' + rich(s.title) + '</h3><p class="muted small">' + metaLine(s) + '</p><p class="muted small">' + esc(EOT.countLabel(s)) + '</p>' +
       '<div class="set-actions"><button type="button" class="btn btn-primary" data-act="' + top[0] + '" data-id="' + id + '">' + top[1] + '</button>' +
       '<details class="dd set-dd"><summary class="dd-btn" aria-label="Thêm cách dùng bộ đề ' + esc(EOT.plain(s.title)) + '">Thêm</summary><div class="dd-menu" role="group" aria-label="Cách dùng khác">' + items + '</div></details></div></article>';
   }
   function viewLibrary() {
     var f = state.filter;
-    return '<section class="wrap page"><p class="eyebrow">Thư viện</p><h1>Bộ đề của Đội ngũ học thuật Engonow</h1>' +
+    return '<section class="wrap page"><p class="eyebrow">Thư viện</p><h1>Thư viện bộ đề</h1>' +
       '<p class="lead">' + LIB.length + ' bộ đề, đánh số theo bốn lộ trình: lớp 6 đến 9 theo Chương trình giáo dục phổ thông 2018, collocation B2 theo 20 chủ đề, bộ luyện theo định dạng đề tốt nghiệp THPT và phần Tiếng Anh của V-ACT. Thầy cô gõ từ cần tìm, hoặc mở <a href="#path">Lộ trình</a> để dạy theo thứ tự.</p>' +
       '<p class="draft-note"><span class="tag">Bản nháp</span> Các bộ đề đang chờ Bộ phận Học thuật của Engonow duyệt trước khi dùng trong lớp.</p>' +
       '<div class="lib-tools"><div class="field"><label class="label" for="lib-q">Tìm bộ đề</label><input class="input" type="search" id="lib-q" autocomplete="off" placeholder="Gõ tên bài, mã bài hoặc một từ trong bài: raise awareness, phân số, COL-04, V-ACT" value="' + esc(f.q) + '"></div>' +
@@ -541,6 +511,9 @@
     if (state.session) { state.session.destroy(); state.session = null; }
     view.onclick = view.oninput = view.onchange = null;
     state.route = r;
+    document.body.dataset.route=r;
+    var prevGuide=view.querySelector(':scope > .nu-guide');
+    if(prevGuide)prevGuide.remove();
     $$('.nav a').forEach(function (a) { var on = a.getAttribute('href') === '#' + r; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (r === 'play') {
       if (!state.playSet) { history.replaceState(null, '', '#library'); return render(); }
@@ -568,6 +541,7 @@
       view.innerHTML = VIEWS[r]();
       if (r === 'home') bindHome(); else if (r === 'library' || r === 'mysets' || r === 'path') bindSets(); else if (r === 'editor') bindEditor();
     }
+    EOT.NovaUI.companion(r);
     document.title = ({ home: 'Engonow Teach', library: 'Thư viện bộ đề', mysets: 'Bộ đề của tôi', editor: 'Soạn bộ đề', play: 'Đang chơi', wheel: 'Vòng quay', arena: 'Đấu trường', discuss: 'Thảo luận', join: 'Vào phòng', about: 'Giới thiệu', privacy: 'Dữ liệu', study: 'Thẻ ghi nhớ', exam: 'Bài kiểm tra', assign: 'Giao bài', path: 'Lộ trình' }[r]) + (r === 'home' ? '' : ' · Engonow Teach');
     window.scrollTo(0, 0);
   }

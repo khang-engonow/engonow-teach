@@ -6,13 +6,14 @@
 <link rel="stylesheet" href="assets/math/katex.min.css">
 <link rel="stylesheet" href="studio-src/styles.css">
 <link rel="stylesheet" href="studio-src/classroom.css">
+<link rel="stylesheet" href="css/nova-ui.css">
 </head>
-<body>
+<body class="nova-app studio-app">
 <p class="review-bar"><strong>Bản dùng thử nội bộ</strong> · 122 bộ đề đang chờ duyệt học thuật.</p>
 
 <header class="studio-head">
   <div class="head-inner">
-    <a class="brand-lockup" href="#top" aria-label="EngoNow Teach Studio">
+    <a class="brand-lockup" href="index.html" aria-label="Trở về EngoNow Teach">
       <img src="assets/logo-engonow.png" alt="ENGONOW — Enlighten Your Goal Now" width="110" height="36">
       <span class="brand-sep" aria-hidden="true"></span>
       <span class="brand-sub">Teach</span>
@@ -21,14 +22,14 @@
 
     <nav class="pill-nav" id="pill-nav" role="tablist" aria-label="Không gian tương tác lớp học">
       <span class="pill-indicator" id="pill-indicator" aria-hidden="true"></span>
-      <button type="button" class="pill-tab" role="tab" aria-selected="true" data-tab="arena">Làm bài cùng nhau</button>
+      <button type="button" class="pill-tab" role="tab" aria-selected="true" data-tab="arena">Làm bài</button>
       <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="wall">Tường bài viết</button>
       <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="library">Ôn thẻ &amp; kho đề</button>
     </nav>
 
     <div class="head-actions">
       <button type="button" class="btn btn-ghost btn-sm" id="btn-sound-toggle" aria-pressed="false">Âm thanh: Tắt</button>
-      <button type="button" class="btn btn-primary btn-sm" id="btn-open-student">Vào phòng (HS)</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-open-student">Vào phòng</button>
     </div>
   </div>
 </header>
@@ -40,10 +41,10 @@
   <section class="tab-panel is-active" id="panel-arena" role="tabpanel" aria-label="Làm bài tập cùng nhau">
     <div class="stage-bar">
       <div class="stage-title-wrap">
-        <h1>Làm bài tập cùng nhau</h1>
+        <h1>Phòng học NOVA</h1>
         <div class="stage-meta">
           <span class="badge badge-cream" data-room-status>Chưa mở phòng</span>
-          <span>Mục tiêu chung 70% · Chuỗi đúng · Luyện lại · Ôn ba câu khó</span>
+          <span>Mục tiêu 70% · Ôn lại câu khó</span>
         </div>
       </div>
       <div class="room-controls">
@@ -66,7 +67,7 @@
     <div class="room-strip">
       <div class="qr-box" data-qr-box title="Mã QR để học sinh quét vào phòng"></div>
       <div>
-        <div style="font-size:13px;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Mã phòng lớp học (PIN 6 số)</div>
+        <div style="font-size:13px;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Mã phòng lớp học</div>
         <div class="pin-display tnum" data-pin-display>000 000</div>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <input type="url" class="text-input" data-site-url-input placeholder="Địa chỉ trang Studio cho học viên" aria-label="Trang Studio cho học viên" style="flex:1;min-width:240px;font-size:14px;min-height:38px;padding:6px 10px">
@@ -91,7 +92,7 @@
         <h2>Tường đoạn văn &amp; Bình luận trực tiếp qua QR</h2>
         <div class="stage-meta">
           <span class="badge badge-cream" data-room-status>Chưa mở phòng</span>
-          <span>Hiện đồng thời tất cả đoạn văn (tối đa 300 từ) · Bình luận &amp; 3 thẻ góp ý học thuật</span>
+          <span>Tối đa 300 từ · Góp ý và sửa bài</span>
         </div>
       </div>
       <div class="room-controls">
@@ -109,7 +110,7 @@
     <div class="room-strip">
       <div class="qr-box" data-qr-box title="Mã QR gửi đoạn văn và bình luận"></div>
       <div>
-        <div style="font-size:13px;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Mã QR Tường đoạn văn (PIN 6 số)</div>
+        <div style="font-size:13px;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Mã phòng lớp học</div>
         <div class="pin-display tnum" data-pin-display>000 000</div>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
           <input type="url" class="text-input" data-site-url-input placeholder="Địa chỉ trang Studio cho học viên" aria-label="Trang Studio cho học viên" style="flex:1;min-width:240px;font-size:14px;min-height:38px;padding:6px 10px">
@@ -232,6 +233,7 @@
       <button type="button" class="btn btn-ghost btn-sm" id="student-close">Đóng</button>
     </div>
     <div class="modal-body">
+      <div id="nu-student" aria-hidden="true"></div>
       <form id="student-join-form" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input type="text" inputmode="numeric" maxlength="7" class="text-input tnum" id="student-pin-input" aria-label="Mã phòng" placeholder="Nhập PIN 6 số" style="flex:1;min-width:140px;font-weight:700;letter-spacing:0.1em">
@@ -245,13 +247,9 @@
 </div>
 
 <!-- NOVA CORNER BAR -->
-<aside class="nova-dock" aria-label="Trợ lý lớp học NOVA">
-  <div class="nova-bubble" id="nova-bubble">Chào thầy cô! Sẵn sàng chiếu lớp với 122 bộ đề.</div>
-  <div class="nova-avatar" role="button" tabindex="0" aria-label="Linh vật NOVA">
-    <span class="nvx-sp" aria-hidden="true"></span>
-    <img id="nova-img" src="assets/nova/wave.webp" alt="Linh vật NOVA" width="54" height="54">
-  </div>
-</aside>
+<aside class="nova-dock" aria-label="NOVA"><div id="nova-scene"></div>
+  <img id="nova-img" src="assets/nova/wave.webp" alt="NOVA" width="320" height="320">
+  <p class="nova-bubble" id="nova-bubble" hidden></p></aside>
 
 <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 <div class="studio-toast" id="studio-toast" role="status" aria-live="polite"></div>
@@ -267,6 +265,7 @@
 <script defer src="js/config.js"></script>
 <script defer src="js/core.js"></script>
 <script defer src="js/learning.js"></script>
+<script defer src="js/nova-ui.js"></script>
 <script defer src="js/library.js"></script>
 <script defer src="js/library2.js"></script>
 <script defer src="js/library3.js"></script>

@@ -76,11 +76,35 @@
     toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2600);
   }
 
+  const UI=EOT.NovaUI;
+  function novaStage(){
+    const tab=state.activeTab, phase=state.phase;
+    const dock=$('.nova-dock');
+    const anchor=tab==='arena'?$('#panel-arena'):$('#panel-'+tab+' .stage-bar');
+    if(dock.parentElement!==anchor)anchor.prepend(dock);
+    document.body.dataset.activity=tab;
+    document.body.dataset.phase=phase;
+    const goal=state.questionStats.at(-1)?.pct>=70;
+    const mood=tab==='library'?'think':tab==='wall'?'point':phase==='summary'?'cheer':
+      phase==='reveal'?(goal?'win':'point'):phase==='question'?(state.cue?'think':'run'):'wave';
+    setNova(mood);
+  }
+  function studentNova(mood,text){
+    const panel=$('#nu-student');
+    if(panel.dataset.pose===mood&&panel.dataset.text===text)return;
+    panel.dataset.pose=mood;panel.dataset.text=text;
+    panel.innerHTML=UI.pose(mood)+'<b>'+esc(text)+'</b>';
+  }
   function setNova(mood, message) {
     var img = $('#nova-img');
     var bubble = $('#nova-bubble');
     var assets = window.EOT_STUDIO_ASSETS && window.EOT_STUDIO_ASSETS.nova || {};
-    if(img)img.src=assets[mood]||EOT.asset('assets/nova/'+mood+'.webp');
+    if(img && img.dataset.pose!==mood){
+      img.dataset.pose=mood;
+      img.src=assets[mood]||EOT.asset('assets/nova/'+mood+'.webp');
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches && img.animate)
+        img.animate([{transform:'translateY(8px) scale(.94)'},{transform:'translateY(-4px) scale(1.02)'},{transform:'none'}],{duration:320,easing:'ease-out'});
+    }
     if (bubble && message) {
       bubble.textContent=message; bubble.hidden=false; clearTimeout(bubbleTimer);
       bubbleTimer=setTimeout(()=>{bubble.hidden=true;},3600);
@@ -259,7 +283,7 @@
   }
 
   function switchTab(tabId) {
-    state.activeTab = tabId;
+    state.activeTab = tabId;novaStage();
     $$('.pill-tab').forEach(function (btn) {
       var on = btn.getAttribute('data-tab') === tabId;
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -339,6 +363,7 @@
   }
   function updateRoomUI(){
     const live=state.roomOpen, local=!EOT.CONFIG.relay, disabled=live||state.connecting;
+    document.body.classList.toggle('nu-live',live);document.body.classList.toggle('nu-local',local);
     const link=getJoinUrl();
     $$('[data-pin-display]').forEach(el=>el.textContent=state.pin.slice(0,3)+' '+state.pin.slice(3));
     $$('[data-qr-box]').forEach(el=>{
@@ -414,6 +439,7 @@
     const el=$('#live-count');if(!el||state.role!=='teacher')return;
     const t=state.phase==='reveal'?state.questionStats.at(-1):tally();
     const closed=state.phase==='reveal'&&t.pct!==null;
+    el.closest('.goal-panel').classList.toggle('nu-empty',!t.total && state.phase==='lobby');
     const pct=closed?t.pct:t.total?100*t.submitted/t.total:0;
     el.textContent=t.submitted+' / '+t.total+' đã trả lời'+(closed?' · '+t.pct+'% đúng':'');
     const bar=$('#energy');
@@ -476,8 +502,8 @@
         (top.length?'<button id="btn-replay-wrong" class="btn btn-primary">Luyện lại '+top.length+' câu</button>':'<p>Chưa có câu cần ôn theo tiêu chí này.</p>')+
         top.map(t=>'<section class="review-item"><b>Câu '+(t.index+1)+' · '+t.correct+'/'+t.total+' đúng</b><p>'+renderRich(L.prompt(t.q))+'</p><details><summary>Gợi ý</summary>'+esc(EOT.cue(t.q))+'</details><details><summary>Mở đáp án</summary>'+renderRich(L.answer(t.q))+'<p>'+renderRich(t.q.explain)+'</p></details></section>').join('')+'</div>';
       exercise={top,low};
-    }else out+='<div class="q-stage intro"><span class="badge badge-cream">'+state.questions.length+' câu · '+(state.roomOpen?'Chờ học viên':'Sẵn sàng trình chiếu')+'</span><h2 class="q-prompt">'+esc(state.currentSet.title)+'</h2><p>Cho lớp suy nghĩ, nhận câu trả lời rồi mở gợi ý khi cần.</p><div class="tools"><button class="btn btn-primary" id="btn-start-arena">Bắt đầu làm bài</button><button class="btn btn-secondary" id="btn-pick-another-set">Chọn bộ đề khác</button></div></div>';
-    host.innerHTML=out;paintProgress();
+    }else out+='<div class="q-stage intro"><span class="badge badge-cream">'+state.questions.length+' câu · '+(state.roomOpen?'Phòng đã mở':'Sẵn sàng trình chiếu')+'</span><h2 class="q-prompt">'+esc(state.currentSet.title)+'</h2><p>Cho lớp suy nghĩ, nhận câu trả lời rồi mở gợi ý khi cần.</p><div class="tools"><button class="btn btn-primary" id="btn-start-arena">'+UI.icon('play')+'Bắt đầu làm bài</button><button class="btn btn-secondary" id="btn-pick-another-set">Chọn bộ đề khác</button></div></div>';
+    host.innerHTML=out;novaStage();paintProgress();
     host.onsubmit=e=>{
       e.preventDefault();
       const grade=L.grade(c,EOT.fillRead(host,c.fill.length));
@@ -684,6 +710,7 @@
   }
 
   function openStudentModal(pin){
+    studentNova('wave','Sẵn sàng vào lớp?');
     $('#student-title').textContent='Vào phòng lớp học';
     $('#student-modal').classList.add('is-open');
     $('#top').inert=true;$('.studio-head').inert=true;
@@ -693,6 +720,7 @@
   function exitStudentView(){
     if(state.role==='student')disconnect();
     $('#student-modal').classList.remove('is-open');
+    if(new URLSearchParams(location.search).has('join'))history.replaceState(null,'',location.pathname);
     $('#top').inert=false;$('.studio-head').inert=false;
     $('#btn-open-student').focus();
   }
@@ -705,12 +733,16 @@
         '<div class="tools"><span id="st-word-count" class="badge">0 / 300 từ</span><button class="btn btn-primary" id="st-send-passage">Gửi bài</button></div>'+
         '<p id="sent-status" role="status"></p><div id="phone-posts"></div></section>';
       const box=$('#st-passage-input'),btn=$('#st-send-passage'),status=$('#sent-status');
+      let received=false;
       box.oninput=()=>{
+        received=false;
         $('#st-word-count').textContent=countWords(box.value)+' / 300 từ';
         if(!box.readOnly)status.textContent='';
       };
       btn.onclick=()=>{
         const text=box.value.trim(),target=box.dataset.target||'';
+        // A delayed receipt can clear the draft just before the retry click.
+        if(received && !text)return;
         if(!text||countWords(text)>300||text.length>12000){
           status.textContent='Em viết từ 1 đến 300 từ, tối đa 12.000 ký tự. Nội dung đang được giữ.';return;
         }
@@ -719,12 +751,15 @@
           btn.disabled=false;box.readOnly=!!ack.timeout;
           if(!ack.error){
             myPosts.set(ack.target,true);box.value='';delete box.dataset.target;box.oninput();
-            paintWall(true);btn.textContent='Gửi bài';
+            received=true;paintWall(true);btn.textContent='Gửi bài';
           }else btn.textContent='Gửi lại';
           status.textContent=ack.error||'Giáo viên đã nhận bài.';
         });
       };
     }
+    const revealed=a.phase==='reveal';
+    studentNova(a.tab==='wall'?'point':a.tab==='library'?'think':revealed?'cheer':a.cue?'think':a.phase==='question'?'run':'wave',
+       a.tab==='wall'?'Chia sẻ ý tưởng':a.tab==='library'?'Ôn cùng lớp':revealed?'Cùng xem lại nhé!':a.cue?'Thử một cách khác':a.phase==='question'?'Đến lượt em!':'Sẵn sàng rồi!');
     $('#student-title').textContent='Phòng '+state.pin+' · '+(a.tab==='wall'?'Viết và góp ý':a.tab==='library'?'Ôn thẻ':'Làm bài');
     $('#phone-prompt').textContent=state.wallPrompt;
     $('#phone-wall').hidden=a.tab!=='wall';$('#phone-round').hidden=a.tab==='wall';
@@ -873,7 +908,7 @@
     var html = '';
     filtered.forEach(function (s) {
       var isCur = state.currentSet && state.currentSet.id === s.id;
-      html += '<div class="set-card ' + (isCur ? 'is-current' : '') + '">';
+      html += '<div data-subject-tone="'+esc(s.subject)+'" class="set-card ' + (isCur ? 'is-current' : '') + '">';
       html += '<div style="display:flex;gap:6px;flex-wrap:wrap">';
       html += '<span class="badge badge-cream">' + esc(subjLabel[s.subject] || s.subject) + (s.grade ? ' ' + s.grade : '') + '</span>';
       html += '<span class="badge">' + esc(gameLabel[s.game] || s.game) + '</span>';
@@ -900,6 +935,8 @@
   }
 
   function init() {
+    $('#nova-scene').innerHTML=UI.sky()+UI.orbit();
+    $$('.pill-tab').forEach(b=>b.insertAdjacentHTML('afterbegin',UI.icon(({wall:'speech',arena:'bolt',library:'cards'})[b.dataset.tab])));
     // Pill navigation
     $$('.pill-tab').forEach(function (btn) {
       btn.onclick = function () { switchTab(btn.getAttribute('data-tab')); };
@@ -1028,7 +1065,13 @@
     resetSession();selectSet(state.currentSet.id,false);
     const params=new URLSearchParams(location.search),pin=params.get('join');
     if(params.get('mode')==='wall'||params.get('mode')==='library')switchTab(params.get('mode'));
-    if(/^\d{6}$/.test(pin))openStudentModal(pin);
+    if(/^\d{6}$/.test(pin)){
+      openStudentModal(pin);
+      if(params.get('enter')==='1')connectRoom(pin,'student');
+    }else if(params.get('host')==='1'){
+      history.replaceState(null,'',location.pathname);
+      connectRoom(state.pin,'teacher');
+    }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
   else init();
