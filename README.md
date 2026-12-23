@@ -88,3 +88,4 @@ Góp ý: contact@engonow.com
 - **Đọc to**: thẻ ghi nhớ của bộ đề tiếng Anh có nút "Nghe đọc" (phím L), dùng giọng có sẵn của máy, ưu tiên giọng Anh.
 - **Soạn nháp với AI** (`#ai`): mẫu lệnh cho sáu loại bộ đề; kết quả dán thẳng vào ô Nội dung của trang Soạn. Trang không gọi AI.
 - **Cùng kiến tạo** (sau cờ): kiểu Thảo luận ba bước Góp, Nối, Chốt. Bật trên một máy giáo viên: mở trang với `?flag=cocreate` (tắt: `?flag=off`). Bật cho mọi người: thêm `flags: { cocreate: true }` vào `js/config.js`. Điện thoại của học sinh không cần cờ.
+- **Kho chung của giáo viên** (sau cờ `cloud`): trong "Bộ đề của tôi", giáo viên đăng nhập bằng Google, đưa bộ đề trên máy lên kho, chép bộ của đồng nghiệp về, đưa bộ của mình vào thùng rác; admin xoá hẳn. Quyền do Supabase quyết định (xem `supabase/`). Bật trên một máy: `?flag=cloud`. Bật cho mọi người: `flags: { cloud: true }` trong `js/config.js`, sau khi đăng nhập Google đã chạy trên Supabase.

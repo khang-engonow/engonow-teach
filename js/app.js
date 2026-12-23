@@ -285,6 +285,7 @@
       '<div class="row"><a class="btn btn-primary" href="#editor" data-new="1">Soạn bộ đề mới</a></div>' +
       (list.length ? '<div class="sets">' + list.map(function (s) { return setCard(s, true); }).join('') + '</div>' : '<p class="empty">Thầy cô chưa lưu bộ đề nào. Soạn một bộ mới, hoặc vào Thư viện và bấm "Sao chép để sửa".</p>') +
       (EOT.CONFIG.env !== 'web' ? '<p class="muted small">Link chia sẻ sẽ bật khi trang chạy trên teach.engonow.com. Ở bản xem thử, thầy cô dùng mã bộ đề.</p>' : '') +
+      '<section class="cloud" id="cloud-box" aria-labelledby="cloud-h"></section>' +
       '<div class="import"><h2>Nhận bộ đề từ đồng nghiệp</h2><div class="import-grid"><div class="field"><label class="label" for="imp-code">Dán mã bộ đề (bắt đầu bằng EOT1.)</label><textarea class="input" id="imp-code" rows="3" spellcheck="false"></textarea><div class="row"><button type="button" class="btn btn-line" id="imp-go">Thêm bằng mã</button></div></div>' +
       '<div class="field"><label class="label" for="imp-file">Hoặc chọn file: bộ đề (.json) hay file Excel theo mẫu (.xlsx, .csv)</label><input class="input" type="file" id="imp-file" accept=".json,.xlsx,.csv,application/json"><div class="row"><button type="button" class="btn btn-quiet btn-sm" data-template="1">Tải file mẫu Excel</button></div></div></div></div>' +
       '</section>';
@@ -546,6 +547,7 @@
   function viewPrivacy() {
     return '<section class="wrap page prose"><p class="eyebrow">Dữ liệu</p><h1>Trang này dùng dữ liệu thế nào</h1>' +
       '<p class="lead">Thầy cô dùng Engonow Teach không cần tài khoản. Trang không thu tên hay thông tin nhận diện nào của học sinh.</p>' +
+      '<h2>Kho chung của giáo viên Engonow</h2><p>Phần này chỉ dành cho giáo viên Engonow và là phần duy nhất cần đăng nhập. Khi thầy cô đăng nhập bằng Google, máy chủ của trang (Supabase) lưu địa chỉ email Google của thầy cô và các bộ đề thầy cô đưa lên kho, để ghi ai là người đưa lên và ai được sửa, xoá. Giáo viên khác trong danh sách nhìn thấy email của người đưa bộ đề lên. Bộ đề đưa vào thùng rác được xoá hẳn sau 30 ngày. Học sinh không đăng nhập và không có dữ liệu nào ở đây. Muốn gỡ email khỏi danh sách hoặc xoá bộ đề đã đưa lên, thầy cô viết cho contact@engonow.com.</p>' +
       '<h2>Bộ đề thầy cô soạn</h2><p>Bộ đề được lưu trong trình duyệt trên máy của thầy cô. Engonow không nhận được nội dung các bộ đề này. Khi thầy cô xoá dữ liệu trình duyệt, các bộ đề cũng mất, nên hãy sao chép mã hoặc xuất file để giữ.</p>' +
       '<h2>Tên đội và danh sách trong Vòng quay</h2><p>Hai thứ này chỉ nằm trong trang đang mở. Trang không lưu và không gửi đi đâu.</p>' +
       '<h2>Đấu trường và Thảo luận</h2><p>Học sinh vào phòng bằng mã, không cần tài khoản. Mỗi em tự đặt một tên hiển thị hoặc nhận một tên ngẫu nhiên; thầy cô tắt được việc tự đặt tên. Tên chỉ hiện trong phòng đang mở và không được lưu lại. Câu trả lời và ý kiến chỉ được chuyển tới màn hình của thầy cô trong lúc phòng đang mở, qua một máy chủ chuyển tin chỉ phát tin và không lưu nội dung. Ở Thảo luận, khi thầy cô bấm hiện kết quả thì kết quả của lớp cũng hiện trên điện thoại của các em đang trong phòng; mục nào thầy cô ẩn thì điện thoại cũng ẩn. Trang không lưu lại gì sau khi đóng phòng.</p>' +
@@ -627,6 +629,7 @@
     else {
       view.innerHTML = VIEWS[r]();
       if (r === 'home') bindHome(); else if (r === 'library' || r === 'mysets' || r === 'path') bindSets(); else if (r === 'editor') bindEditor(); else if (r === 'ai') bindAi();
+      if (r === 'mysets' && EOT.Cloud) EOT.Cloud.mount($('#cloud-box'), { toast: toast, localChanged: function () { var y = window.scrollY; render(); window.scrollTo(0, y); } });
     }
     EOT.NovaUI.companion(r);
     document.title = ({ home: 'Engonow Teach', library: 'Thư viện bộ đề', mysets: 'Bộ đề của tôi', editor: 'Soạn bộ đề', ai: 'Soạn nháp với AI', play: 'Đang chơi', wheel: 'Vòng quay', arena: 'Đấu trường', discuss: 'Thảo luận', join: 'Vào phòng', about: 'Giới thiệu', privacy: 'Dữ liệu', study: 'Thẻ ghi nhớ', exam: 'Bài kiểm tra', assign: 'Giao bài', path: 'Lộ trình' }[r]) + (r === 'home' ? '' : ' · Engonow Teach');
