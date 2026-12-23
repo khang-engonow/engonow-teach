@@ -89,3 +89,15 @@ Góp ý: contact@engonow.com
 - **Soạn nháp với AI** (`#ai`): mẫu lệnh cho sáu loại bộ đề; kết quả dán thẳng vào ô Nội dung của trang Soạn. Trang không gọi AI.
 - **Cùng kiến tạo** (sau cờ): kiểu Thảo luận ba bước Góp, Nối, Chốt. Bật trên một máy giáo viên: mở trang với `?flag=cocreate` (tắt: `?flag=off`). Bật cho mọi người: thêm `flags: { cocreate: true }` vào `js/config.js`. Điện thoại của học sinh không cần cờ.
 - **Kho chung của giáo viên** (sau cờ `cloud`): trong "Bộ đề của tôi", giáo viên đăng nhập bằng Google, đưa bộ đề trên máy lên kho, chép bộ của đồng nghiệp về, đưa bộ của mình vào thùng rác; admin xoá hẳn. Quyền do Supabase quyết định (xem `supabase/`). Bật trên một máy: `?flag=cloud`. Bật cho mọi người: `flags: { cloud: true }` trong `js/config.js`, sau khi đăng nhập Google đã chạy trên Supabase.
+
+## Đấu trường: xem lại bài sau trận (23/12/2026)
+
+- **Màn chiếu**: khi hiện đáp án, câu trắc nghiệm cũng hiện giải thích (trước đây chỉ câu điền từ có).
+- **Điện thoại, sau mỗi câu**: tô lựa chọn của em và đáp án đúng; giải thích để dành cho cuối trận.
+- **Điện thoại, cuối trận** (cả hai cách chơi): "Xem lại bài của em" gồm sơ đồ ô số (✓ đúng, ✗ sai, – bỏ trống), nút lọc "Câu sai", từng câu có lựa chọn của em, đáp án và giải thích. Thầy cô đóng phòng rồi phần này vẫn nằm trong thẻ của em (`sessionStorage`, khoá `eot.rv`).
+- **Ô "Cho học sinh xem lại đáp án và giải thích sau trận"** ở phòng chờ, mặc định bật. Tắt thì đáp án cả bài và giải thích không được gửi xuống điện thoại; em chỉ thấy số câu đúng.
+- **Màn giáo viên, "Review together"**: sơ đồ đủ mọi câu kèm tỉ lệ đúng của lớp; sắp xếp theo thứ tự trong bài, khó nhất trước, dễ nhất trước. Bấm một ô mở bảng chiếu: câu hỏi, số em chọn từng phương án (không kèm tên), đáp án, giải thích; phím ← → đi lần lượt, Esc đóng.
+- **File điểm**: thêm một cột cho mỗi câu (1 đúng, 0 sai, để trống là không trả lời).
+- **Thẻ bộ đề** trắc nghiệm và điền từ ghi "12/20 câu có giải thích". Câu thiếu giải thích chỉ hiện đáp án.
+- Đường truyền: gói xem lại đi qua kênh nội dung chia gói có sẵn (`setContent`), mã phiên bản bắt đầu bằng `r`. Bài làm của học sinh không đi kèm gói.
+

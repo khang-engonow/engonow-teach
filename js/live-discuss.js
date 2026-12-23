@@ -310,7 +310,9 @@
     var p = this; this.root = root; this.pin = /^\d{6}$/.test(pin || '') ? pin : ''; this.auto = autoNick(); this.mine = ''; this.nick = this.auto; this.host = null; this.net = null; this.a = []; this.d = null; this.err = ''; this.waited = false;
     this.sid = newId(); this.content = null; this.runEnd = 0; this.dmax = 140; this.dwords = 0; this.draft = null; this.lockUntil = 0; this.kind = ''; this.renaming = false;
     this.hk = KEY_RE.test(key || '') ? key : ''; this.ty = 0; this.up = null; this.rx = null; this.dres = null; this.acked = false; this.pcKey = ''; this.rxAt = 0; this.needT = 0;
+    this.rvs = {}; this.last = null; this.rvf = 'all'; this.cheered = '';
     this.asm = assembler(function (v, all) {
+      if (String(v).charAt(0) === 'r') { p.gotReview(v, all); return; }   /* gói xem lại sau trận: câu hỏi, đáp án, giải thích */
       if (String(v).charAt(0) === 'd') { p.dres = { v: v, items: all.slice(0, 60) }; p.pcKey = ''; p.paintClass(); return; }   /* kết quả Thảo luận của lớp */
       p.content = { v: v, qs: all.slice(0, 60) }; if (p.host && p.host.ph === 'run') { p.push(); p.render(); }
     });
@@ -323,6 +325,73 @@
     this.tick = setInterval(function () { var el = $('#pl-clock', root); if (el && p.runEnd) el.textContent = mmss(p.runEnd - Date.now()); p.fillTick(); }, 500);
     if (this.pin) this.connect(); else this.render();
   }
+  /* ═ Xem lại bài sau trận (23/12/2026) ═
+     Khi trận kết thúc, màn giáo viên gửi một gói gồm câu hỏi, đáp án và giải thích (nếu thầy cô để bật ô "xem lại").
+     Câu trả lời của em lấy ngay trên máy này, không gửi đi đâu thêm. Gói và bài làm được giữ trong tab (sessionStorage),
+     nên thầy cô đóng phòng rồi em vẫn xem lại được cho tới khi đóng thẻ. */
+  Player.prototype.gotReview = function (v, all) {
+    var qs = all.slice(0, 60).map(function (q) {
+      q = q && typeof q === 'object' ? q : {}; var o = { x: clean(q.x, 500) };
+      if (q.f) { o.f = q.f; o.k = Array.isArray(q.k) ? q.k.slice(0, 3).map(function (k) { return clean(k, 400); }) : []; }
+      else { o.t = clean(q.t, 3200); o.o = Array.isArray(q.o) ? q.o.slice(0, 4).map(function (x) { return clean(x, 160); }) : []; o.k = parseInt(q.k, 10); }
+      return o;
+    });
+    var had = this.rvs[v];   /* gói phát lại (thầy cô mở lại kết quả lần đầu): giữ bài làm đã chụp của lượt đó */
+    this.rvs[v] = { v: v, qs: qs, a: had ? had.a : null };
+    if (this.host && this.host.k === 'arena' && this.host.ph === 'final' && this.host.rv === v) this.render();
+  };
+  /* gói xem lại của trận đang hiện kết quả; lần đầu thấy thì chụp lại bài làm của em ở lượt đó */
+  Player.prototype.snapReview = function () {
+    var s = this.host, rv = s && s.k === 'arena' && s.ph === 'final' && s.rv ? this.rvs[s.rv] : null; if (!rv) return null;
+    if (!rv.a) rv.a = this.a.slice(0, 60);
+    rv.lang = s.lang === 'en' ? 'en' : 'vi'; rv.pin = this.pin; this.last = rv; return rv;
+  };
+  Player.prototype.saveReview = function (rv) { try { window.sessionStorage.setItem('eot.rv', JSON.stringify({ pin: rv.pin, v: rv.v, qs: rv.qs, a: rv.a, lang: rv.lang, ho: rv.ho, at: Date.now() })); } catch (e) { /* không lưu được thì chỉ mất phần xem lại khi tải lại trang */ } };
+  Player.prototype.restoreReview = function () {
+    try { var o = JSON.parse(window.sessionStorage.getItem('eot.rv') || 'null'); if (!o || o.pin !== this.pin || typeof o.v !== 'string' || !Array.isArray(o.qs) || Date.now() - o.at > 12 * 3600e3) return;
+      var rv = { v: o.v, qs: o.qs.slice(0, 60), a: Array.isArray(o.a) ? o.a.slice(0, 60) : [], lang: o.lang === 'en' ? 'en' : 'vi', pin: o.pin, ho: typeof o.ho === 'number' ? o.ho : null };
+      this.rvs[rv.v] = rv; this.last = rv; } catch (e) { /* không có gì để khôi phục */ }
+  };
+  /* hostOk: số câu đúng do màn giáo viên chấm. Lớn hơn số máy này tự đếm nghĩa là máy đã mất bài làm của lượt đó (ví dụ thầy cô mở lại kết quả lần đầu
+     sau khi em tải lại trang): khi ấy chỉ hiện đáp án và giải thích, không gắn nhãn đúng sai. */
+  Player.prototype.reviewHTML = function (rv, hostOk) {
+    var p = this, Lx = L[rv.lang === 'en' ? 'en' : 'vi'], t = function (k) { return Lx[k]; }, a = rv.a || [], st = [], okN = 0;
+    rv.qs.forEach(function (q, i) { var m = a[i], ok = mineOk(m, q.k); st[i] = ok ? 'ok' : (m ? 'no' : 'skip'); if (ok) okN++; });
+    var lost = typeof hostOk === 'number' && hostOk > okN; if (lost) st = st.map(function () { return 'na'; });
+    var nWrong = st.filter(function (x) { return x === 'no' || x === 'skip'; }).length, f = !lost && this.rvf === 'wrong' ? 'wrong' : 'all';
+    var mark = { ok: '✓', no: '✗', skip: '–', na: '' }, word = { ok: t('rvOk'), no: t('rvNo'), skip: t('rvSkip'), na: '' };
+    var map = rv.qs.map(function (_, i) {
+      return '<button type="button" class="rvc ' + st[i] + '" data-rvgo="' + i + '" aria-label="' + esc(t('q') + ' ' + (i + 1) + (word[st[i]] ? ': ' + word[st[i]] : '')) + '"><span class="rvc-n">' + (i + 1) + '</span>' + (mark[st[i]] ? '<span class="rvc-m" aria-hidden="true">' + mark[st[i]] + '</span>' : '') + '</button>';
+    }).join('');
+    var items = rv.qs.map(function (q, i) {
+      var m = lost ? null : a[i], hide = f === 'wrong' && st[i] === 'ok', body;
+      if (q.f) {
+        var shp = EOT.fillShapeOk(q.f), typed = m && Array.isArray(m[2]) ? m[2].filter(Boolean).join(' · ') : '';
+        body = '<div class="rv-q fill-text">' + (shp ? shp.p.map(function (part, j) { return rich(part) + (j < q.k.length ? '<strong class="gap done ok">' + esc(EOT.fillAlts(q.k[j]).join(' / ')) + '</strong>' : ''); }).join('') : '') + '</div>' +
+          (st[i] === 'no' && typed ? '<p class="rv-typed">' + esc(t('youTyped')) + ': <s>' + esc(typed) + '</s></p>' : '');
+      } else {
+        var mine = m ? m[0] : -1, ctx = /^\[\[([\s\S]*?)\]\]/.exec(q.t);
+        body = (ctx ? '<details class="rv-ctx"><summary>' + esc(t('rvPassage')) + '</summary>' + rich('[[' + ctx[1] + ']]') + '</details>' : '') +
+          '<div class="rv-q">' + rich(EOT.noCtx(q.t)) + '</div><ul class="rv-opts">' + q.o.map(function (o, k) {
+            var key = k === q.k, mn = k === mine;
+            return '<li class="' + (key ? 'key' : (mn ? 'mine' : '')) + '"><span class="rv-l">' + LET[k] + '</span><span class="rv-t">' + rich(o) + '</span>' + (key ? '<span class="rv-mark">' + esc(t(mn ? 'rvKeyMine' : 'rvKey')) + '</span>' : (mn ? '<span class="rv-mark">' + esc(t('rvMine')) + '</span>' : '')) + '</li>';
+          }).join('') + '</ul>';
+      }
+      return '<li class="rv-item ' + st[i] + '" id="rvq-' + i + '" tabindex="-1"' + (hide ? ' hidden' : '') + '><div class="rv-head"><span class="rv-no">' + esc(t('q')) + ' ' + (i + 1) + '</span>' + (word[st[i]] ? '<span class="rv-tag">' + esc(word[st[i]]) + '</span>' : '') + '</div>' +
+        body + (q.x ? '<p class="rv-ex"><strong>' + esc(t('rvWhy')) + ':</strong> ' + rich(q.x) + '</p>' : '') + '</li>';
+    }).join('');
+    return { ok: okN, lost: lost, html: '<section class="pl-rv" id="pl-rv" aria-labelledby="pl-rv-h"><h2 id="pl-rv-h">' + esc(t('rvTitle')) + '</h2>' + (lost ? '<p class="muted small" id="pl-rv-lost">' + esc(t('rvLost')) + '</p>' : '') +
+      '<div class="rvmap" id="pl-map" role="group" aria-label="' + esc(t('rvMap')) + '">' + map + '</div><p class="muted small">' + esc(t('rvHow')) + '</p>' +
+      (lost ? '' : '<div class="seg seg-sm" role="group" aria-label="' + esc(t('rvTitle')) + '"><button type="button" class="seg-b' + (f === 'all' ? ' on' : '') + '" data-rvf="all" aria-pressed="' + (f === 'all') + '">' + esc(t('rvAll')) + ' (' + rv.qs.length + ')</button><button type="button" class="seg-b' + (f === 'wrong' ? ' on' : '') + '" data-rvf="wrong" aria-pressed="' + (f === 'wrong') + '">' + esc(t('rvWrong')) + ' (' + nWrong + ')</button></div>') +
+      '<p class="omsg ok" id="pl-rv-none"' + (f === 'wrong' && !nWrong ? '' : ' hidden') + '>' + esc(t('rvNoWrong')) + '</p><ol class="rv" id="pl-review">' + items + '</ol></section>' };
+  };
+  /* đổi bộ lọc mà không vẽ lại cả màn, để em không bị mất chỗ đang đọc */
+  Player.prototype.paintRv = function () {
+    var wrong = this.rvf === 'wrong', n = 0;
+    $$('#pl-review > .rv-item', this.root).forEach(function (li) { var hide = wrong && li.classList.contains('ok'); li.hidden = hide; if (!hide) n++; });
+    $$('[data-rvf]', this.root).forEach(function (b) { var on = (b.dataset.rvf === 'wrong') === wrong; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    var none = $('#pl-rv-none', this.root); if (none) none.hidden = !(wrong && !n);
+  };
   /* giữ mã người chơi và câu đã trả lời trong tab này, để lỡ tải lại trang thì vào lại đúng chỗ */
   Player.prototype.restore = function () {
     try { var o = JSON.parse(window.sessionStorage.getItem('eot.live.' + this.pin) || 'null'); if (!o || !okId(o.id) || Date.now() - o.at > 3 * 3600e3) return;
@@ -352,7 +421,7 @@
   Player.prototype.t = function (k) { return L[(this.host && this.host.lang === 'en') ? 'en' : 'vi'][k]; };
   Player.prototype.destroy = function () { clearRoomSession(this.pin); this.dead = true; clearTimeout(this.wt); clearTimeout(this.dt); clearTimeout(this.tyT); clearTimeout(this.needTm); clearInterval(this.tick); if (this.net) this.net.close(); document.body.classList.remove('playing', 'phone'); };
   Player.prototype.connect = function () {
-    var p = this; this.restore();
+    var p = this; this.restoreReview(); this.restore();
     if (this._typed !== undefined) { if (this._typed) this.mine = this._typed; this._typed = undefined; this.nick = this.mine || this.auto; }   /* tên vừa gõ ở màn nhập mã */
     this.render();
     this.wt = setTimeout(function () { p.waited = true; if (!p.host) p.render(); }, 6000);
@@ -361,6 +430,7 @@
   Player.prototype.push = function () {
     if (!this.net) return; var s = { nick: this.nick }, h = this.host; if (this.a.length) { s.a = this.a; if (this.g !== undefined) s.g = this.g; } if (this.d) s.d = this.d;
     if (h && h.k === 'arena' && h.ph === 'run' && h.cv && !(this.content && this.content.v === h.cv)) s.need = h.cv;
+    if (h && h.k === 'arena' && h.ph === 'final' && h.rv && !this.rvs[h.rv]) s.need = h.rv;
     if (h && h.k === 'discuss') { if (this.ty && this.ty === h.r) s.ty = h.r; if (this.up && this.up.r === h.r) s.up = this.up; if (this.re && this.re.r === h.r) s.re = this.re; if (this.rx && this.rx.r === h.r) s.rx = this.rx; if (h.cv && !(this.dres && this.dres.v === h.cv)) s.need = h.cv; }
     this.net.setState(s); this.keep();
   };
@@ -372,7 +442,9 @@
     if (first) this.push();
     if (s.k === 'arena') {
       if (s.g !== this.g) { if (this.g !== undefined || s.ph === 'lobby') this.a = []; this.g = s.g; }
-      if (s.ph === 'lobby' && prev.ph !== 'lobby') { this.a = []; this.content = null; this.push(); }
+      if (s.ph === 'lobby' && prev.ph !== 'lobby') { this.a = []; this.content = null; this.rvf = 'all'; this.push(); }
+      /* gói xem lại chưa tới: xin phát lại sau một nhịp, tối đa ba giây một lần */
+      if (s.ph === 'final' && s.rv && !this.rvs[s.rv] && Date.now() - this.needT > 3000) { var pr = this; this.needT = Date.now(); clearTimeout(this.needTm); this.needTm = setTimeout(function () { var hs = pr.host; if (!pr.dead && hs && hs.ph === 'final' && hs.rv && !pr.rvs[hs.rv]) pr.push(); }, 1100); }
       /* s.left chỉ đúng ở lần đầu câu hỏi tới: các lần gửi nhắc lại sau đó mang con số cũ */
       if (s.ph === 'question' && (prev.ph !== 'question' || prev.qi !== s.qi)) { this.shownAt = Date.now(); this.qEnd = s.left >= 0 && !first ? Date.now() + s.left : 0; }
       if (s.ph !== 'question') this.qEnd = 0;
@@ -386,7 +458,7 @@
     /* kết quả của lớp đã đổi mà máy này chưa nhận đủ: xin phát lại sau một nhịp */
     if (s.k === 'discuss' && s.cv && !(this.dres && this.dres.v === s.cv) && Date.now() - this.needT > 3000) { var p0 = this; this.needT = Date.now(); clearTimeout(this.needTm); this.needTm = setTimeout(function () { var hs = p0.host; if (!p0.dead && hs && hs.cv && !(p0.dres && p0.dres.v === hs.cv)) p0.push(); }, 1100); }
     if (!s.names) this.renaming = false;
-    var key = [s.k, s.ph, s.qi, s.r, s.lang, s.names, (s.kicked || []).length, s.ans, s.k === 'discuss' ? '' : s.cv, s.type].join('|');
+    var key = [s.k, s.ph, s.qi, s.r, s.lang, s.names, (s.kicked || []).length, s.ans, s.k === 'discuss' ? '' : s.cv, s.type, s.rv].join('|');
     if (key !== this.key) { this.key = key; this.render(); if (s.k === 'arena' && s.ph === 'reveal') this.cheer(); } else this.paintLive();
   };
   Player.prototype.me = function () { var id = this.net ? this.net.id() : ''; return { id: id, sc: (this.host && this.host.sc && this.host.sc[id]) || null, kicked: !!(this.host && Array.isArray(this.host.kicked) && this.host.kicked.indexOf(id) >= 0) }; };
@@ -480,8 +552,10 @@
     var p = this, t = function (k) { return p.t(k); }, s = this.host, me = this.me();
     if (!this.pin) { this.frame('<form class="join-form" id="join-form" novalidate><h1>' + esc(t('joinTitle')) + '</h1><label class="label" for="join-pin">' + esc(t('pin6')) + '</label><input class="input pin-input" id="join-pin" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}"><label class="label" for="join-name">' + esc(t('nameOpt')) + '</label><input class="input" id="join-name" maxlength="16" autocomplete="off" placeholder="' + esc(this.auto) + '" value="' + esc(this.mine) + '"><p class="muted small">' + esc(t('nameHint')) + '</p><p class="form-msg no" id="join-msg" aria-live="polite"></p><button type="submit" class="btn btn-primary btn-lg">' + esc(t('join')) + '</button></form>', 'wave'); return; }
     if (this.err) { this.frame('<p class="form-msg no">' + esc(this.err) + '</p><button type="button" class="btn btn-line" data-act="repin">' + esc(t('joinTitle')) + '</button>', 'think'); return; }
+    var lr = this.last && this.last.pin === this.pin ? this.last : null, Lr = lr ? L[lr.lang === 'en' ? 'en' : 'vi'] : null;
+    if (!s && this.waited && lr) { this.frame('<h1 id="pl-ended">' + esc(Lr.rvGone) + '</h1><p class="muted">' + esc(Lr.rvClosed) + '</p>' + this.reviewHTML(lr, lr.ho).html, 'wave'); return; }
     if (!s) { this.frame('<h1>' + esc(t('finding')) + ' ' + esc(this.pin) + '…</h1>' + (this.waited ? '<p class="form-msg no" id="pl-notfound">' + esc(t(this.kind === 'local' ? 'noRelay' : 'notFound')) + '</p><button type="button" class="btn btn-line" data-act="repin">' + esc(t('pin6')) + '</button>' : ''), this.waited ? 'think' : 'idle'); return; }
-    if (s.ph === 'ended') { clearRoomSession(this.pin); this.frame('<h1>' + esc(t('ended')) + '</h1>', 'wave'); return; }
+    if (s.ph === 'ended') { clearRoomSession(this.pin); this.frame('<h1 id="pl-ended">' + esc(lr ? Lr.ended : t('ended')) + '</h1>' + (lr ? '<p class="muted">' + esc(Lr.rvClosed) + '</p>' + this.reviewHTML(lr, lr.ho).html : ''), 'wave'); return; }
     if (me.kicked) { this.frame('<h1>' + esc(t('removed')) + '</h1>', 'think'); return; }
     if (s.k === 'arena') return this.renderArena(s, me, t);
     if (s.k === 'discuss') return this.renderDiscuss(s, t);
@@ -527,10 +601,22 @@
           (sc ? '<div class="pl-stats"><div><span>' + esc(t('score')) + '</span><strong>' + sc[0] + '</strong></div><div><span>' + esc(t('rank')) + '</span><strong>' + sc[1] + '</strong></div></div>' : '') + gh, ok ? 'cheer' : 'think'); return;
       }
       this.frame('<h1 class="' + (ok ? 'res-ok' : 'res-no') + '">' + esc(ok ? t('right') : (mine ? t('wrong') : t('timeUp'))) + (ok && sc ? ' <span class="plus">+' + sc[2] + '</span>' : '') + '</h1>' +
-        (ok ? '' : '<p class="pq-ans">' + esc(t('answer')) + ': <strong>' + LET[s.ans] + '. ' + rich(clean(opts[s.ans], 160)) + '</strong></p>') + (mine ? '' : '<p class="muted">' + esc(t('noAnswer')) + '</p>') +
+        (mine ? '' : '<p class="muted">' + esc(t('noAnswer')) + '</p>') + '<ul class="rv-opts" id="pl-opts">' + opts.map(function (o, k) {
+          var key = k === s.ans, mn = !!mine && mine[0] === k;
+          return '<li class="' + (key ? 'key' : (mn ? 'mine' : '')) + '"><span class="rv-l">' + LET[k] + '</span><span class="rv-t">' + rich(clean(o, 160)) + '</span>' + (key ? '<span class="rv-mark">' + esc(t(mn ? 'rvKeyMine' : 'rvKey')) + '</span>' : (mn ? '<span class="rv-mark">' + esc(t('rvMine')) + '</span>' : '')) + '</li>'; }).join('') + '</ul>' +
         (sc ? '<div class="pl-stats"><div><span>' + esc(t('score')) + '</span><strong>' + sc[0] + '</strong></div><div><span>' + esc(t('rank')) + '</span><strong>' + sc[1] + '</strong></div></div>' : '') + gh, ok ? 'cheer' : 'think'); return;
     }
-    var sc2 = me.sc, fin = s.ph === 'final';
+    var sc2 = me.sc, fin = s.ph === 'final', hostOk = sc2 && typeof sc2[3] === 'number' ? sc2[3] : null;
+    if (fin && (s.rv || hostOk !== null)) {
+      var rv = s.rv ? this.snapReview() : null, R = rv ? this.reviewHTML(rv, hostOk) : null, okShow = hostOk !== null ? hostOk : (R ? R.ok : null), tot = rv ? rv.qs.length : (parseInt(s.qn, 10) || 0), ck = 'f' + s.g + '|' + (s.rv || '');
+      if (rv) { rv.ho = hostOk; this.saveReview(rv); }
+      this.frame('<p class="eyebrow">' + esc(t('final')) + '</p>' + (sc2 ? '<h1>' + esc(t('rank')) + ' <span class="hl">' + sc2[1] + '</span></h1>' : '') +
+        '<div class="pl-stats">' + (okShow !== null && tot ? '<div id="pl-okn"><span>' + esc(t('correctOf')) + '</span><strong>' + okShow + '/' + tot + '</strong></div>' : '') + (sc2 ? '<div><span>' + esc(t('score')) + '</span><strong>' + sc2[0] + '</strong></div>' : '') + '</div>' + upMe + gh +
+        (R ? R.html : (s.rv ? '<p class="phone-wait" id="pl-rv-wait">' + esc(t('rvWait')) + '<span class="dots"><i></i><i></i><i></i></span></p>' : '')), okShow !== null && okShow === tot ? 'cheer' : 'wave');
+      if (this.cheered !== ck) { this.cheered = ck; if ((sc2 && sc2[1] <= 3) || /pl-goal won/.test(gh)) EOT.confetti(40); }
+      return;
+    }
+    /* màn giáo viên còn chạy bản cũ (chưa gửi gói xem lại): giữ cách hiện trước đây */
     if (fin && s.pace === 'self' && Array.isArray(s.keys) && this.content && this.content.v === s.cv) {
       var p = this, miss = [], okN = 0;
       s.keys.forEach(function (k, i) { var m = p.a[i], qq = p.content.qs[i]; if (mineOk(m, k)) okN++;
@@ -577,6 +663,13 @@
       /* đang ở trong phòng thì hỏi lại một lần, tránh chạm nhầm giữa lúc chơi */
       if (this.inRoom() && !b.dataset.sure) { var p0 = this; b.dataset.sure = '1'; b.classList.add('sure'); b.textContent = this.t('leaveSure'); setTimeout(function () { if (!p0.dead && b.isConnected) { delete b.dataset.sure; b.classList.remove('sure'); b.textContent = '‹ ' + p0.t('leave'); } }, 3000); return; }
       location.hash = 'home'; return;
+    }
+    if (b.dataset.rvf) { this.rvf = b.dataset.rvf === 'wrong' ? 'wrong' : 'all'; this.paintRv(); return; }
+    if (b.dataset.rvgo !== undefined) {
+      var li = $('#rvq-' + (parseInt(b.dataset.rvgo, 10) || 0), this.root); if (!li) return;
+      if (li.hidden) { this.rvf = 'all'; this.paintRv(); }
+      li.scrollIntoView({ block: 'start', behavior: REDUCED ? 'auto' : 'smooth' }); try { li.focus({ preventScroll: true }); } catch (e2) { /* không đặt được con trỏ thì thôi */ }
+      return;
     }
     if (b.dataset.act === 'rename') { if (this.canRename()) { this.renaming = !this.renaming; this.render(); var ni = $('#pl-name', this.root); if (ni && this.renaming) { ni.focus(); ni.select(); } } }
     else if (b.dataset.act === 'rename-no') { this.renaming = false; this.render(); }

@@ -6,7 +6,10 @@
   var EOT = window.EOT, esc = EOT.esc, rich = EOT.rich, $ = EOT.$, $$ = EOT.$$;
   var SHAPES = ['◆', '●', '▲', '■'], LET = ['A', 'B', 'C', 'D'], MAX_PLAYERS = 60;
   var L = {
-    vi: { q: 'Câu', of: '/', answered: 'đã trả lời', scan: 'Quét mã để vào', orOpen: 'hoặc mở', enter: 'rồi nhập mã', code: 'Mã phòng', players: 'người chơi', waiting: 'Chờ thầy cô bắt đầu',
+    vi: { rvTitle: 'Xem lại bài của em', rvMap: 'Sơ đồ bài làm', rvAll: 'Tất cả', rvWrong: 'Câu sai', rvOk: 'Đúng', rvNo: 'Sai', rvSkip: 'Bỏ trống', rvKey: 'Đáp án đúng', rvMine: 'Em chọn', rvKeyMine: 'Em chọn · đúng', rvWhy: 'Giải thích', rvPassage: 'Đoạn văn',
+      rvWait: 'Đang tải phần xem lại', rvHow: 'Chạm một ô số để tới câu đó.', rvNoWrong: 'Em không sai câu nào.', rvLost: 'Máy này không còn giữ câu trả lời của em ở lượt này, nên phần dưới chỉ hiện đáp án và giải thích.',
+      rvClosed: 'Phần xem lại vẫn ở trên máy em cho tới khi em đóng thẻ này.', rvGone: 'Phòng đã đóng.',
+      q: 'Câu', of: '/', answered: 'đã trả lời', scan: 'Quét mã để vào', orOpen: 'hoặc mở', enter: 'rồi nhập mã', code: 'Mã phòng', players: 'người chơi', waiting: 'Chờ thầy cô bắt đầu',
       youAre: 'Bạn là', pick: 'Chọn đáp án', picked: 'Đã chọn', waitAll: 'Chờ cả lớp trả lời', right: 'Chính xác', wrong: 'Chưa đúng', answer: 'Đáp án', score: 'Điểm', rank: 'Hạng',
       board: 'Bảng xếp hạng', final: 'Kết quả chung cuộc', timeUp: 'Hết giờ', noAnswer: 'Bạn chưa kịp trả lời câu này', ended: 'Phòng đã đóng. Cảm ơn bạn đã tham gia.',
       removed: 'Thầy cô đã mời bạn ra khỏi phòng.', vote: 'Chọn một ý', voted: 'Đã ghi nhận lựa chọn của bạn', send: 'Gửi', sent: 'Đã gửi', typeAns: 'Điền vào chỗ trống', sendAns: 'Gửi câu trả lời', sentAns: 'Đã gửi câu trả lời', youTyped: 'Em đã gõ', blank: 'Chỗ trống', hint: 'Gợi ý', secLeft: 'Còn', sec: 'giây', yourIdea: 'Ý kiến của bạn', left: 'Còn', chars: 'ký tự', words: 'từ', tooLong: 'Bài đang dài hơn {n} từ. Em rút gọn rồi gửi nhé.',
@@ -18,7 +21,10 @@
       onScreen: 'Ý của em đã lên màn chiếu', sending: 'Đang gửi lên màn chiếu', classGot: 'bạn đã trả lời', typingN: 'bạn đang viết', classRes: 'Kết quả của lớp', agree: 'Tán thành', agreed: 'Đã tán thành', agreeLeft: 'Em còn {n} lượt tán thành.', yours: 'của em',
       react: 'Gửi phản ứng lên màn chiếu', rx0: 'Hay', rx1: 'Đồng ý', rx2: 'Em chưa rõ', psgShown: 'Thầy cô đang chiếu các đoạn văn trên màn hình.', noIdeas: 'Chưa có ý nào được hiện.',
       goal: 'Mục tiêu của lớp', goalWon: 'Lớp cùng thắng', goalMiss: 'Chưa tới mốc', goalTry: 'Chơi lại để vượt mốc nhé.', improved: 'Tiến bộ nhất', half1: 'nửa đầu', half2: 'nửa sau', nextQ: 'Câu tiếp theo', classNow: 'Cả lớp đang đúng', classEnd: 'Cả lớp đúng', mark: 'mốc', goalLobby: 'Cả lớp cùng đúng từ {n}% trở lên là thắng.' },
-    en: { q: 'Question', of: '/', answered: 'answered', scan: 'Scan to join', orOpen: 'or open', enter: 'and enter the code', code: 'Room code', players: 'players', waiting: 'Waiting for the teacher to start',
+    en: { rvTitle: 'Review your answers', rvMap: 'Answer map', rvAll: 'All', rvWrong: 'Wrong', rvOk: 'Correct', rvNo: 'Wrong', rvSkip: 'Blank', rvKey: 'Correct answer', rvMine: 'You chose', rvKeyMine: 'Your choice · correct', rvWhy: 'Explanation', rvPassage: 'Passage',
+      rvWait: 'Loading your review', rvHow: 'Tap a number to go to that question.', rvNoWrong: 'You got none wrong.', rvLost: 'This phone no longer has your answers for this round, so only the answers and explanations are shown below.',
+      rvClosed: 'Your review stays on this phone until you close this tab.', rvGone: 'The room is closed.',
+      q: 'Question', of: '/', answered: 'answered', scan: 'Scan to join', orOpen: 'or open', enter: 'and enter the code', code: 'Room code', players: 'players', waiting: 'Waiting for the teacher to start',
       youAre: 'You are', pick: 'Choose an answer', picked: 'You chose', waitAll: 'Waiting for the class', right: 'Correct', wrong: 'Not yet', answer: 'Answer', score: 'Score', rank: 'Rank',
       board: 'Leaderboard', final: 'Final results', timeUp: "Time's up", noAnswer: 'You did not answer this one in time', ended: 'The room is closed. Thanks for joining.',
       removed: 'The teacher removed you from the room.', vote: 'Choose one', voted: 'Your choice is in', send: 'Send', sent: 'Sent', typeAns: 'Fill in the blanks', sendAns: 'Send my answer', sentAns: 'Answer sent', youTyped: 'You typed', blank: 'Blank', hint: 'Hint', secLeft: 'Time left:', sec: 's', yourIdea: 'Your idea', left: 'Left:', chars: 'characters', words: 'words', tooLong: 'Your text is over {n} words. Shorten it, then send.',

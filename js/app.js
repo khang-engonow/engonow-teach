@@ -74,7 +74,7 @@
       var isDone = !!done[unitKey(t, u)];
       var rows = u.sets.map(function (id) {
         var s = findSet(id); if (!s) return '';
-        return '<div class="unit-row"><span class="unit-set"><span class="set-no">' + esc(codeOf(s)) + '</span>' + rich(s.title) + '<small>' + esc(GAMES[s.game].vi) + ' · ' + esc(EOT.countLabel(s)) + '</small></span>' + actBtns(s) + '</div>';
+        return '<div class="unit-row"><span class="unit-set"><span class="set-no">' + esc(codeOf(s)) + '</span>' + rich(s.title) + '<small>' + esc(GAMES[s.game].vi) + ' · ' + esc(EOT.countLabel(s)) + (EOT.explainLabel(s) ? ' · ' + esc(EOT.explainLabel(s)) : '') + '</small></span>' + actBtns(s) + '</div>';
       }).join('');
       var plan = u.plan ? 'Gợi ý 15 phút: Thẻ ghi nhớ 3 phút, Chơi lật thẻ 5 phút, rồi Đấu trường hoặc Kiểm tra 7 phút.'
         : (u.review ? 'Câu hỏi trộn nhiều chủ đề nên khó hơn lúc học từng bài. Điểm thấp hơn một chút là bình thường.'
@@ -258,7 +258,7 @@
       (s.nocopy ? '' : it('study', 'Thẻ ghi nhớ', 'Lật thẻ, tự ôn')) + (arena ? it('exam', 'Kiểm tra', 'Bài tự làm, có chấm điểm') : '') + it('assign', 'Giao bài', 'Link và mã QR cho học sinh') +
       (mine ? it('edit', 'Sửa') + it('code', 'Sao chép mã', 'Gửi cho đồng nghiệp') + (EOT.CONFIG.env === 'web' ? it('link', 'Sao chép link') : '') + it('file', 'Xuất file') + it('del', 'Xoá', '', 'dd-stay dd-danger')
         : (s.nocopy ? '' : it('copy', 'Sao chép để sửa', 'Thành bộ đề của thầy cô')));
-    return '<article class="set" data-subject-tone="' + esc(s.subject) + '"><p class="set-game">' + (codeOf(s) ? '<span class="set-no">' + esc(codeOf(s)) + '</span>' : '') + esc(GAMES[s.game].vi) + '</p><h3 class="set-title">' + rich(s.title) + '</h3><p class="muted small">' + metaLine(s) + '</p><p class="muted small">' + esc(EOT.countLabel(s)) + '</p>' +
+    return '<article class="set" data-subject-tone="' + esc(s.subject) + '"><p class="set-game">' + (codeOf(s) ? '<span class="set-no">' + esc(codeOf(s)) + '</span>' : '') + esc(GAMES[s.game].vi) + '</p><h3 class="set-title">' + rich(s.title) + '</h3><p class="muted small">' + metaLine(s) + '</p><p class="muted small">' + esc(EOT.countLabel(s)) + '</p>' + (EOT.explainLabel(s) ? '<p class="muted small set-ex">' + esc(EOT.explainLabel(s)) + '</p>' : '') +
       '<div class="set-actions"><button type="button" class="btn btn-primary" data-act="' + top[0] + '" data-id="' + id + '">' + top[1] + '</button>' +
       '<details class="dd set-dd"><summary class="dd-btn" aria-label="Thêm cách dùng bộ đề ' + esc(EOT.plain(s.title)) + '">Thêm</summary><div class="dd-menu" role="group" aria-label="Cách dùng khác">' + items + '</div></details></div></article>';
   }
@@ -441,7 +441,7 @@
     var r = EOT.parseText(ed.game, ed.text), html = '';
     if (r.error) html += '<p class="form-msg no">' + esc(r.error) + '</p>';
     if (r.skipped.length) html += '<ul class="skipped">' + r.skipped.slice(0, 6).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + (r.skipped.length > 6 ? '<li>và ' + (r.skipped.length - 6) + ' dòng khác</li>' : '') + '</ul>';
-    if (r.data) html += '<p class="muted small">' + esc(EOT.countLabel({ game: ed.game, data: r.data })) + '</p>' + previewHTML(ed.game, r.data);
+    if (r.data) html += '<p class="muted small">' + esc(EOT.countLabel({ game: ed.game, data: r.data })) + (EOT.explainLabel({ game: ed.game, data: r.data }) ? ' · <span id="ed-explain">' + esc(EOT.explainLabel({ game: ed.game, data: r.data })) + '</span>' : '') + '</p>' + previewHTML(ed.game, r.data);
     box.innerHTML = html;
   }
   function bindEditor() {
@@ -550,7 +550,7 @@
       '<h2>Kho chung của giáo viên Engonow</h2><p>Phần này chỉ dành cho giáo viên Engonow và là phần duy nhất cần đăng nhập. Khi thầy cô đăng nhập bằng Google, máy chủ của trang (Supabase) lưu địa chỉ email Google của thầy cô và các bộ đề thầy cô đưa lên kho, để ghi ai là người đưa lên và ai được sửa, xoá. Giáo viên khác trong danh sách nhìn thấy email của người đưa bộ đề lên. Bộ đề đưa vào thùng rác được xoá hẳn sau 30 ngày. Học sinh không đăng nhập và không có dữ liệu nào ở đây. Muốn gỡ email khỏi danh sách hoặc xoá bộ đề đã đưa lên, thầy cô viết cho contact@engonow.com.</p>' +
       '<h2>Bộ đề thầy cô soạn</h2><p>Bộ đề được lưu trong trình duyệt trên máy của thầy cô. Engonow không nhận được nội dung các bộ đề này. Khi thầy cô xoá dữ liệu trình duyệt, các bộ đề cũng mất, nên hãy sao chép mã hoặc xuất file để giữ.</p>' +
       '<h2>Tên đội và danh sách trong Vòng quay</h2><p>Hai thứ này chỉ nằm trong trang đang mở. Trang không lưu và không gửi đi đâu.</p>' +
-      '<h2>Đấu trường và Thảo luận</h2><p>Học sinh vào phòng bằng mã, không cần tài khoản. Mỗi em tự đặt một tên hiển thị hoặc nhận một tên ngẫu nhiên; thầy cô tắt được việc tự đặt tên. Tên chỉ hiện trong phòng đang mở và không được lưu lại. Câu trả lời và ý kiến chỉ được chuyển tới màn hình của thầy cô trong lúc phòng đang mở, qua một máy chủ chuyển tin chỉ phát tin và không lưu nội dung. Ở Thảo luận, khi thầy cô bấm hiện kết quả thì kết quả của lớp cũng hiện trên điện thoại của các em đang trong phòng; mục nào thầy cô ẩn thì điện thoại cũng ẩn. Trang không lưu lại gì sau khi đóng phòng.</p>' +
+      '<h2>Đấu trường và Thảo luận</h2><p>Học sinh vào phòng bằng mã, không cần tài khoản. Mỗi em tự đặt một tên hiển thị hoặc nhận một tên ngẫu nhiên; thầy cô tắt được việc tự đặt tên. Tên chỉ hiện trong phòng đang mở và không được lưu lại. Câu trả lời và ý kiến chỉ được chuyển tới màn hình của thầy cô trong lúc phòng đang mở, qua một máy chủ chuyển tin chỉ phát tin và không lưu nội dung. Ở Thảo luận, khi thầy cô bấm hiện kết quả thì kết quả của lớp cũng hiện trên điện thoại của các em đang trong phòng; mục nào thầy cô ẩn thì điện thoại cũng ẩn. Ở Đấu trường, khi trận kết thúc và thầy cô để bật ô "xem lại", câu hỏi, đáp án và giải thích được gửi tới điện thoại của các em trong phòng; bài làm của mỗi em được ghép ngay trên máy em, không gửi thêm đi đâu. Phần xem lại nằm trong thẻ trình duyệt của em và mất khi em đóng thẻ. Máy chủ chuyển tin không lưu lại gì sau khi đóng phòng.</p>' +
       '<h2>Thẻ ghi nhớ và bài kiểm tra</h2><p>Học sinh mở bằng link hoặc mã QR, không cần tài khoản và không phải điền tên. Tiến độ thẻ và kết quả bài kiểm tra chỉ nằm trong trình duyệt của người học. Trang không gửi kết quả về Engonow hay cho thầy cô; học sinh tự sao chép kết quả để gửi khi thầy cô yêu cầu.</p>' +
       '<h2>File Excel thầy cô tải lên</h2><p>File được đọc ngay trong trình duyệt của thầy cô. Trang không gửi file đi đâu.</p>' +
       '<h2>Đếm lượt dùng</h2><p>Trang đếm số lần một mục được mở và được dùng xong: trò chơi, Vòng quay, Đấu trường, Thảo luận, thẻ ghi nhớ, bài kiểm tra, tải file Excel và lưu bộ đề. Mỗi lượt chỉ kèm loại trò chơi, số lượng (đội, câu, máy đang chơi), chế độ và kiểu câu hỏi. Số đếm không kèm tên, email, mã máy, nội dung bộ đề hay câu trả lời, và không kèm điểm của ai. Khi học sinh mở thẻ ghi nhớ hoặc bài kiểm tra, lượt mở đó cũng được đếm theo đúng cách này.</p>' +

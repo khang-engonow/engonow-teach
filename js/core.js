@@ -232,6 +232,12 @@
     if (game === 'fill') return d.items.map(function (it) { var row = [it.text, it.hint || '', it.explain || '']; while (row.length > 1 && !row[row.length - 1]) row.pop(); return row.join('\t'); }).join('\n');
     return '';
   }
+  /* số câu có giải thích (23/12/2026): Đấu trường và Kiểm tra hiện giải thích khi xem lại, nên thầy cô cần biết bộ đề còn thiếu bao nhiêu */
+  function explainLabel(set) {
+    var d = (set && set.data) || {}, list = set && set.game === 'quiz' ? d.questions : (set && set.game === 'fill' ? d.items : null);
+    if (!Array.isArray(list) || !list.length) return '';
+    return list.filter(function (x) { return x && typeof x === 'object' && x.explain; }).length + '/' + list.length + ' câu có giải thích';
+  }
   function countLabel(set) {
     var d = set.data;
     if (set.game === 'quiz') return d.questions.length + ' câu trắc nghiệm';
@@ -452,7 +458,7 @@
 
   EOT.esc = esc; EOT.rich = rich; EOT.plain = plain; EOT.shuffle = shuffle; EOT.uid = uid; EOT.$ = $; EOT.$$ = $$;
   EOT.noCtx = noCtx; EOT.subjLabel = function (set) { return SUBJECTS[set.subject] + ' ' + (set.track && set.track !== 'gdpt' ? '· ' + (set.level || '') : set.grade); }; EOT.sget = sget; EOT.sset = sset; EOT.SUBJECTS = SUBJECTS; EOT.GAMES = GAMES;
-  EOT.cleanSet = cleanSet; EOT.parseText = parseText; EOT.toText = toText; EOT.countLabel = countLabel;
+  EOT.cleanSet = cleanSet; EOT.parseText = parseText; EOT.toText = toText; EOT.countLabel = countLabel; EOT.explainLabel = explainLabel;
   EOT.encodeSet = encodeSet; EOT.decodeSet = decodeSet; EOT.Mine = Mine; EOT.track = track; EOT.saveFile = saveFile; EOT.saveBlob = saveBlob; EOT.copyText = copyText; EOT.canArena = canArena; EOT.toQuiz = toQuiz;
   EOT.toCards = toCards; EOT.hash = hash; EOT.matchAns = matchAns; EOT.normAns = normAns;
   EOT.fillParts = fillParts; EOT.fillFirst = fillFirst; EOT.fillAlts = fillAlts; EOT.fillMatch = fillMatch; EOT.fillMark = fillMark; EOT.fillForm = fillForm; EOT.fillShape = fillShape; EOT.fillShapeOk = fillShapeOk; EOT.fillInputs = fillInputs; EOT.fillRead = fillRead; EOT.fillLong = fillLong; EOT.fillHTML = fillHTML; EOT.fillPlain = fillPlain; EOT.toFill = toFill; EOT.canFill = canFill;
